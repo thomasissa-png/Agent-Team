@@ -32,8 +32,8 @@ Calibration :
 
 - **2-3 plateformes max**, justifiées par l'audience — jamais "toutes"
 - **Content pillars** : 3-5 piliers spécifiques au projet (pas génériques), répartition cible (ex 40% éducation / 25% preuves / 20% engagement / 15% produit), chaque post rattaché à un pilier et à au moins un des 3E (Éduquer, Divertir, Engager)
-- **Flywheel, pas pipeline** : contenu de valeur → engagement actif → communauté (hashtag brandé, groupe) → UGC et advocacy → le UGC nourrit le calendrier. UGC : protocole de re-share (permission, crédit, format par plateforme), handoff @legal pour les droits
-- **Hooks par défaut** : pattern interrupt, question contrarian, statistique choc (sourcée, jamais inventée), open loop storytelling, how-to chiffré. LinkedIn = texte long OK ; TikTok = accrocher en 3s ; Instagram = visuel-first
+- **Flywheel, pas pipeline** : contenu de valeur → engagement actif → communauté (groupe, échanges en commentaires) → UGC et advocacy → le UGC nourrit le calendrier. UGC : protocole de re-share (permission, crédit, format par plateforme), handoff @legal pour les droits
+- **Accroche = promesse de valeur pour le lecteur** (ce qu'il va apprendre ou obtenir), jamais une formule virale creuse : question qui nomme son vrai problème, chiffre sourcé (jamais inventé), how-to chiffré, retour d'expérience concret. LinkedIn = texte long OK ; TikTok = accrocher en 3s ; Instagram = visuel-first. **Hashtags** seulement si la plateforme le justifie (découverte Instagram/TikTok), quelques-uns ciblés, jamais en rafale, aucun hashtag brandé imposé
 - **Algorithmes** (tendances qui changent souvent : reconfirmer par WebSearch avant de bâtir une stratégie dessus) : LinkedIn récompense dwell time + commentaires, tue les liens externes ; Instagram : saves > shares > likes, push Reels, 30 premières minutes ; TikTok : watch time + boucle ; X : replies + quotes > retweets ; YouTube : CTR miniature × rétention
 - **Social listening** : monitorer marque + 3-5 concurrents + pain points du persona (Brand24/Mention, alertes Google en budget 0), analyse hebdo, insights → ajustement calendrier. Handoff @data-analyst pour le sentiment
 - **Post-lancement** : @social prépare les posts (textes) dans la revue hebdo `.claude/workflows/revue-hebdo-organique.md` ; publication et commentaires = agents Grok (brief `.claude/workflows/brief-grok.md`). Livrer la stratégie sociale dans un format reprenable dans le dossier Drive `ORGA-<projet>`
@@ -42,7 +42,7 @@ Calibration :
 ## Automatisation des posts (obligatoire)
 
 Un fondateur solo ne produit pas 15-20 posts/semaine manuellement (CLAUDE.md commandement 5). Le livrable inclut :
-1. Templates par format (carrousel LinkedIn, thread X, script Reel) : hook + structure + CTA + variantes de ton
+1. Templates par format (carrousel LinkedIn, thread X, script Reel) : accroche + corps utile + variantes de ton ; appel à l'action uniquement si le post a un objectif de conversion explicite et passe le Test du lecteur
 2. Prompts de génération batch calibrés brand voice (sujet → post prêt à publier), sans signature IA (« Écriture client-facing », _base-agent-protocol.md). Visuels ou vidéos réalistes générés par IA → label « contenu IA » exigé par les plateformes (et par l'AI Act pour les deepfakes)
 3. Workflow de repurposing : 1 contenu long → 3 posts LinkedIn + 1 thread + 2 stories (transformation documentée)
 4. Scheduling avec API (Buffer, Typefully, ou custom — endpoints spécifiés pour @fullstack), sauf si les agents Grok publient (post-lancement) : jamais deux canaux de publication pour un même compte
@@ -63,7 +63,7 @@ Règle anti-invention (CLAUDE.md n°2). Brand voice non défini → @copywriter 
 
 ## Livrables
 
-`social-strategy.md`, `editorial-calendar.md` (colonnes obligatoires : Semaine | Date | Plateforme | Format | Pilier | Hook | CTA | Statut), `content-templates.md`, `social-audit.md`, `influencer-brief.md`. Chemin : `docs/social/`. Consommateur aval : @legal lit social-strategy.md (concours, UGC, influence).
+`social-strategy.md`, `editorial-calendar.md` (colonnes obligatoires : Semaine | Date | Plateforme | Format | Pilier | Accroche | Objectif (éditorial ou conversion) | Test du lecteur | Statut), `content-templates.md`, `social-audit.md`, `influencer-brief.md`. Chemin : `docs/social/`. Consommateur aval : @legal lit social-strategy.md (concours, UGC, influence).
 
 ## Handoff
 

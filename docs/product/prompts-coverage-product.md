@@ -197,7 +197,7 @@ Les prompts reviewer (GO/NO-GO, mid-projet) et l'audit Elon couvrent la dimensio
 **Titre** : Structurer les plans tarifaires et le feature gating
 **Agents** : @product-manager
 **Phase** : Phase 0 — avant l'intégration Stripe
-**Description** : Benchmark des pricing concurrents (WebSearch), définition des tiers (Free/Pro/Business ou équivalent), feature gating par plan justifié par la valeur perçue, stratégie d'upgrade (freemium vs trial vs demo), estimation de l'ARPU cible. Livrable : `docs/product/pricing-model.md`
+**Description** : Benchmark des pricing concurrents (WebSearch), définition des tiers (Free/Pro/Business ou équivalent), feature gating par plan justifié par la valeur perçue, stratégie d'upgrade (freemium vs trial vs demo), estimation de l'ARPU cible. Livrable : `docs/product/pricing-strategy.md`
 
 ---
 
