@@ -48,7 +48,7 @@ ORGA-<projet>/
 
 | Source | Accès |
 |---|---|
-| Google Search Console | Compte de service `.json` rangé dans le dossier outils du Drive, à côté de `_Cles-API.md` |
+| Google Search Console | Compte de service `.json` dans le **même dossier Drive que `_Cles-API.md`** (chercher ce titre, puis lister son dossier parent) |
 | Bing Webmaster Tools | Variable d'environnement `BING_WEBMASTER_API_KEY` ; sinon `_Cles-API.md` (Drive, dossier outils) |
 | Umami | Variable d'environnement `UMAMI_API_KEY` (+ `NEXT_PUBLIC_UMAMI_WEBSITE_ID`), présente dans les sessions |
 | Stats sociales, commentaires, retours terrain | Export de Grok dans `04-Relais/grok-vers-claude/` |
