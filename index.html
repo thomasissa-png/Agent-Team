@@ -1087,7 +1087,7 @@ Critère : chaque document doit être spécifique au projet (pas un template gé
 
 AVANT de rédiger les specs, relire docs/product/discovery-map.md et docs/product/assumption-map.md (produits par « Vision produit & roadmap ») et les compléter ; s'ils sont absents, produire le Discovery Protocol : docs/product/discovery-map.md (Opportunity Solution Tree : outcome désiré → opportunités → solutions → experiments). Chaque feature doit être liée à une opportunité documentée.
 
-Produire l'Assumption Mapping : docs/product/assumption-map.md. Pour chaque feature majeure : hypothèse, niveau de preuve, test de validation, statut. Les hypothèses à faible preuve sur des sujets critiques (pricing, adoption) doivent être testées AVANT d'écrire les user stories.
+Assumption Mapping (compléter l'existant ou produire) : docs/product/assumption-map.md. Pour chaque feature majeure : hypothèse, niveau de preuve, test de validation, statut. Les hypothèses à faible preuve sur des sujets critiques (pricing, adoption) doivent être testées AVANT d'écrire les user stories.
 
 Pour chaque feature du backlog prioritaire, produis les specs fonctionnelles détaillées en suivant le template user story obligatoire de product-manager.md :
 1. User stories avec critères d'acceptation vérifiables (Given/When/Then) — minimum 9 critères par story : 3 happy path + 2 erreur + 2 cas limites + 1 permissions + 1 données existantes.
@@ -1309,7 +1309,7 @@ Puis @fullstack : prends docs/design/design-tokens.json et implémente les token
 
 Anti-timeout : ce livrable peut dépasser 150 lignes. Écrire d'abord le fichier avec la structure (tokens + premiers composants prioritaires) via Write, puis compléter composant par composant via Edit.
 
-Critères de validation : tous les tokens sont définis dans design-tokens.json, chaque composant a ses états documentés, les contrastes passent WCAG 2.2 AA, le design est compatible avec un LCP < 2.5s.`
+Critères de validation : tous les tokens sont définis dans design-tokens.json, chaque composant a ses états documentés, les contrastes passent WCAG 2.2 AA, le design est compatible avec un LCP < 2.5s, docs/design/page-compositions.md couvre chaque page client-facing.`
       },
       {
         title:"Brand voice & identité verbale",
@@ -1445,7 +1445,7 @@ Critères de validation : chaque composant a au minimum 7 états définis, les a
       {
         title:"Design responsive complet",
         agents:["design","ux","fullstack","infrastructure"],
-        quand:"Après le design system, AVANT l'implémentation, pour spécifier le comportement mobile de tous les composants (basiques ET complexes). 60%+ du trafic est mobile : le responsive n'est pas optionnel. Si coupure : 'Lis docs/design/design-system.md section Responsive, quels agents restent ?'",
+        quand:"Après le design system, AVANT l'implémentation, pour spécifier le comportement mobile de tous les composants (basiques ET complexes). Une grande part du trafic est mobile : le responsive n'est pas optionnel. Si coupure : 'Lis docs/design/design-system.md section Responsive, quels agents restent ?'",
         prompt:`@design Lis docs/design/design-system.md (tokens, composants). S'il n'existe pas, pose-moi les questions pour le créer et génère-le avant de continuer. Lis aussi docs/ux/wireframes.md pour identifier les écrans à adapter.
 
 Produis les specs responsive pour les composants et layouts critiques. Format par composant/layout :
@@ -2095,7 +2095,7 @@ Contenu automatisé : garde-fou contre la pénalité Google « scaled content ab
 
 Audit SEO complet :
 1. Technique : Core Web Vitals (LCP < 2.5s, CLS < 0.1, INP < 200ms), données structurées JSON-LD (Organization, Product, FAQ, BreadcrumbList), sitemap.xml, robots.txt, canonical URLs, hreflang si multilingue.
-2. On-page : meta title/description (< 60 / < 155 chars, avec CTA), headings H1-H3 (hiérarchie sémantique, un seul H1), alt texts images, URLs slug-friendly.
+2. On-page : meta title/description (< 60 / < 155 chars ; pages de conversion : appel à l'action clair ; articles : ce que le lecteur va apprendre, sans appel commercial), headings H1-H3 (hiérarchie sémantique, un seul H1), alt texts images, URLs slug-friendly.
 3. Maillage interne : structure en silo, pages orphelines, anchor texts.
 4. Keyword research approfondie (via WebSearch — données réelles, jamais inventées) :
    a. Mots-clés primaires (5-10) : requêtes à fort volume ET forte intention commerciale. Pour chaque : volume mensuel estimé, difficulté (KD), intention (informationnelle / navigationnelle / transactionnelle / commerciale), CPC indicatif, page cible, position actuelle si disponible.
@@ -2217,7 +2217,7 @@ Critères de validation : chaque document est calibré sur le persona (pas gén�
       {
         title:"Stratégie earned media & visibilité presse",
         agents:["growth","copywriter","seo"],
-        quand:"Produit lancé, besoin de couverture presse en ligne SANS équipe PR. Automatisable par IA à 80-100%. Budget des communiqués vérifié par WebSearch à la date du jour.",
+        quand:"Produit lancé, besoin de couverture presse en ligne SANS équipe PR. Largement automatisable par IA. Budget des communiqués vérifié par WebSearch à la date du jour.",
         prompt:`@growth Lis project-context.md et docs/strategy/brand-platform.md. Active le module Earned Media Distribution (7 pipelines documentés dans ton protocole).
 
 Produis docs/growth/earned-media-plan.md :
@@ -2256,7 +2256,7 @@ Stratégie social media complète :
 7. Formats natifs : carrousels, threads, vidéos courtes, polls, stories, adaptés aux algorithmes actuels (vérifiés par WebSearch).
 8. Rythme de publication : fréquence réaliste (3 posts/semaine > 7 bâclés).
 9. KPIs par plateforme : reach, engagement rate, clicks, conversions. Benchmarks sectoriels.
-10. Automatisation : workflow de génération et scheduling des posts via IA, repurposing automatique. L'automatisation sert la régularité du rythme défini au point 8, jamais le volume. Si le projet utilise les agents Grok en post-lancement (.claude/workflows/revue-hebdo-organique.md) : Claude prépare les posts (textes et visuels finaux), Grok les publie et gère les commentaires, pas de scheduler en parallèle (jamais deux canaux de publication pour un même compte).
+10. Automatisation : workflow de génération et scheduling des posts via IA ; déclinaison d'un article seulement quand une idée tient seule. L'automatisation sert la régularité du rythme défini au point 8, jamais le volume. Si le projet utilise les agents Grok en post-lancement (.claude/workflows/revue-hebdo-organique.md) : Claude prépare les posts (textes et visuels finaux), Grok les publie et gère les commentaires, pas de scheduler en parallèle (jamais deux canaux de publication pour un même compte).
 
 Livrable : docs/social/social-strategy.md.
 
@@ -2339,7 +2339,7 @@ Critères de validation : le K-factor cible est défini, les anti-abus sont en p
       {
         title:"Réduire le churn et fidéliser les utilisateurs",
         agents:["growth","data-analyst","copywriter"],
-        quand:"Produit en production avec des utilisateurs : le churn est le premier ennemi de la croissance. Réduire le churn de 5% augmente les profits de 25-95%. 3 agents. Si coupure : 'Lis docs/growth/retention-playbook.md, quels agents restent ?'",
+        quand:"Produit en production avec des utilisateurs : le churn est le premier ennemi de la croissance. 3 agents. Si coupure : 'Lis docs/growth/retention-playbook.md, quels agents restent ?'",
         prompt:`@growth Lis docs/analytics/kpi-framework.md et docs/analytics/tracking-plan.md. S'ils n'existent pas, pose-moi les questions pour les créer (KPIs AARRR, events de rétention, outils analytics) et génère-les avant de continuer. Si des données de cohortes sont disponibles, colle-les dans le prompt.
 
 Playbook de rétention complet :
@@ -3059,7 +3059,7 @@ Critères de validation : chaque type de monitoring est configuré avec des seui
       {
         title:"Audit accessibilité RGAA/WCAG",
         agents:["ux","fullstack","legal"],
-        quand:"Avant la mise en production, ou après une refonte. L'accessibilité est une obligation légale en France (RGAA) et une bonne pratique UX : 15% de la population mondiale a un handicap. Audit détaillé + corrections code. Si coupure : 'Lis docs/ux/accessibility-audit.md, quels agents restent ?'",
+        quand:"Avant la mise en production, ou après une refonte. L'accessibilité est une obligation légale en France (RGAA) et une bonne pratique UX : 16 % de la population mondiale vit avec un handicap important (OMS). Audit détaillé + corrections code. Si coupure : 'Lis docs/ux/accessibility-audit.md, quels agents restent ?'",
         prompt:`@ux Lis project-context.md (type de site, audience). Lis docs/ux/ux-audit.md et docs/design/design-system.md s'ils existent. S'ils n'existent pas, pose-moi les questions sur le type de site (vitrine, SaaS, e-commerce), l'audience cible, et les obligations légales connues (secteur public et entreprises > 250 M€ de CA = RGAA ; depuis le 28 juin 2025, European Accessibility Act pour les services B2C comme l'e-commerce, hors microentreprises).
 
 Audit accessibilité complet RGAA en vigueur (4.1.2, ou RGAA 5 s'il est publié : vérifier par WebSearch à la date du jour) et WCAG 2.2 AA :

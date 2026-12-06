@@ -163,3 +163,34 @@ Vérifiés sains sur les points sensibles : phases, ordre et checkpoints de « L
 - Agent à relancer : un applicateur sur index.html (sérialisé, fichier à risque), puis @agent-factory pour les points hors périmètre 1, 2 et 4.
 - Points d'attention : insérer [TDL] et [JUR] mot pour mot ; après application, Grep `Test du lecteur` sur index.html doit renvoyer au moins 25 occurrences et Grep `CTA)` dans les prompts Contenu et Automatisation, 0.
 ---
+
+## Contre-revue (commit 476e2ce) | 2026-12-06
+
+1. **C01-C75 présentes et lisibles.** Les 75 textes `new` sont retrouvés par Grep à leur place. Il reste 0 marqueur `[TDL]`, `[JUR]` ou `↵` non résolu, et 0 ancien texte : hashtag brandé, Hooks & Copywriting, 15/20 posts, 0.01, 8/10, 7/10, 80 %, intro hook, amplifier le lancement, pricing-model, @reviewer ou @elon. « Test du lecteur » apparaît sur 26 lignes, [JUR] sur 8 lignes. J'ai lu les zones d'insertion : C01 l.550, C07 (points 11 et 12, numérotation continue), C08, C21 (point 10 puis Livrable), C23, C24, C36, C62-C63, C74. Aucun doublon avec la phrase voisine.
+2. **Les 95 champs `quand` ont été relus (et non un échantillon de 20).** Aucune régression de sens. La reformulation « ou directement, l'agent créera » (l.1017, 1248, 1288, 1317) est un peu raide mais garde le sens. Ce n'est pas corrigé, ce serait cosmétique. Trois chiffres sans source subsistent (R7).
+3. **Les 5 « CTA) » restants :**
+   - Brand voice l.1324 (landing) : acceptable, page de conversion.
+   - Outils de vente l.2210 (deck) : acceptable, document de vente.
+   - PLG l.2379 (upgrade in-app) : acceptable, conversion.
+   - Revue finale l.2746 (hiérarchie d'une page produit) : acceptable.
+   - SEO l.2098 (« meta description avec CTA ») : **non acceptable en l'état**. La consigne vaut aussi pour les articles éditoriaux (R1).
+4. **Les 4 agents sont cohérents avec les prompts :**
+   - Chemin pricing unique (product-manager.md:94, growth.md:23 et 72, sales-enablement.md:23 ; 0 « growth/pricing » ou « pricing-model »).
+   - Test du lecteur présent dans growth.md:68, sales-enablement.md:66 (questions 2 à 5 + zéro autopromotion) et ia.md:99 (critère d'éval), ce qui s'accorde avec C34 et C54.
+   - social.md : calendrier sans colonne CTA, Grok seul canal de publication, accroches compatibles avec C38.
+   - Deux écarts mineurs restent (R3, R4).
+
+**Corrections résiduelles (toutes P2, pas de nouvelle revue nécessaire, contrôle par Grep) :**
+- **R1** E5 | index.html l.2098 SEO | old: `(< 60 / < 155 chars, avec CTA)` | new: `(< 60 / < 155 chars ; pages de conversion : appel à l'action clair ; articles : ce que le lecteur va apprendre, sans appel commercial)`
+- **R2** E2 | index.html l.2259 Social media | old: `workflow de génération et scheduling des posts via IA, repurposing automatique.` | new: `workflow de génération et scheduling des posts via IA ; déclinaison d'un article seulement quand une idée tient seule.` (aligné sur C48)
+- **R3** E2 | social.md:36 | old: `quelques-uns ciblés, jamais en rafale` | new: `2 maximum, ciblés, jamais en rafale` (aligné sur C32)
+- **R4** E5 | social.md:40 | old: `budget ads 0 → 100% organique + boucles virales` | new: `budget ads 0 → 100% organique + partage par les lecteurs (jamais d'engagement artificiel)`
+- **R5** E3 | index.html l.1312 Design system | old: `le design est compatible avec un LCP < 2.5s.` | new: `le design est compatible avec un LCP < 2.5s, docs/design/page-compositions.md couvre chaque page client-facing.` (le livrable ajouté par C21 n'a pas de critère de validation)
+- **R6** E2 | index.html l.1090 Specs | old: `Produire l'Assumption Mapping : docs/product/assumption-map.md.` | new: `Assumption Mapping (compléter l'existant ou produire) : docs/product/assumption-map.md.` (cohérent avec C08)
+- **R7** E1 (G13, texte visible) | index.html :
+  - l.2342 : supprimer ` Réduire le churn de 5% augmente les profits de 25-95%.`
+  - l.1448 : old `60%+ du trafic est mobile` | new `Une grande part du trafic est mobile`
+  - l.3062 : old `15% de la population mondiale a un handicap` | new `16 % de la population mondiale vit avec un handicap important (OMS)`
+  - l.2220 : old `Automatisable par IA à 80-100%.` | new `Largement automatisable par IA.`
+
+**Verdict : GO.** Les 75 corrections sont conformes, sans régression, et le contrat 1-6 est tenu. R1-R7 sont des finitions P2 à appliquer dans la foulée, sans nouvelle contre-revue. Vérifié : Grep des 75 textes `new` et des anciens textes, lecture des 95 champs `quand` (l.534-3769), Grep `CTA\)`, Grep des 5 agents. Le rendu navigateur n'a pas été testé (bouton Copier) : c'est à faire par l'applicateur.
