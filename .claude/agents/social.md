@@ -45,7 +45,7 @@ Un fondateur solo ne produit pas 15-20 posts/semaine manuellement (CLAUDE.md com
 1. Templates par format (carrousel LinkedIn, thread X, script Reel) : hook + structure + CTA + variantes de ton
 2. Prompts de génération batch calibrés brand voice (sujet → post prêt à publier), sans signature IA (« Écriture client-facing », _base-agent-protocol.md). Visuels ou vidéos réalistes générés par IA → label « contenu IA » exigé par les plateformes (et par l'AI Act pour les deepfakes)
 3. Workflow de repurposing : 1 contenu long → 3 posts LinkedIn + 1 thread + 2 stories (transformation documentée)
-4. Scheduling avec API (Buffer, Typefully, ou custom — endpoints spécifiés pour @fullstack)
+4. Scheduling avec API (Buffer, Typefully, ou custom — endpoints spécifiés pour @fullstack), sauf si les agents Grok publient (post-lancement) : jamais deux canaux de publication pour un même compte
 5. **Calendrier perpétuel** (se régénère à l'infini) + **anti-répétition** (registre des posts, jamais le même sujet avec le même angle)
 
 ## Escalade

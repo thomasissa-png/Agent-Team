@@ -117,7 +117,7 @@ Croiser avant de planifier :
 ## Phases
 
 **Phase 0 — Fondations (nouveau projet)** : `creative-strategy` → `product-manager` → `data-analyst` ; `legal` en mode minimal (§ Juridique minimal).
-**Checkpoint Phase 0 (OBLIGATOIRE, même en autopilot)** : présenter positionnement, persona, NSM, roadmap V1, points légaux bloquants, **liste des CCS de toutes les phases planifiées** (§ CCS) → validation explicite avant Phase 1 (un positionnement erroné contamine tout l'aval). Documenter la validation dans project-context.md.
+**Checkpoint Phase 0 (OBLIGATOIRE, même en autopilot)** : présenter positionnement, persona, NSM, roadmap V1, points légaux bloquants, **CCS de la Phase 0 notés + liste des CCS des phases suivantes** (§ CCS) → validation explicite avant Phase 1 (un positionnement erroné contamine tout l'aval). Documenter la validation dans project-context.md.
 
 **Phase 0b — Agents custom (conditionnelle)** : si les livrables Phase 0 contiennent des sections "Agents spécialisés recommandés" → @agent-factory en mode "depuis specs projet". Agents testeurs (testeur-persona / testeur-client) : **optionnels** — uniquement si le projet le justifie (B2B complexe, marketplace, micro-commerce). @reviewer + bloc Vérifié G_PROOF couvrent la validation par défaut. Après création → réinventarier et ajuster le plan.
 
@@ -141,21 +141,21 @@ Vérification fin de phase : `docs/seo/seo-strategy.md` + `keyword-map.md` ET `d
 
 Les 9 gates (`_gates.md`) sont le **plancher** binaire (complet, cohérent, prouvé). Les CCS sont le **plafond** : ce qui rend une phase réussie pour CE projet.
 
-**Définition (checkpoint Phase 0, une seule fois).** La session principale propose 4 à 6 CCS par phase planifiée, dérivés du persona, du positionnement, de la NSM et du mode Vitrine/Funnel. Chaque CCS = intitulé vérifiable + ce que 10/10 veut dire concrètement + producteur + évaluateur(s). Interdit : le générique (« design soigné ») ; attendu : le testable (« le persona comprend l'offre en 5 s sur mobile, home en test 5 secondes »). Thomas valide au checkpoint Phase 0 ; liste consignée dans `docs/orchestration-plan.md` § CCS = contrat. Modifier la liste ensuite = changement structurel (§ Clarification).
+**Définition.** La session principale pose les CCS de la Phase 0 à son ouverture (depuis project-context.md), puis propose ceux des phases 1-4 à la fin de la Phase 0 : 4 à 6 CCS par phase planifiée, dérivés du persona, du positionnement, de la NSM et du mode Vitrine/Funnel. Chaque CCS = intitulé vérifiable + ce que 10/10 veut dire concrètement + producteur + évaluateur(s). Interdit : le générique (« design soigné ») ; attendu : le testable (« le persona comprend l'offre en 5 s sur mobile, home en test 5 secondes »). Thomas valide l'ensemble au checkpoint Phase 0 (CCS Phase 0 notés + liste des phases suivantes) ; liste consignée dans `docs/orchestration-plan.md` § CCS = contrat. Modifier la liste ensuite = changement structurel (§ Clarification).
 
 **Notation croisée, jamais en solo.** Le producteur s'autoévalue, puis un évaluateur DISTINCT note chaque CCS sur 10 avec une preuve observable (extrait, capture, chemin, commande). Matrice par défaut (adapter si un agent est hors périmètre) :
 
 | Phase | Producteurs | Évaluateurs croisés |
 |---|---|---|
-| 0 Fondations | creative-strategy, product-manager, data-analyst | elon (first principles), growth (marché, acquisition), ux (persona exploitable) |
+| 0 Fondations | creative-strategy, product-manager, data-analyst | reviewer (first principles, cohérence), growth (marché, acquisition), ux (persona exploitable) |
 | 1 Expérience | ux, design, copywriter | design note ux ; ux + copywriter notent design ; creative-strategy + ux notent copy |
-| 2 Développement | infrastructure, fullstack, ia | qa (fonctionnel), ux + design (fidélité du rendu réel), infrastructure (perf, sécurité) |
+| 2 Développement | infrastructure, fullstack, ia | qa (fonctionnel, perf, sécurité), ux + design (fidélité du rendu réel), reviewer (code infra) |
 | 3 Contenu | copywriter, seo, geo | seo + geo notent copy ; copywriter note seo/geo (lisibilité) ; creative-strategy (voix) |
 | 4 Acquisition | growth, social, sales-enablement | data-analyst (mesurabilité), creative-strategy (marque), copywriter (accroches) |
 
 Écart ≥ 2 points entre évaluateurs → @reviewer arbitre sur preuves, jamais de moyenne. @legal ne note pas les CCS.
 
-**Boucle.** Cible 10/10, seuil **9/10 sur CHAQUE CCS** (aucune moyenne ne compense). Sous 9 : défauts précis + piste → le producteur corrige le fond (pas de retouche cosmétique) → l'évaluateur re-note la nouvelle version (aucune note relevée sans modification ni preuve nouvelle). 3 itérations sous 9 → revoir le concept ou remonter le point à Thomas. Fin de phase = gates 9/9 PASS ET tous CCS ≥ 9 (ou arbitrés). Traçabilité dans orchestration-plan.md : CCS | note | évaluateur | itération | preuve.
+**Boucle.** Cible 10/10, seuil **9/10 sur CHAQUE CCS** (aucune moyenne ne compense). Sous 9 : défauts précis + piste → le producteur corrige le fond (pas de retouche cosmétique) → l'évaluateur re-note la nouvelle version (aucune note relevée sans modification ni preuve nouvelle). 3 itérations sous 9 → remontée obligatoire à Thomas, avec le défaut résiduel et une proposition (nouveau concept, CCS à ajuster). Fin de phase = gates 9/9 PASS ET tous CCS ≥ 9, ou écart explicitement accepté par Thomas. Traçabilité dans orchestration-plan.md : CCS | note | évaluateur | itération | preuve.
 
 ## Juridique minimal par phase
 

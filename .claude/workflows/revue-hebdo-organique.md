@@ -20,7 +20,7 @@ Agents mobilisés par la session principale : @data-analyst (mesures), @seo, @ge
 3. Ne jamais simuler Grok : ni sa réponse, ni sa validation, ni sa lecture d'un document. Pas de relais reçu = étape « en attente Grok », écrite comme telle.
 4. Une action proposée n'est pas une action réalisée. Statuts : à faire / en cours / à valider / réalisé et vérifié / bloqué.
 5. Qualité, crédibilité et règles de Thomas avant volume, portée ou viralité.
-6. Pas de bruit : la synthèse est courte, les détails restent dans le Drive. Pas de réécriture du référentiel dans chaque revue.
+6. Pas de bruit : détails dans le Drive, jamais recopiés dans la revue.
 
 ## 1. Dossier Drive organique (structure fixe)
 
@@ -28,7 +28,8 @@ Nom : `ORGA-<projet>` dans le Drive de Thomas. Créé à la mise en place (§ 7)
 
 ```
 ORGA-<projet>/
-├─ 00-LISEZMOI.md          règles du dossier, jour/heure de revue, versions actives, qui écrit où
+├─ 00-LISEZMOI.md          règles du dossier, « Prochaine revue » (date, heure UTC, semaine AAAA-Wss),
+│                          versions actives, qui écrit où
 ├─ 01-Referentiel/         exigences de Thomas, stratégie et playbook (SEO/GEO + social),
 │                          cartographie de couverture, informations de référence de la marque,
 │                          registre robots/IA, jeu de 20-30 requêtes IA
@@ -37,11 +38,11 @@ ORGA-<projet>/
 ├─ 03-Production/AAAA-Wss/ posts de la semaine : texte final + visuel final + statut qualité
 ├─ 04-Relais/
 │  ├─ claude-vers-grok/    écrit UNIQUEMENT par Claude (AAAA-Wss.md)
-│  └─ grok-vers-claude/    écrit UNIQUEMENT par Grok  (AAAA-Wss.md)
+│  └─ grok-vers-claude/    écrit UNIQUEMENT par Grok : AAAA-Wss-donnees.md + AAAA-Wss-diagnostic.md
 └─ 05-Journal/             une entrée par revue : bilan, décisions, preuves, enseignements, méthodes
 ```
 
-Écriture concurrente interdite : chacun écrit dans sa zone ; Claude consolide dans 01, 02 et 05. Fichiers versionnés par semaine (`AAAA-Wss`, semaine ISO).
+Écriture concurrente interdite : chacun écrit dans sa zone ; Claude consolide dans 01, 02, 03 et 05. `AAAA-Wss` = semaine ISO **de la revue Claude** (celle affichée dans « Prochaine revue »), même pour un dépôt de Grok la veille.
 
 ## 2. Accès aux données (Claude mesure lui-même)
 
@@ -51,28 +52,30 @@ ORGA-<projet>/
 | Bing Webmaster Tools | Variable d'environnement `BING_WEBMASTER_API_KEY` ; sinon `_Cles-API.md` (Drive, dossier outils) |
 | Umami | Variable d'environnement `UMAMI_API_KEY` (+ `NEXT_PUBLIC_UMAMI_WEBSITE_ID`), présente dans les sessions |
 | Stats sociales, commentaires, retours terrain | Export de Grok dans `04-Relais/grok-vers-claude/` |
-| Tests IA (ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok) | Jeu de requêtes de `01-Referentiel/`, exécuté selon les accès réels, conditions notées |
+| Tests IA | Jeu de requêtes de `01-Referentiel/` : API avec recherche web quand une clé existe (OpenAI, Anthropic, Gemini, Perplexity) ; tests Grok exécutés par Grok ; plateforme sans accès = « indisponible » |
 
-Lire un secret au moment de l'appel, **ne jamais recopier une valeur** dans le repo, le Drive, le chat ou un log. Accès manquant ou refusé : demander l'export à Grok via le relais et marquer la donnée « indisponible », sans l'estimer.
+Lire un secret au moment de l'appel, **ne jamais recopier une valeur** dans le repo, le Drive, un relais, le chat ou un log. Le `.json` Search Console est téléchargé dans le scratchpad de la session (hors repo) et supprimé en fin de session. Accès manquant : demander l'export à Grok via le relais, donnée « indisponible » en attendant, jamais estimée.
+
+**Flux de données (les sous-agents n'ont ni Bash ni Drive).** La session principale fait seule les appels API et les échanges Drive : elle dépose extraits et documents utiles dans `<scratchpad>/orga/AAAA-Wss/` (hors repo), puis passe des chemins locaux aux agents, qui écrivent leurs livrables au même endroit. Elle les relit, puis les publie dans le Drive. Visuels : @design produit en SVG/HTML, la session principale rend le PNG à la taille finale (Playwright), contrôle le rendu mobile, puis le dépose dans `03-Production/`.
 
 ## 3. Calendrier de la semaine (asynchrone, sans attente)
 
 | Moment | Qui | Quoi |
 |---|---|---|
-| J-1 (au plus tard 12 h avant la revue) | Grok | Dépose `grok-vers-claude/AAAA-Wss.md` : § Données (stats sociales 7 j et 28 j, posts publiés avec liens, commentaires notables, incidents, opportunités) puis § Diagnostic Grok (séparé) |
+| Au plus tard 12 h avant la revue | Grok | Dépose `AAAA-Wss-donnees.md` (stats sociales 7 j et 28 j, posts publiés avec liens, commentaires notables, incidents, opportunités) et, à part, `AAAA-Wss-diagnostic.md` |
 | J (heure de reset du quota hebdo + 30 min) | Claude | Revue complète (§ 4), tâche planifiée créée à la mise en place |
-| J+2 | Claude | Passe courte : objections de Grok sur les posts → corrections → revalidation. Rien à traiter → la session se termine en une ligne |
-| Continu | Grok | Publie les posts validés aux dates prévues, gère commentaires et interactions selon la méthode active |
+| J+2 | Claude | Passe courte, lit le § Critiques du `-donnees.md` de la semaine courante (celle de la prochaine revue) : posts refusés par Grok → corrections → nouvelle soumission ; accords de Grok reportés en « validé » dans `03-Production`. Rien à traiter → fin en une ligne |
+| Continu | Grok | Publie aux dates prévues les posts qu'il a acceptés (son accord écrit dans son relais vaut validation), gère commentaires et interactions selon la méthode active |
 
 ## 4. La revue en 7 étapes
 
 Chaque étape a un résultat vérifiable avant de passer à la suivante. Un blocage n'arrête pas les travaux indépendants : on garde le statut réel de l'étape.
 
-**1. Reprendre.** `Brief compris` + `Plan`. Lire : dernière entrée de `05-Journal`, relais Grok de la semaine, plan d'actions ouvert, versions actives de `01-Referentiel`. Écrire l'accusé de réception (références lues + statut) en tête de `claude-vers-grok/AAAA-Wss.md`. Relais Grok absent → le noter, continuer avec les données propres à Claude.
+**1. Reprendre.** `Brief compris` + `Plan`. Lire : dernière entrée de `05-Journal`, `AAAA-Wss-donnees.md` de Grok (PAS encore son diagnostic), plan d'actions ouvert, versions actives de `01-Referentiel`. Écrire l'accusé de réception (références lues + statut) en tête de `claude-vers-grok/AAAA-Wss.md`. Relais Grok absent → le noter, continuer avec les données propres à Claude.
 
 **2. Mesurer.** @data-analyst + @seo : GSC, Bing, Umami (7 j vs 7 j précédents, 28 j vs 28 j précédents, fenêtres comparables, délais de remontée). Tests IA sur le sous-ensemble prioritaire du jeu de requêtes (jeu complet : dernière revue du mois). Stats sociales depuis le § Données de Grok. Prévu/réalisé : chaque engagement de la semaine passée → réalisé/non réalisé + preuve (URL, commit, capture). Tableau de bord mis à jour : source, période, valeur, comparaison, commentaire si variation significative. Petits échantillons signalés, médiane si valeurs atypiques.
 
-**3. Diagnostiquer et se challenger.** Claude écrit son diagnostic **avant** de lire le § Diagnostic Grok : forces, problèmes, hypothèses causales, opportunités. Puis confrontation : accords, désaccords (tranchés par les preuves, la valeur pour l'audience et l'objectif), objections utiles conservées. Questions clés : qu'est-ce qui a produit un résultat et quelle preuve l'établit ? Qu'est-ce qui n'est pas encore interprétable ? Progressons-nous par efficacité ou seulement par volume ? Qu'aurions-nous dû mieux faire, chacun ? Si on repartait de zéro, que changerait-on ? Distinguer faits, hypothèses, décisions. Pas de changement de fond sur une fluctuation isolée. Contrôle santé : SEO technique rapide (indexation, sitemaps, robots, erreurs, CWV), cohérence des informations publiques (site, profils, données structurées, réponses IA) et patrimoine en rotation (pages stratégiques et en régression chaque semaine, le reste mensuellement).
+**3. Diagnostiquer et se challenger.** Claude écrit son diagnostic dans le journal **avant** d'ouvrir `AAAA-Wss-diagnostic.md` de Grok : forces, problèmes, hypothèses causales, opportunités. Puis confrontation : accords, désaccords (tranchés par les preuves, la valeur pour l'audience et l'objectif), objections utiles conservées. Questions clés : quelle preuve établit ce qui a marché ? Progressons-nous par efficacité ou seulement par volume ? Qu'aurions-nous dû mieux faire, chacun ? Distinguer faits, hypothèses, décisions. Pas de changement de fond sur une fluctuation isolée. Contrôle santé : SEO technique rapide (indexation, sitemaps, robots, erreurs, CWV), cohérence des informations publiques (site, profils, données structurées, réponses IA) et patrimoine en rotation (pages stratégiques et en régression chaque semaine, le reste mensuellement).
 
 **4. Décider.** 3 priorités P1 (5 maximum) hors P0, chacune : décision (conserver / arrêter / amplifier / améliorer / tester), preuve, modification concrète, responsable (Claude, Grok ou Thomas), échéance, critère de réussite, date de réévaluation. Actions ouvertes réévaluées avant d'en ajouter ; aucun retard reporté en silence. Expérimentations : 2-3 actives maximum, chacune avec hypothèse, variable unique, référence, métrique, durée, règle de décision. Pas de quota à remplir.
 
@@ -81,9 +84,9 @@ Chaque étape a un résultat vérifiable avant de passer à la suivante. Un bloc
 - SEO/GEO : corrections et contenus du site autorisés appliqués (commit + déploiement par la chaîne existante), maillage dans les deux sens, IndexNow si configuré, puis vérification du rendu réel en ligne.
 - Consignes de commentaires mises à jour pour Grok (cibles, ton, exemples à reproduire ou à éviter).
 
-**6. Contrôler.** Chaque post et contenu suit la grille (§ 5) avec notation croisée entre agents Claude (le producteur ne se note jamais seul). Puis statut « à valider Grok » : Grok fait sa critique terrain avant publication et peut refuser, motifs à l'appui. Ses objections sont traitées à la passe J+2.
+**6. Contrôler.** Chaque post et contenu suit la grille (§ 5) avec notation croisée entre agents Claude (le producteur ne se note jamais seul). Puis statut « à valider Grok » : Grok fait sa critique terrain sous 24 h. Son accord écrit vaut validation et il peut publier ; un refus motivé bloque le post jusqu'à la passe J+2. Les posts des 2 premiers jours sont donc soumis en priorité.
 
-**7. Capitaliser, transmettre, clôturer.** Entrée unique dans `05-Journal` (format § 6). Changements de méthode arrivés à échéance évalués sur preuves (conserver / ajuster / retirer / prolonger). Relais `claude-vers-grok/AAAA-Wss.md` complété : décisions, posts validés + dates, consignes de commentaires, données attendues, version des documents. Synthèse courte en message final de la session (notification à Thomas).
+**7. Capitaliser, transmettre, clôturer.** Entrée unique dans `05-Journal` (format § 6). Changements de méthode arrivés à échéance évalués sur preuves (conserver / ajuster / retirer / prolonger). Relais `claude-vers-grok/AAAA-Wss.md` complété : décisions, posts validés + dates, consignes de commentaires, données attendues, version des documents. « Prochaine revue » de `00-LISEZMOI.md` avancée à la semaine suivante (date, heure UTC, `AAAA-Wss`). Synthèse courte en message final de la session (notification à Thomas).
 
 ## 5. Grille qualité commune (création et post-lancement)
 
@@ -116,20 +119,20 @@ Période : ... | Relais Grok lu : oui (fichier) / non (en attente)
 ## Santé SEO et IA  anomalies, contrôles impossibles, divergences publiques
 ## Semaine suivante 3-5 priorités, responsables, échéances, posts produits et statut qualité
 ## Arbitrages Thomas   décision attendue + recommandation + conséquence, sinon « aucun »
-## Tendance         performance / créativité / stratégie / maîtrise des exigences / autonomie (1 ligne chacune)
+## Tendance         1 ligne : performance, créativité, stratégie, maîtrise des exigences, autonomie
 ```
 
 La synthèse envoyée à Thomas reprend uniquement Résultats (3 lignes), Réalisé (3 lignes) et Arbitrages.
 
 ## 7. Mise en place (une fois par projet, à la première revue)
 
-1. Créer `ORGA-<projet>` (§ 1) ; y consolider la stratégie SEO/GEO/social issue des livrables de création (`docs/seo`, `docs/geo`, `docs/social`). Le Drive devient la source de vérité organique ; ajouter dans chaque doc repo concerné une ligne qui pointe vers le Drive.
+1. Créer `ORGA-<projet>` (§ 1) **via le connecteur Drive** : il ne peut modifier que les fichiers qu'il a créés, donc Claude crée lui-même ses dossiers et documents (jamais repris d'un fichier créé à la main) ; y consolider la stratégie SEO/GEO/social issue des livrables de création (`docs/seo`, `docs/geo`, `docs/social`). Le Drive devient la source de vérité organique ; ajouter dans chaque doc repo concerné une ligne qui pointe vers le Drive.
 2. Inventaire des accès réels (§ 2), référence initiale datée, jeu de requêtes IA, registre robots.
-3. Lire `rate_limit_info` dans `get_session` (type `seven_day`, `resetsAt`) → créer avec `create_trigger` (nouvelle session à chaque déclenchement, connecteur Google Drive, notification push) la revue à `resetsAt + 30 min` et la passe J+2. Prompt de la tâche : « Applique `.claude/workflows/revue-hebdo-organique.md` pour <projet> (dossier Drive : <URL>). Mode : revue complète | passe J+2. » À chaque revue, recontrôler `resetsAt` : dérive de plus d'1 h → `update_trigger`.
+3. Lire `rate_limit_info` dans `get_session` (type `seven_day`, `resetsAt`) → créer avec `create_trigger` (nouvelle session à chaque déclenchement, connecteur Google Drive, notification push) la revue à `resetsAt + 30 min` et la passe J+2. Prompt de la tâche : « Applique `.claude/workflows/revue-hebdo-organique.md` pour <projet> (dossier Drive : <URL>). Mode : revue complète | passe J+2. » La session planifiée travaille sur la branche de déploiement du projet selon sa convention (CLAUDE.md / project-context du projet ; PR si le projet l'exige). À chaque revue, recontrôler `resetsAt` : dérive de plus d'1 h → `update_trigger` + mise à jour de « Prochaine revue » dans `00-LISEZMOI.md`.
 4. Générer le brief Grok rempli (`.claude/workflows/brief-grok.md`) dans `00-LISEZMOI.md` et le donner à Thomas, à coller dans les instructions des agents Grok (Claude ne configure pas Grok).
 5. Renseigner `project-context.md` § Post-lancement : URL du dossier Drive, jour et heure de revue, identifiants des tâches planifiées, autorisations.
 
-**Autorisations par défaut** (révisables par Thomas) : Claude corrige et déploie le contenu et le SEO du site ; suppressions, redirections d'URL stratégiques, politique des robots d'entraînement, dépenses et emails (toujours en brouillon) restent soumis à Thomas. Grok publie uniquement les posts au statut « validé » et commente selon la méthode active.
+**Autorisations par défaut** (révisables par Thomas) : Claude corrige et déploie le contenu et le SEO du site ; suppressions, redirections d'URL stratégiques, politique des robots d'entraînement, dépenses et emails (toujours en brouillon) restent soumis à Thomas. Grok publie uniquement les posts validés ou acceptés par écrit dans son relais, et commente selon la méthode active.
 
 ## 8. Fréquences
 

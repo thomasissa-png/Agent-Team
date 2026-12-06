@@ -1,6 +1,6 @@
 # Workflow : relais automatique de session (cloud)
 
-> Une session cloud (claude.ai/code) qui approche de sa limite de contexte passe proprement la main à une session neuve, sans intervention de Thomas, avant que la qualité ne baisse avec les résumés automatiques. Modèle éprouvé sur Levantine (sessions « LEVnn · relève »). Session locale (CLI) ou outils `claude-code-remote` absents : ce workflow ne s'applique pas.
+> Réservé à la session principale (un sous-agent ne lance jamais `create_session`). Une session cloud (claude.ai/code) qui approche de sa limite de contexte passe proprement la main à une session neuve, sans intervention de Thomas, avant que la qualité ne baisse avec les résumés automatiques. Modèle éprouvé sur Levantine (sessions « LEVnn · relève »). Session locale (CLI) ou outils `claude-code-remote` absents : ce workflow ne s'applique pas.
 
 ## 1. Mesurer (ne pas deviner)
 
@@ -29,7 +29,7 @@ Session émettrice : <URL> | Branche : <branche> @ <commit>
 ## Questions ouvertes pour Thomas   ou « aucune »
 ```
 
-Le relais remplace la mémoire de conversation : écrit pour un lecteur qui ne sait rien de la session, sans « comme vu plus haut ».
+Le relais remplace la mémoire de conversation : écrit pour un lecteur qui ne sait rien de la session, sans « comme vu plus haut ». Aucune valeur de secret dedans : seulement le nom de la variable ou l'emplacement de la clé.
 
 ## 3. Lancer la relève
 

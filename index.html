@@ -399,7 +399,7 @@ const AGENTS = [
     id:"legal", name:"Legal", at:"@legal", version:"5.3", model:"claude-sonnet-5-5",
     role:"Juriste digital senior, 19 ans",
     phase:"Phase 0→5 : Parallèle",
-    desc:"Vérifie la conformité juridique en parallèle de toutes les phases : RGPD, CGU/CGV, protection IP, contrats SaaS, EU AI Act.",
+    desc:"Passe en fin de chaque phase sur le strict minimum (3 points bloquants maximum), puis valide la conformité complète avant le lancement : RGPD, CGU/CGV, protection IP, contrats SaaS, EU AI Act.",
     required:["Pays de commercialisation","Données sensibles collectées (santé/finance/mineurs : oui/non)","Utilisation d'IA générative (oui/non)","Modèle économique"]
   },
   {
@@ -2108,7 +2108,7 @@ Critères de validation : le keyword map contient au minimum 20 mots-clés avec 
 
 
 Analyse et plan GEO :
-1. Audit de visibilité actuelle : l'agent n'a pas accès à ChatGPT, Gemini ou Perplexity (WebSearch est un moteur web). Il prépare 10-20 prompts de test (requêtes réelles du persona) ; l'utilisateur les exécute (ou un outil de suivi de citations) et colle les réponses. La marque est-elle mentionnée ? Les concurrents le sont-ils ? Sans réponses : baseline [À MESURER], jamais déduit.
+1. Audit de visibilité actuelle : l'agent n'a pas accès à ChatGPT, Gemini ou Perplexity (WebSearch est un moteur web). Il prépare 20-30 prompts de test (requêtes réelles du persona) ; ils sont exécutés via API quand une clé existe, par les agents Grok pour Grok, sinon par l'utilisateur (ou un outil de suivi de citations) qui colle les réponses. La marque est-elle mentionnée ? Les concurrents le sont-ils ? Sans réponses : baseline [À MESURER], jamais déduit.
 2. Entités nommées : liste des termes, noms et concepts que la marque doit s'approprier dans les réponses des LLM.
 3. Claims vérifiables : assertions factuelles avec sources citables que les LLM peuvent reprendre en confiance.
 4. FAQ optimisée pour les citations IA : format question-réponse structuré, chaque réponse < 3 phrases avec claim vérifiable.
