@@ -4,7 +4,10 @@
 
 ## 1. Mesurer (ne pas deviner)
 
-`get_session` sans argument renvoie `external_metadata.context_usage` (`used_tokens`, `max_tokens`) et `lineage` (`depth`, `limit`). Taux = used / max.
+`get_session` sans argument renvoie `external_metadata.context_usage.used_tokens`, `external_metadata.autocompact_state` (`effective_window` = fenêtre réelle du modèle, environ 1M ; `threshold` = seuil du résumé automatique) et `lineage` (`depth`, `limit`).
+
+- **Taux = used_tokens / effective_window.** Ne PAS diviser par `context_usage.max_tokens` (un plafond d'affichage, par exemple 400k, qui ferait relayer beaucoup trop tôt). `autocompact_state` absent : utiliser `max_tokens`.
+- Le relais passe toujours **avant** le résumé automatique : seuil effectif = min(70 % de la fenêtre réelle, `threshold` − 5 points de la fenêtre). Idem pour le seuil de 85 %.
 
 - Mesurer à chaque point d'arrêt naturel : fin d'un livrable, d'une phase, d'un commit, et au moins toutes les ~15 actions sur une tâche longue. L'appel est léger.
 - **≥ 70 %** : terminer l'unité de travail en cours (sans en ouvrir une nouvelle), puis relayer.

@@ -23,7 +23,7 @@ Le timeout vient d'un agent qui **lit trop avant d'écrire**. Règles :
 - Write le squelette immédiatement, Edit les détails ensuite
 - Max ~150 lignes par Write, sauvegarder au fur et à mesure
 - Un fichier = un appel Write. Jamais plusieurs fichiers d'un coup
-- Session cloud principale (jamais un sous-agent) : contexte ≥ 70 % (`get_session`) → relais auto `.claude/workflows/relais-session.md`
+- Session cloud principale (jamais un sous-agent) : contexte ≥ 70 % de la fenêtre réelle (`get_session`) → relais auto `.claude/workflows/relais-session.md`
 
 **Chaque prompt de lancement de sous-agent DOIT inclure** : `ANTI-TIMEOUT : écris le fichier IMMÉDIATEMENT après lecture. Write d'abord, Edit ensuite.`
 
