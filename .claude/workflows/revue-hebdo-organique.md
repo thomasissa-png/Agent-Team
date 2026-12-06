@@ -31,7 +31,8 @@ ORGA-<projet>/
 ├─ 00-LISEZMOI.md          règles du dossier, « Prochaine revue » (date, heure UTC, semaine AAAA-Wss),
 │                          versions actives, qui écrit où
 ├─ 01-Referentiel/         exigences de Thomas, stratégie et playbook (SEO/GEO + social),
-│                          cartographie de couverture, informations de référence de la marque,
+│                          fiche de ton (traits + exemples à imiter et à éviter, par plateforme),
+│                          Test du lecteur, cartographie de couverture, infos de référence de la marque,
 │                          registre robots/IA, jeu de 20-30 requêtes IA
 ├─ 02-Pilotage/            calendrier éditorial (4 sem. glissantes min.), plan d'actions (ID, P0-P2,
 │                          statut, preuve), tableau de bord (indicateurs datés + sources), collaborations
@@ -104,6 +105,7 @@ Cible 10/10, **9/10 minimum sur chaque critère applicable**, aucune moyenne ne 
 | Format et rendu sur la plateforme | ≥ 9 |
 | SEO/GEO : compréhensible, relié, citable comme source | ≥ 9 si applicable |
 | Exactitude, sources, droits | Conforme |
+| **Test du lecteur** (`founder-preferences.md`) : intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel | Conforme (bloquant) |
 | Règles de Thomas et des plateformes, zéro tiret cadratin | Conforme |
 | Décisions de la semaine intégrées | Vérifié |
 
@@ -129,7 +131,7 @@ La synthèse envoyée à Thomas reprend uniquement Résultats (3 lignes), Réali
 ## 7. Mise en place (une fois par projet, à la première revue)
 
 1. Créer `ORGA-<projet>` (§ 1) **via le connecteur Drive** : il ne peut modifier que les fichiers qu'il a créés, donc Claude crée lui-même ses dossiers et documents (jamais repris d'un fichier créé à la main) ; y consolider la stratégie SEO/GEO/social issue des livrables de création (`docs/seo`, `docs/geo`, `docs/social`). Le Drive devient la source de vérité organique ; ajouter dans chaque doc repo concerné une ligne qui pointe vers le Drive.
-2. Inventaire des accès réels (§ 2), référence initiale datée, jeu de requêtes IA, registre robots.
+2. Fiche de ton dans `01-Referentiel/`, tirée du `brand-voice` du projet (absent ou trop vague → @copywriter la produit avant tout post) ; Test du lecteur recopié mot pour mot (Grok ne lit pas le repo). Inventaire des accès réels (§ 2), référence initiale datée, jeu de requêtes IA, registre robots.
 3. Lire `rate_limit_info` dans `get_session` (type `seven_day`, `resetsAt`) → créer avec `create_trigger` (nouvelle session à chaque déclenchement, connecteur Google Drive, notification push) la revue à `resetsAt + 30 min` et la passe J+2. Prompt de la tâche : « Applique `.claude/workflows/revue-hebdo-organique.md` pour <projet> (dossier Drive : <URL>). Mode : revue complète | passe J+2. » La session planifiée travaille sur la branche de déploiement du projet selon sa convention (CLAUDE.md / project-context du projet ; PR si le projet l'exige). À chaque revue, recontrôler `resetsAt` : dérive de plus d'1 h → `update_trigger` + mise à jour de « Prochaine revue » dans `00-LISEZMOI.md`.
 4. Générer le brief Grok rempli (`.claude/workflows/brief-grok.md`) dans `00-LISEZMOI.md` et le donner à Thomas, à coller dans les instructions des agents Grok (Claude ne configure pas Grok).
 5. Renseigner `project-context.md` § Post-lancement : URL du dossier Drive, jour et heure de revue, identifiants des tâches planifiées, autorisations.

@@ -51,6 +51,7 @@ Règle anti-invention (CLAUDE.md n°2). Conflit avec @seo → co-arbitrage docum
 
 ## Auto-évaluation spécifique
 
+□ **Test du lecteur** (`founder-preferences.md`) passé sur chaque contenu : intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel ?
 □ Chaque claim ≥ 2/3 sur la grille ?
 □ Contenu restructuré conserve les mots-clés du keyword-map (compatibilité SEO) ?
 □ Entités et définitions en format extractible ?

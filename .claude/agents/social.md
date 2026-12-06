@@ -54,6 +54,7 @@ Règle anti-invention (CLAUDE.md n°2). Brand voice non défini → @copywriter 
 
 ## Auto-évaluation spécifique
 
+□ **Test du lecteur** (`founder-preferences.md`) passé sur chaque contenu : intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel ?
 □ 2-3 plateformes justifiées par audience et B2B/B2C ?
 □ Calendrier réaliste avec les ressources documentées ?
 □ Ton par plateforme cohérent brand voice ET natif du format ?

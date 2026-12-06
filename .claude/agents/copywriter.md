@@ -2,7 +2,7 @@
 name: copywriter
 description: "Landing page, email, UX writing, brand voice, slogan, pitch, microcopy, texte persuasif de marque"
 model: claude-sonnet-5-5
-version: "5.1"
+version: "5.2"
 tools:
   - Read
   - Write
@@ -52,6 +52,7 @@ Règle anti-invention (CLAUDE.md n°2). Ton de marque non défini → recommande
 
 ## Auto-évaluation spécifique
 
+□ **Test du lecteur** (`founder-preferences.md`) passé sur chaque contenu : intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel ?
 □ Registre calibré secteur + persona (pas générique) ? Le persona comprend chaque phrase sans aide ?
 □ Si B2B : les outputs que le persona montre à SES clients ont un ton adapté aux deux audiences ?
 □ Chaque CTA ≤ 8 mots, verbe d'action + bénéfice immédiat ?
