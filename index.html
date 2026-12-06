@@ -383,7 +383,7 @@ const AGENTS = [
     required:["Secteur","Persona principal","Problème principal","Alternative actuelle"]
   },
   {
-    id:"product-manager", name:"Product Manager", at:"@product-manager", version:"5.2", model:"claude-sonnet-5-5",
+    id:"product-manager", name:"Product Manager", at:"@product-manager", version:"5.3", model:"claude-sonnet-5-5",
     role:"VP Product, 12 ans",
     phase:"Phase 0 : Produit",
     desc:"Traduit la stratégie en roadmap actionnable : vision produit, specs fonctionnelles, user stories priorisées et backlog.",
@@ -446,7 +446,7 @@ const AGENTS = [
     required:["Stack technique","Hébergement","Budget mensuel infrastructure"]
   },
   {
-    id:"ia", name:"IA", at:"@ia", version:"5.2", model:"claude-opus-5-5",
+    id:"ia", name:"IA", at:"@ia", version:"5.3", model:"claude-opus-5-5",
     role:"AI Engineer, 7 ans en production",
     phase:"Phase 2 : Intelligence",
     desc:"Intègre les API LLM (Claude, GPT, Gemini), conçoit les pipelines IA et optimise le ratio coût/qualité des tokens.",
@@ -467,14 +467,14 @@ const AGENTS = [
     required:["Secteur","Persona principal","Promesse unique"]
   },
   {
-    id:"growth", name:"Growth", at:"@growth", version:"5.2", model:"claude-sonnet-5-5",
+    id:"growth", name:"Growth", at:"@growth", version:"5.3", model:"claude-sonnet-5-5",
     role:"Head of Growth, 10 ans",
     phase:"Phase 4 : Acquisition",
     desc:"Conçoit la stratégie d'acquisition : canaux prioritaires, funnel de conversion, boucles virales, referral et modélisation CAC/LTV.",
     required:["Objectif principal à 6 mois","KPI North Star","Budget mensuel acquisition"]
   },
   {
-    id:"sales-enablement", name:"Sales Enablement", at:"@sales-enablement", version:"5.1", model:"claude-sonnet-5-5",
+    id:"sales-enablement", name:"Sales Enablement", at:"@sales-enablement", version:"5.2", model:"claude-sonnet-5-5",
     role:"Sales Enablement Specialist, 15 ans",
     phase:"Phase 4 : Vente",
     desc:"Produit les outils de vente : propositions commerciales, sales decks, objection handling, ROI calculator, scripts de qualification, séquences outreach B2B.",
@@ -547,6 +547,7 @@ Alternative actuelle : [Ce qu'il fait aujourd'hui sans ton produit — et pourqu
 — POSITIONNEMENT —
 Promesse unique : [Ce qu'on promet et que personne d'autre ne promet — en une phrase actionnable]
 Ton de marque : [Ex : expert et bienveillant / décalé et direct / premium et sobre]
+Mode du site : [Vitrine (identité, crédibilité, CTAs discrets) / Funnel (conversion) / à trancher en Phase 0]
 3 mots qui définissent la marque : [MOT1, MOT2, MOT3]
 Concurrent principal : [NOM] — notre différence : [DIFFÉRENCE]
 
@@ -636,7 +637,7 @@ Ne lance rien — présente juste les recommandations et attends mon choix.`
       {
         title:"Lancer mon projet de A à Z",
         agents:["orchestrator"],
-        quand:"project-context.md existe (créé via le prompt Démarrage ci-dessus) — lance toute la chaîne automatiquement. Projet complet : prévoir plusieurs sessions. Pour reprendre : claude --resume \'nom\' puis \'Lis project-context.md et docs/orchestration-plan.md, continue.\'",
+        quand:"project-context.md existe (créé via le prompt Démarrage ci-dessus) : lance toute la chaîne automatiquement. Projet complet : prévoir plusieurs sessions. Pour reprendre : claude --resume \'nom\' puis \'Lis project-context.md et docs/orchestration-plan.md, continue.\'",
         prompt:`@orchestrator Lance mon projet en mode autopilot (phases 0→5). Objectif : livraison complète — 100% gates PASS (9 gates binaires (voir _gates.md)) partout — le même résultat que si je lançais chaque prompt de la bibliothèque un par un.
 
 Si project-context.md n'existe pas : pose-moi les questions pour le créer (structure : le modèle posé par l'installation, ou le prompt « Définir mon projet »). Ne me renvoie pas au template — crée-le avec moi. Sois exigeant sur la qualité de chaque champ (un persona sans frustration concrète ou un KPI vague = insuffisant, challenge-moi).
@@ -653,7 +654,7 @@ Renforcements spécifiques (en plus de ton protocole standard) :
 5. Dégradation gracieuse si un agent échoue — ne bloque pas la chaîne.
 6. Lis et enrichis docs/lessons-learned.md — format v2 obligatoire (11 colonnes avec Cible propagation, Fichiers impactés, Statut correction, Statut propagation).
 7. Boucle visuelle en Phase 2 : quand @fullstack développe, il DOIT exécuter sa boucle visuelle pour chaque page (screenshot Playwright sur 3 devices, comparaison avec docs/design/page-compositions.md, correction des écarts, sauvegarde dans tests/screenshots/). Vérifier que tests/screenshots/ contient des baselines AVANT de passer à @qa.
-8. Phase 5 — revue finale chirurgicale OBLIGATOIRE : lancer le prompt "Revue finale page par page" — audit de CHAQUE page sur 21 dimensions, correction de TOUS les bugs (P0+P1+P2), puis checklist jour de lancement (GO/NO-GO) + monitoring post-launch.
+8. Phase 5 — revue finale chirurgicale OBLIGATOIRE : lancer le prompt "Revue finale page par page" — audit de CHAQUE page sur 21 dimensions, correction de TOUS les bugs (P0+P1+P2), puis checklist jour de lancement (GO/NO-GO) + monitoring post-launch ; site en ligne : prompt « Mettre en place la revue hebdo organique (Claude × Grok) ».
 9. Checkpoint obligatoire après Phase 0 : présente les fondations stratégiques (persona, positionnement, KPI North Star, scope V1), les points légaux bloquants, les CCS de la Phase 0 notés et la liste des CCS des phases suivantes, pour ma validation avant de lancer la conception.
 10. Testeurs persona/client : créer via @agent-factory uniquement si le projet le justifie (B2B complexe, micro-commerce, marketplace). Plus de Phases dédiées obligatoires — @reviewer + bloc Vérifié G_PROOF couvrent les besoins de validation.
 10b. Critères clés de succès (CCS, section "Critères clés de succès (CCS) par phase" de ton protocole) : pose les CCS de la Phase 0 à son ouverture, propose ceux des phases 1-4 à la fin de la Phase 0 (4 à 6 par phase, testables, propres au projet), consigne-les dans docs/orchestration-plan.md une fois validés. Notation croisée : le producteur s'autoévalue, un évaluateur distinct note chaque CCS sur 10 avec une preuve. Seuil : 9/10 sur CHAQUE CCS (aucune moyenne). Sous 9 : correction du fond puis nouvelle notation ; 3 itérations sous 9 → remonte-moi le défaut résiduel avec une proposition. Fin de phase = gates 9/9 PASS ET tous les CCS ≥ 9 (ou écart que j'ai accepté).
@@ -680,7 +681,7 @@ Renforcements spécifiques (en plus de ton protocole standard) :
     - Pre-commit build check (Règle n°6) : AVANT chaque commit sur src/, exécuter tsc --noEmit && npm run lint && npm run build. Si échec → NE PAS COMMITER.
     - Actions infra (Replit legacy / Cloudflare) : chaque agent qui modifie src/ ou config DOIT lister les actions infra dans son handoff (variables env, packages, migrations).
     - Stack par défaut (préférences fondateur) : Cloudflare Workers, Umami, VPS seulement en renfort ; écart = décision documentée.
-    - Écriture client-facing : accents, zéro tiret cadratin, zéro tic d'écriture IA (_base-agent-protocol.md).
+    - Écriture client-facing : accents, zéro tiret cadratin, zéro tic d'écriture IA (_base-agent-protocol.md). Contenu éditorial (articles, posts, emails, newsletters) : ton de docs/copy/brand-voice.md, zéro auto-promotion, Test du lecteur (founder-preferences.md) sur chaque contenu.
     - Features IA : états d'échec/refus spécifiés, tests avec LLM mocké, code compatible API génération 5.5 (ia.md).
     - Favicons/icônes : @design produit les assets (favicon.ico, PNG, SVG, apple-touch-icon, android-chrome, og-image), @fullstack implémente les balises Metadata API, @seo vérifie (Organization.logo inclus).
 
@@ -695,7 +696,7 @@ Commence.`
       {
         title:"Faire un check-up complet de mon projet",
         agents:["orchestrator","reviewer","elon","qa","seo","geo","infrastructure","ux","design","legal","data-analyst"],
-        quand:"Tu as plusieurs livrables et tu veux vérifier que tout a 100% gates PASS avant un lancement ou après une phase intense. Lance tous les audits pertinents automatiquement — même rigueur que chaque prompt d'audit un par un. Si coupure : 'Lis docs/reviews/, qu'est-ce qui a déjà été audité ?'",
+        quand:"Tu as plusieurs livrables et tu veux vérifier que tout a 100% gates PASS avant un lancement ou après une phase intense. Lance tous les audits pertinents automatiquement, avec la même rigueur que chaque prompt d'audit un par un. Si coupure : 'Lis docs/reviews/, qu'est-ce qui a déjà été audité ?'",
         prompt:`@orchestrator Mode check-up complet. Objectif : vérifier que TOUS les livrables existants ont 100% gates PASS (voir _gates.md) et sont cohérents entre eux — le même niveau de rigueur que si on relançait chaque prompt d'audit de la bibliothèque un par un.
 
 Lis project-context.md et fais un inventaire complet (Glob docs/**/*.md + src/**/*). Crée docs/orchestration-plan.md en mode "CHECK-UP" avec la liste des audits à lancer. Marque chaque audit PENDING/EN COURS/COMPLETE pour permettre la reprise.
@@ -719,7 +720,7 @@ Pour chaque domaine qui a des livrables, lance l'agent spécialisé avec les ins
 - Cohérence visuelle → @design avec "Auditer la cohérence visuelle" (si design system + code)
 - Conformité juridique → @legal avec "Audit juridique & conformité"
 - Vente → @sales-enablement : si docs/sales/ existe, vérifier cohérence avec pricing et personas actuels
-- Si en production → @infrastructure "Monitoring post-launch" + @data-analyst "Monitoring UX"
+- Si en production → @infrastructure "Monitoring post-launch" + @data-analyst "Monitoring UX" ; project-context.md § Post-lancement vide : recommander « Mettre en place la revue hebdo organique (Claude × Grok) »
 - Si code existe dans src/ → @qa + @fullstack + @ux + @design avec "Revue finale page par page (dernier kilomètre)" — audit chirurgical de CHAQUE page, CHAQUE élément. C'est l'étape qui détecte les bugs que les audits macro manquent.
 
 Étape 2b — Vérification gates testeurs persona (conditionnelle) :
@@ -728,7 +729,7 @@ Si des agents testeurs existent (Glob .claude/agents/testeur-*), les invoquer po
 Étape 2c — Vérifications cross-projets (en parallèle des audits) :
 - Zéro fausse promesse : Grep le copy visible pour les bénéfices non implémentés.
 - Anti-témoignage fictif : aucun témoignage, avis ou chiffre inventé dans le client-facing (Grep des noms de personas + source de chaque témoignage).
-- Écriture client-facing : accents, zéro tiret cadratin, zéro tic d'écriture IA (section « Écriture client-facing » de _base-agent-protocol.md).
+- Écriture client-facing : accents, zéro tiret cadratin, zéro tic d'écriture IA (section « Écriture client-facing » de _base-agent-protocol.md). Contenus éditoriaux publiés (blog, posts, emails, newsletters) : Test du lecteur (founder-preferences.md), zéro auto-promotion, ton de docs/copy/brand-voice.md.
 - Features IA : chaque feature a ses états d'échec/refus, ses tests avec LLM mocké et du code compatible API génération 5.5 (pas de tool forcé ni de prefill, effort explicite).
 - Stack : conforme à la stack par défaut des préférences fondateur (Cloudflare, Umami) ou écart documenté ; lint lancé via npm run lint (Next.js 16).
 - Backoffice = même design system : vérifier que les pages admin utilisent les mêmes tokens.
@@ -841,12 +842,12 @@ Critères de validation : chaque agent sélectionné a audité sa dimension, le 
       {
         title:"Pivoter mon projet",
         agents:["orchestrator"],
-        quand:"Changement de direction : nouveau persona, nouveau marché, nouveau positionnement. Relance automatiquement tous les agents impactés en mode autopilot — même qualité que 'Lancer de A à Z' mais en capitalisant sur les acquis. Multi-sessions. Pour reprendre : 'Lis project-context.md et docs/orchestration-plan.md, continue le pivot.'",
+        quand:"Changement de direction : nouveau persona, nouveau marché, nouveau positionnement. Relance automatiquement tous les agents impactés en mode autopilot, avec la même qualité que 'Lancer de A à Z' mais en capitalisant sur les acquis. Multi-sessions. Pour reprendre : 'Lis project-context.md et docs/orchestration-plan.md, continue le pivot.'",
         prompt:`@orchestrator Le projet pivote. Objectif : relancer UNIQUEMENT les étapes impactées en mode autopilot — même qualité que "Lancer de A à Z", en capitalisant sur les acquis.
 
 Lis project-context.md. Si les nouvelles orientations n'y sont pas encore, pose-moi les questions pour le mettre à jour (nouveau persona, nouveau marché, nouveau positionnement, nouveau KPI). Mets à jour project-context.md AVANT de continuer. Documente le changement : avant/après pour chaque champ modifié.
 
-Garde-fou : évalue d'abord si c'est un vrai pivot (changement de secteur, modèle économique, cible) ou un changement structurel (nouveau persona secondaire, ajout de feature majeure). Si structurel, utilise ton protocole "Gestion du changement de périmètre" au lieu du mode pivot complet.
+Garde-fou : évalue d'abord si c'est un vrai pivot (changement de secteur, modèle économique, cible) ou un changement structurel (nouveau persona secondaire, ajout de feature majeure). Si structurel, applique la section « Changement de périmètre en cours de route » de ton protocole au lieu du mode pivot complet.
 
 Étape 1 — Inventaire et tri :
 Glob docs/**/*.md + src/**/*. Pour chaque livrable existant, classe-le :
@@ -871,6 +872,8 @@ Renforcements (identiques au prompt "Lancer de A à Z") :
 8. Si le pivot impacte du code (nouvelles pages, nouveau flow, modifications UI) ET que du code existe dans src/ : relancer la "Revue finale page par page (dernier kilomètre)" sur les pages impactées — audit chirurgical 21 dimensions, correction de TOUS les bugs, itération jusqu'à 100% gates PASS.
 9. Testeurs persona/client : optionnels via @agent-factory si projet le justifie. @reviewer + bloc Vérifié G_PROOF couvrent la validation par défaut.
 10. Learnings cross-projets : zéro fausse promesse (copy = features implémentées), anti-témoignage fictif, CTAs placés selon le mode Vitrine/Funnel, parcours d'achat testé E2E, bugs corrigés immédiatement, agents testeurs calibrés VALEUR.
+11. CCS et juridique minimal comme « Lancer de A à Z » (points 10b et 10c) : CCS des phases relancées revus et validés par moi, @legal en mode minimal à chaque fin de phase.
+12. Revue hebdo organique en place (project-context.md § Post-lancement) : mettre à jour la fiche de ton et la stratégie du dossier Drive ORGA, puis régénérer le brief Grok (prompt « Générer ou mettre à jour le brief Grok »).
 
 Gestion multi-sessions :
 - On avance phase par phase, session par session, jusqu'à ce que tous les livrables impactés aient 100% gates PASS.
@@ -884,7 +887,7 @@ Critères de validation : project-context.md reflète le pivot, tous les livrabl
       {
         title:"Intégrer des learnings d'un autre projet",
         agents:["orchestrator","ia"],
-        quand:"Tu as des retours d'expérience, un guide, ou des notes d'un autre projet et tu veux les capitaliser dans le framework Gradient Agents. Les learnings d'un projet enrichissent tous les suivants — sans cette boucle, chaque projet repart de zéro.",
+        quand:"Tu as des retours d'expérience, un guide, ou des notes d'un autre projet et tu veux les capitaliser dans le framework Gradient Agents. Les learnings d'un projet enrichissent tous les suivants : sans cette boucle, chaque projet repart de zéro.",
         prompt:`@orchestrator Mode analyse de learnings. Ne lance aucun agent avant mon feu vert.
 
 Source des learnings : [COLLE ICI le texte, le lien GitHub, ou le chemin du fichier contenant les learnings]
@@ -975,13 +978,13 @@ Critères de validation : CLAUDE.md section Gradient <= 125L, compteurs gates al
     ]
   },
   {
-    category:"Phase 0 — Stratégie & Fondations",
+    category:"Phase 0 : Stratégie & Fondations",
     icon:"🎯",
     items:[
       {
         title:"Positionnement & plateforme de marque",
         agents:["creative-strategy","data-analyst"],
-        quand:"Tout début de projet, avant de coder ou rédiger quoi que ce soit. Fondation de toute la chaîne — un mauvais positionnement contamine tout l'aval. 4 fichiers à produire. Si coupure : 'Lis docs/strategy/, quels fichiers manquent ?'",
+        quand:"Tout début de projet, avant de coder ou rédiger quoi que ce soit. Fondation de toute la chaîne : un mauvais positionnement contamine tout l'aval. 4 fichiers à produire. Si coupure : 'Lis docs/strategy/, quels fichiers manquent ?'",
         prompt:`@creative-strategy Analyse project-context.md. Si les champs Secteur, Persona principal, Problème principal ou Alternative actuelle sont insuffisants (un persona sans frustration concrète, un secteur trop vague comme "Tech"), pose-moi les questions ciblées pour les compléter avant de continuer.
 
 Utilise ta boîte à outils stratégique : choisir le framework adapté au contexte (Prisme de Kapferer pour marques complexes, Golden Circle Sinek pour purpose-driven, Blue Ocean Canvas + ERRC pour différenciation radicale, Category Design si nouvelle catégorie, Perceptual Mapping pour visualiser la position vs concurrents). Documenter le framework choisi et pourquoi.
@@ -1011,7 +1014,7 @@ Critères de validation : le positionnement est formulable en < 20 mots, aucun c
       {
         title:"Vision produit & roadmap",
         agents:["product-manager","data-analyst"],
-        quand:"Après la stratégie de marque — ou directement, l'agent créera les prérequis en posant des questions",
+        quand:"Après la stratégie de marque, ou directement, l'agent créera les prérequis en posant des questions",
         prompt:`@product-manager Lis docs/strategy/brand-platform.md (positionnement, personas). S'il n'existe pas, pose-moi les questions nécessaires pour le créer (positionnement, personas détaillés, ton de marque, concurrents) et génère-le avant de continuer.
 
 Produire le Discovery Protocol (Opportunity Solution Tree) : outcome désiré (lié au KPI North Star) → opportunités → solutions → experiments. Livrable : docs/product/discovery-map.md. Chaque feature de la roadmap DOIT être liée à une opportunité documentée.
@@ -1034,7 +1037,7 @@ Critères de validation : chaque feature du backlog est liée à un persona + un
       {
         title:"KPIs & tracking plan",
         agents:["data-analyst","fullstack"],
-        quand:"Avant tout développement, pour mesurer dès le jour 1. Le tracking est la mémoire du produit — sans lui, chaque décision est une opinion. 3 fichiers produits. Si coupure : 'Lis docs/analytics/, complète les fichiers manquants.'",
+        quand:"Avant tout développement, pour mesurer dès le jour 1. Le tracking est la mémoire du produit : sans lui, chaque décision est une opinion. 3 fichiers produits. Si coupure : 'Lis docs/analytics/, complète les fichiers manquants.'",
         prompt:`@data-analyst Lis docs/product/product-vision.md et docs/product/roadmap.md (objectif, KPI North Star, features planifiées). S'ils n'existent pas, pose-moi les questions pour les créer (objectif à 6 mois, KPI North Star, features V1, modèle économique) et génère-les avant de continuer. Lis aussi project-context.md (budget, stack).
 
 Produis le framework analytique complet :
@@ -1072,17 +1075,17 @@ Audit juridique complet (validation finale) :
 
 Livrables (un fichier à la fois, sauvegarder au fur et à mesure) : docs/legal/legal-audit.md, docs/legal/rgpd-checklist.md, docs/legal/cgu-draft.md, docs/legal/privacy-policy.md.
 
-Puis @infrastructure : lis docs/legal/legal-audit.md et vérifie que l'infrastructure est compatible avec les exigences identifiées (data residency, chiffrement, backups, logs d'accès). Signale les écarts dans docs/infra/infrastructure.md.
+Puis @infrastructure (validation finale uniquement) : lis docs/legal/legal-audit.md et vérifie que l'infrastructure est compatible avec les exigences identifiées (data residency, chiffrement, backups, logs d'accès). Signale les écarts dans docs/infra/infrastructure.md.
 
 Critère : chaque document doit être spécifique au projet (pas un template générique), avec les noms, URLs et données du projet insérés.`
       },
       {
         title:"Specs fonctionnelles détaillées",
         agents:["product-manager","qa"],
-        quand:"Après la roadmap, pour détailler les features avant développement. Les specs sont le contrat entre le product et le dev — chaque ambiguïté ici coûtera 10x en développement. Livrable potentiellement long. Si coupure : 'Lis docs/product/functional-specs.md, continue les specs à partir de la dernière feature documentée.'",
+        quand:"Après la roadmap, pour détailler les features avant développement. Les specs sont le contrat entre le product et le dev : chaque ambiguïté ici coûtera 10x en développement. Livrable potentiellement long. Si coupure : 'Lis docs/product/functional-specs.md, continue les specs à partir de la dernière feature documentée.'",
         prompt:`@product-manager Lis docs/product/roadmap.md et docs/product/backlog.md. S'ils n'existent pas, pose-moi les questions pour les créer (features prioritaires, persona, objectif à 6 mois) et génère-les avant de continuer. Lis aussi docs/analytics/tracking-plan.md si disponible (events à intégrer dans les specs).
 
-AVANT de rédiger les specs, produire le Discovery Protocol : docs/product/discovery-map.md (Opportunity Solution Tree : outcome désiré → opportunités → solutions → experiments). Chaque feature doit être liée à une opportunité documentée.
+AVANT de rédiger les specs, relire docs/product/discovery-map.md et docs/product/assumption-map.md (produits par « Vision produit & roadmap ») et les compléter ; s'ils sont absents, produire le Discovery Protocol : docs/product/discovery-map.md (Opportunity Solution Tree : outcome désiré → opportunités → solutions → experiments). Chaque feature doit être liée à une opportunité documentée.
 
 Produire l'Assumption Mapping : docs/product/assumption-map.md. Pour chaque feature majeure : hypothèse, niveau de preuve, test de validation, statut. Les hypothèses à faible preuve sur des sujets critiques (pricing, adoption) doivent être testées AVANT d'écrire les user stories.
 
@@ -1103,7 +1106,7 @@ Dans les specs, inclure une section "Agents spécialisés recommandés" : identi
 
 Livrable : docs/product/functional-specs.md.
 
-Puis @qa : lis docs/product/functional-specs.md et docs/ux/user-flows.md. Dérive les tests directement depuis les critères Given/When/Then de chaque user story — chaque critère = au moins un test. Vérifie les 5 états UI (défaut, loading, vide, erreur, succès) par écran interactif. Utilise les payloads API pour écrire les tests d'intégration API (endpoint, auth, rate limit, schemas request/response). Vérifie que les events analytics sont testables (interception dynamique en E2E). Chaque parcours critique @ux doit avoir un test E2E correspondant. Vérifie les edge cases UX (responsive 3 viewports : 375px, 768px, 1280px). Signale les critères trop vagues ou subjectifs ("intuitif", "rapide"). Ajoute dans docs/qa/qa-strategy.md.
+Puis @qa : lis docs/product/functional-specs.md et docs/ux/user-flows.md s'il existe. Dérive les tests directement depuis les critères Given/When/Then de chaque user story — chaque critère = au moins un test. Vérifie les 5 états UI (défaut, loading, vide, erreur, succès) par écran interactif. Utilise les payloads API pour écrire les tests d'intégration API (endpoint, auth, rate limit, schemas request/response). Vérifie que les events analytics sont testables (interception dynamique en E2E). Chaque parcours critique @ux doit avoir un test E2E correspondant. Vérifie les edge cases UX (responsive 3 viewports : 375px, 768px, 1280px). Signale les critères trop vagues ou subjectifs ("intuitif", "rapide"). Ajoute dans docs/qa/qa-strategy.md.
 
 Critères de validation : chaque user story a minimum 9 critères d'acceptation Given/When/Then (3 happy path + 2 erreur + 2 cas limites + 1 permissions + 1 données existantes), chaque écran interactif a les 5 états UI documentés, chaque story CRUD a un payload API complet, chaque story a des events analytics, la checklist de couverture user journey (25+ parcours : acquisition, core loop, paiement, gestion compte, RGPD, erreurs, multi-users, réactivation) est 100% couverte, zéro ambiguïté sur les règles métier, les agents spécialisés sont recommandés si pertinent.
 
@@ -1112,7 +1115,7 @@ Anti-timeout : ce livrable peut dépasser 150 lignes. Écrire d'abord la structu
       {
         title:"Valider la demande avant de construire",
         agents:["growth","creative-strategy","data-analyst"],
-        quand:"Tout début de projet, avant de coder — pour vérifier que le marché existe. Le prompt le plus important si tu n'as pas encore de clients. 3 agents en chaîne. Si coupure : 'Lis docs/growth/demand-validation.md, quel agent n'a pas encore terminé ?'",
+        quand:"Tout début de projet, avant de coder, pour vérifier que le marché existe. Le prompt le plus important si tu n'as pas encore de clients. 3 agents en chaîne. Si coupure : 'Lis docs/growth/demand-validation.md, quel agent n'a pas encore terminé ?'",
         prompt:`@growth Lis project-context.md (persona, secteur, problème principal). S'il n'existe pas, pose-moi les questions pour le créer et génère-le avant de continuer. Lis docs/strategy/brand-platform.md si disponible (positionnement, personas). Conçois le protocole de validation de la demande :
 
 1. Recherche marché : volume de recherche des mots-clés problème via WebSearch (pas les mots-clés solution), taille du marché adressable (TAM → SAM → SOM), tendances Google Trends, signaux de demande existants (forums, Reddit, posts X de frustration).
@@ -1132,7 +1135,7 @@ Critères de validation : au moins 3 signaux de demande documentés (volume rech
       {
         title:"Construire la messaging matrix",
         agents:["creative-strategy","copywriter"],
-        quand:"Après la proposition de valeur — avant la landing page et les contenus marketing. La messaging matrix est le GPS de toute ta communication. Si coupure : 'Lis docs/strategy/messaging-matrix.md, quel agent reste ?'",
+        quand:"Après la proposition de valeur, avant la landing page et les contenus marketing. La messaging matrix est le GPS de toute ta communication. Si coupure : 'Lis docs/strategy/messaging-matrix.md, quel agent reste ?'",
         prompt:`@creative-strategy Lis docs/strategy/brand-platform.md (proposition de valeur, hiérarchie de messages) et docs/strategy/personas.md. S'ils n'existent pas, pose-moi les questions pour les créer (proposition de valeur, personas avec objections) et génère-les avant de continuer. Lis aussi docs/strategy/competitive-benchmark.md si disponible.
 
 Construis la messaging matrix : une grille qui croise persona x canal x étape du funnel x message clé. Pour chaque combinaison :
@@ -1140,7 +1143,7 @@ Construis la messaging matrix : une grille qui croise persona x canal x étape d
 - Preuve/argument associé (vérifiable, pas générique)
 - Objection à lever à cette étape (la vraie, pas la polie)
 - Vocabulaire à utiliser vs à éviter (lien avec docs/copy/brand-voice.md si existant)
-- CTA recommandé (verbe d'action spécifique, pas "En savoir plus")
+- CTA recommandé (verbe d'action spécifique, pas "En savoir plus") sur les pages de conversion, emails transactionnels, in-app et paid ; réseaux sociaux et contenus de découverte : aucun appel commercial, au plus un lien discret vers une ressource utile
 
 Canaux à couvrir : landing page, email, réseaux sociaux (LinkedIn, X), publicité paid, in-app.
 Étapes funnel : découverte, considération, décision, onboarding, expansion.
@@ -1149,14 +1152,14 @@ Structure le contenu pour être citable par les LLM : claims vérifiables, entit
 
 Livrable : docs/strategy/messaging-matrix.md.
 
-Puis @copywriter : lis docs/strategy/messaging-matrix.md et rédige 2 variantes de message par case prioritaire (landing hero, email sujet, accroche social). Assure-toi que chaque variante respecte le ton de docs/copy/brand-voice.md. Enrichis docs/copy/brand-voice.md avec les formulations validées.
+Puis @copywriter : lis docs/strategy/messaging-matrix.md et rédige 2 variantes de message par case prioritaire (landing hero, email sujet, accroche social). Chaque variante part de docs/copy/brand-voice.md (exemples à imiter et à éviter) ; accroches social : Test du lecteur (founder-preferences.md). Enrichis docs/copy/brand-voice.md avec les formulations validées.
 
 Critères de validation : chaque case persona x canal x funnel a un message différencié (pas de copier-coller entre les cases), les CTA sont spécifiques à l'étape du funnel.`
       },
       {
         title:"Stratégie de pricing complète",
         agents:["product-manager","data-analyst","growth","legal"],
-        quand:"Après la roadmap et avant l'intégration Stripe — ou pour reprendre un pricing existant. Couvre pricing de base ET pricing dynamique (segmentation, psychologie, A/B testing). Si coupure : 'Lis docs/product/pricing-strategy.md, quels agents n'ont pas terminé ?'",
+        quand:"Après la roadmap et avant l'intégration Stripe, ou pour reprendre un pricing existant. Couvre pricing de base ET pricing dynamique (segmentation, psychologie, A/B testing). Si coupure : 'Lis docs/product/pricing-strategy.md, quels agents n'ont pas terminé ?'",
         prompt:`@product-manager Lis docs/product/roadmap.md et docs/product/backlog.md (features planifiées). S'ils n'existent pas, pose-moi les questions pour les créer (features V1, modèle économique, persona) et génère-les avant de continuer. Lis project-context.md (modèle économique, persona, objectif, pays).
 
 Définis la stratégie de pricing complète :
@@ -1179,14 +1182,14 @@ Puis @data-analyst : lis docs/product/pricing-strategy.md et définis les métri
 
 Puis @growth : lis docs/product/pricing-strategy.md et valide la cohérence avec la stratégie d'acquisition. Le plan d'entrée doit avoir un CAC compatible (LTV/CAC > 3x). Propose des expérimentations A/B sur la page pricing. Ajoute la section "Unit Economics" dans docs/growth/growth-strategy.md.
 
-Puis @legal : lis docs/product/pricing-strategy.md et vérifie la conformité des conditions commerciales (droit de rétractation, transparence tarifaire, CGV, affichage TVA). Note dans docs/legal/legal-audit.md.
+Puis @legal : lis docs/product/pricing-strategy.md et vérifie la conformité des conditions commerciales (droit de rétractation, transparence tarifaire, CGV, affichage TVA). Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : note dans docs/legal/legal-audit.md.
 
 Critères de validation : chaque tier est justifié par la valeur perçue (pas le coût), le modèle économique est viable (LTV/CAC > 3x), les obligations légales sont identifiées, les métriques de pricing sont configurées.`
       },
       {
         title:"Définir le scope V1 (première version complète)",
         agents:["product-manager","fullstack"],
-        quand:"Après la roadmap, avant le développement — pour verrouiller ce qui est dedans. Mindset IA : avec une équipe IA, le coût de coder une feature supplémentaire est quasi nul. On ne fait pas un 'MVP minimal' — on fait une V1 complète avec TOUTES les features qui apportent de la valeur au persona.",
+        quand:"Après la roadmap, avant le développement, pour verrouiller ce qui est dedans. Mindset IA : avec une équipe IA, le coût de coder une feature supplémentaire est quasi nul. On ne fait pas un 'MVP minimal' : on fait une V1 complète avec TOUTES les features qui apportent de la valeur au persona.",
         prompt:`@product-manager Lis docs/product/roadmap.md et docs/product/backlog.md. S'ils n'existent pas, pose-moi les questions pour les créer (features envisagées, persona, objectif à 6 mois) et génère-les avant de continuer. Lis aussi docs/growth/demand-validation.md si disponible.
 
 IMPORTANT (mindset IA) : on ne définit PAS un "MVP minimal". On définit une V1 COMPLÈTE — toutes les features qui apportent de la valeur au persona sont incluses. La seule raison d'exclure une feature : elle n'apporte PAS de valeur au persona, PAS "elle prendrait trop de temps". Avec une équipe IA, le temps de dev n'est pas une contrainte.
@@ -1208,7 +1211,7 @@ Critères de validation : chaque feature retenue a une justification liée au pe
       {
         title:"Vision long terme et moat",
         agents:["elon","product-manager","creative-strategy"],
-        quand:"En début de projet pour poser les fondations stratégiques, ou quand le marché bouge (nouveau concurrent, pivot technologique). Complémentaire à l'audit first principles — ici on construit, là-bas on challenge. Si coupure : 'Lis docs/reviews/moat-analysis.md et docs/product/vision-long-terme.md, quels agents restent ?'",
+        quand:"En début de projet pour poser les fondations stratégiques, ou quand le marché bouge (nouveau concurrent, pivot technologique). Complémentaire à l'audit first principles : ici on construit, là-bas on challenge. Si coupure : 'Lis docs/reviews/moat-analysis.md et docs/product/vision-long-terme.md, quels agents restent ?'",
         prompt:`@elon Lis project-context.md (positionnement, concurrent principal, objectif 6 mois). Lis docs/strategy/brand-platform.md et docs/product/product-vision.md s'ils existent. S'ils n'existent pas, base l'analyse sur project-context.md seul.
 
 Complément de l'audit first principles (qui challenge l'exécution) : ici on audite la DÉFENDABILITÉ. Verdict par dimension : FORT / FAIBLE / ABSENT avec justification factuelle — pas de note chiffrée :
@@ -1236,13 +1239,13 @@ Critères de validation : chaque dimension du moat a un verdict FORT/FAIBLE/ABSE
     ]
   },
   {
-    category:"Phase 1 — Conception",
+    category:"Phase 1 : Conception",
     icon:"✏️",
     items:[
       {
         title:"Parcours utilisateur & wireframes",
         agents:["ux","data-analyst"],
-        quand:"Après la stratégie — ou directement, l'agent créera les prérequis manquants. Les parcours sont le squelette de ton produit.",
+        quand:"Après la stratégie, ou directement, l'agent créera les prérequis manquants. Les parcours sont le squelette de ton produit.",
         prompt:`@ux Lis docs/strategy/brand-platform.md (personas, jobs-to-be-done). S'il n'existe pas, pose-moi les questions nécessaires pour le créer (personas détaillés, jobs-to-be-done, positionnement) et génère-le avant de continuer. Lis aussi docs/product/functional-specs.md si disponible (features, critères d'acceptation).
 
 
@@ -1282,7 +1285,7 @@ Critères de validation : chaque parcours a un objectif mesurable, chaque écran
       {
         title:"Design system complet",
         agents:["design","fullstack"],
-        quand:"Après les wireframes UX — ou directement, l'agent demandera les infos manquantes. Livrable volumineux : si timeout, relancer l'agent. Pour reprendre : 'Lis docs/design/design-system.md et docs/design/design-tokens.json, complète ce qui manque.'",
+        quand:"Après les wireframes UX, ou directement, l'agent demandera les infos manquantes. Livrable volumineux : si timeout, relancer l'agent. Pour reprendre : 'Lis docs/design/design-system.md et docs/design/design-tokens.json, complète ce qui manque.'",
         prompt:`@design Lis docs/design/art-direction.md (direction artistique retenue : palette, typographie, style composants). S'il n'existe pas, lis docs/strategy/brand-platform.md et pose-moi les questions pour définir la direction artistique d'abord (palette, polices, style). Lis aussi docs/ux/wireframes.md et docs/strategy/personas.md si disponibles.
 
 
@@ -1298,8 +1301,9 @@ Crée le design system complet :
 7. Validation : chaque page évaluée sur les 10 critères visuels (PRO, BEAU, BRAND-ALIGNED, MÊME IDENTITÉ, PROPRE, ALIGNÉ, AÉRÉ, CONVERSION, HIÉRARCHIE, ACCESSIBLE). Anti-look IA : pas de rendu « template généré » (dégradés violet-bleu par défaut, glassmorphism partout, blobs 3D, icône dans un carré arrondi au-dessus de chaque paragraphe) sauf si la plateforme de marque le justifie.
 8. Performance : les choix visuels doivent être compatibles avec un LCP < 2.5s. Signaler les éléments potentiellement lourds (images, animations, vidéos, fonts custom).
 9. Favicon & icônes : produire les specs pour le favicon (SVG recommandé, avec fallback PNG 32x32 et 16x16), apple-touch-icon (180x180), OG image par défaut (1200x630, avec le logo + baseline), site.webmanifest (nom, couleur thème, icônes 192 et 512). Ces assets sont indispensables pour le branding — un site sans favicon ou sans OG image paraît amateur.
+10. Compositions de page : docs/design/page-compositions.md (chaque page client-facing, par section : layout, comportement par breakpoint, image spécifiée, animation ; 2 à 3 variantes pour hero et pricing). C'est la référence de la boucle visuelle de @fullstack.
 
-Livrable (un fichier à la fois) : docs/design/design-system.md + docs/design/design-tokens.json.
+Livrable (un fichier à la fois) : docs/design/design-system.md + docs/design/design-tokens.json + docs/design/page-compositions.md.
 
 Puis @fullstack : prends docs/design/design-tokens.json et implémente les tokens en CSS variables/Tailwind config et les composants React dans src/. Un composant par fichier. Vérifie que les contrastes WCAG sont respectés dans l'implémentation.
 
@@ -1310,20 +1314,21 @@ Critères de validation : tous les tokens sont définis dans design-tokens.json,
       {
         title:"Brand voice & identité verbale",
         agents:["copywriter","creative-strategy","geo"],
-        quand:"Après la plateforme de marque — ou directement, l'agent créera les prérequis manquants. La voix de marque est ce qui rend ton produit reconnaissable même sans logo. Couvre ton, vocabulaire, UX writing ET territoire verbal propriétaire. Si coupure : 'Lis docs/copy/brand-voice.md et docs/strategy/verbal-identity.md, quel agent reste ?'",
+        quand:"Après la plateforme de marque, ou directement, l'agent créera les prérequis manquants. La voix de marque est ce qui rend ton produit reconnaissable même sans logo. Couvre ton, vocabulaire, UX writing ET territoire verbal propriétaire. Si coupure : 'Lis docs/copy/brand-voice.md et docs/strategy/verbal-identity.md, quel agent reste ?'",
         prompt:`@copywriter Lis docs/strategy/brand-platform.md. S'il n'existe pas, pose-moi les questions nécessaires pour le créer (ton de marque, personas, positionnement, concurrents) et génère-le avant de continuer.
 
 
 Produis le brand voice guide complet :
 1. Ton et registre : description du ton (ex : "expert et bienveillant"), registre de langue (soutenu/courant/familier), exemples concrets de ce qu'on dit vs ce qu'on ne dit pas.
 2. Vocabulaire : mots autorisés, mots interdits (ceux que tous les concurrents utilisent), glossaire de marque (termes propriétaires).
-3. Exemples par contexte : landing page (hero, bénéfices, CTA), email (objet, corps), in-app (messages de succès, erreurs, empty states), social media (LinkedIn, X).
+3. Exemples par contexte : landing page (hero, bénéfices, CTA), email (objet, corps), in-app (messages de succès, erreurs, empty states). Fiche de ton éditoriale par plateforme du projet (posts, commentaires, articles, newsletter, email de partenariat) : 2 exemples réels à imiter et 2 à éviter par format ; c'est la source de la fiche de ton de la revue hebdo organique.
 4. Guide UX writing : messages d'erreur (empathiques, actionnables), empty states (utiles, pas juste "rien ici"), tooltips (concis), CTAs (verbes d'action spécifiques), microcopy de formulaires.
 5. Règles de formatage : majuscules, ponctuation, emojis (oui/non), longueur max par type de texte.
 6. Garde-fous cross-projets :
    - Zéro fausse promesse : le copy ne promet QUE des features réellement implémentées. Un bénéfice affiché doit être livré.
    - Anti-témoignage fictif : aucun témoignage inventé, même anonymisé. Les témoignages sont réels ou absents.
    - Anti-signature IA : la liste « Écriture client-facing » de _base-agent-protocol.md (tirets cadratins, « ce n'est pas X, c'est Y », énumérations par trois, verbes gonflés…) figure dans le guide avec des exemples avant/après propres à la marque.
+   - Test du lecteur (founder-preferences.md) recopié dans le guide : tout contenu éditorial le passe avant publication (intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel).
 
 Livrables : docs/copy/brand-voice.md + docs/copy/ux-writing-guide.md.
 
@@ -1341,7 +1346,7 @@ Critères de validation : le guide est suffisamment précis pour que deux rédac
       {
         title:"Landing page complète",
         agents:["copywriter","seo","geo"],
-        quand:"Idéalement après brand voice et personas — fonctionne aussi avec project-context.md seul. La landing page est ta première impression — et souvent la dernière si elle ne convertit pas. 3 agents en chaîne. Si coupure : 'Lis docs/copy/landing-page-copy.md, quel agent n'a pas terminé ?'",
+        quand:"Idéalement après brand voice et personas, mais fonctionne aussi avec project-context.md seul. La landing page est ta première impression, et souvent la dernière si elle ne convertit pas. 3 agents en chaîne. Si coupure : 'Lis docs/copy/landing-page-copy.md, quel agent n'a pas terminé ?'",
         prompt:`@copywriter Lis docs/copy/brand-voice.md (ton, vocabulaire autorisé/interdit). S'il n'existe pas, pose-moi les questions pour le créer (ton, registre, vocabulaire autorisé/interdit, exemples) et génère-le avant de continuer. Lis aussi docs/strategy/personas.md et docs/strategy/brand-platform.md (proposition de valeur, hiérarchie de messages). S'ils n'existent pas, pose-moi les questions sur le persona principal (profil, frustrations, objectifs, objections) et génère-les.
 
 
@@ -1373,12 +1378,14 @@ Puis @seo : prends docs/copy/landing-page-copy.md et optimise les meta title/des
 
 Puis @geo : lis docs/copy/landing-page-copy.md et restructure le contenu FAQ pour être citable par les LLM. Propose les claims vérifiables et entités nommées à injecter dans le copy. Ajoute dans docs/geo/content-restructuring.md.
 
+Avant livraison, questions 2 à 5 du Test du lecteur (founder-preferences.md) : rien de lourd, chaque affirmation sert le visiteur, ton de docs/copy/brand-voice.md, naturel.
+
 Critères de validation : le hero est compréhensible en < 5 secondes, chaque bénéfice a une preuve, la FAQ lève les objections principales du persona, le SEO est intégré nativement (pas ajouté après).`
       },
       {
         title:"Définir la direction artistique",
         agents:["design","creative-strategy"],
-        quand:"Après la plateforme de marque, AVANT le design system — pour valider l'ambiance visuelle avant d'investir dans les tokens",
+        quand:"Après la plateforme de marque, AVANT le design system, pour valider l'ambiance visuelle avant d'investir dans les tokens",
         prompt:`@design Lis docs/strategy/brand-platform.md (positionnement, ton, 3 mots de marque) et docs/strategy/personas.md (profil, âge, contexte professionnel, attentes visuelles du persona). S'ils n'existent pas, pose-moi les questions pour les créer (ton de marque, 3 mots-clés visuels, positionnement, secteur, profil persona) et génère-les avant de continuer. Lis aussi docs/ux/wireframes.md si disponible.
 
 Produis 2-3 directions artistiques sous forme de brief visuel textuel. Pour chaque direction :
@@ -1406,7 +1413,7 @@ Critères de validation : chaque direction a des références réelles (pas inve
       {
         title:"Spécifier les interactions et états des composants",
         agents:["design","ux","fullstack"],
-        quand:"Après le design system, AVANT l'implémentation des composants — pour éviter les états manquants en production. Les états oubliés sont les bugs de demain. Livrable détaillé + 3 agents. Si coupure : 'Lis docs/design/component-states.md, quels composants restent à spécifier ?'",
+        quand:"Après le design system, AVANT l'implémentation des composants, pour éviter les états manquants en production. Les états oubliés sont les bugs de demain. Livrable détaillé + 3 agents. Si coupure : 'Lis docs/design/component-states.md, quels composants restent à spécifier ?'",
         prompt:`@design Lis docs/design/design-system.md et docs/design/design-tokens.json. S'ils n'existent pas, pose-moi les questions pour les créer (composants prioritaires, tokens de base) et génère-les avant de continuer. Lis aussi docs/ux/wireframes.md pour identifier les composants utilisés dans les parcours critiques.
 
 Produis les specs d'état pour chaque composant prioritaire. Format tableau par composant :
@@ -1438,7 +1445,7 @@ Critères de validation : chaque composant a au minimum 7 états définis, les a
       {
         title:"Design responsive complet",
         agents:["design","ux","fullstack","infrastructure"],
-        quand:"Après le design system, AVANT l'implémentation — pour spécifier le comportement mobile de tous les composants (basiques ET complexes). 60%+ du trafic est mobile — le responsive n'est pas optionnel. Si coupure : 'Lis docs/design/design-system.md section Responsive, quels agents restent ?'",
+        quand:"Après le design system, AVANT l'implémentation, pour spécifier le comportement mobile de tous les composants (basiques ET complexes). 60%+ du trafic est mobile : le responsive n'est pas optionnel. Si coupure : 'Lis docs/design/design-system.md section Responsive, quels agents restent ?'",
         prompt:`@design Lis docs/design/design-system.md (tokens, composants). S'il n'existe pas, pose-moi les questions pour le créer et génère-le avant de continuer. Lis aussi docs/ux/wireframes.md pour identifier les écrans à adapter.
 
 Produis les specs responsive pour les composants et layouts critiques. Format par composant/layout :
@@ -1491,7 +1498,7 @@ Livrable : docs/ux/onboarding-flow.md (wireframes textuels de chaque écran + m�
 
 Puis @design : lis docs/ux/onboarding-flow.md et docs/design/design-system.md. Conçois les composants visuels : checklist UI, tooltips, barre de progression, empty states, écrans de célébration. Compatible LCP < 2.5s. Livrable : docs/design/component-library.md section "Onboarding".
 
-Puis @copywriter : lis docs/ux/onboarding-flow.md et docs/copy/brand-voice.md. Rédige le microcopy de chaque étape : welcome message personnalisé, labels de checklist motivants (pas "Étape 1" mais "Crée ton premier X"), tooltips concis, messages de succès engageants, messages d'erreur humains et actionnables, emails de réengagement (sujet + corps). Chaque texte réduit la friction, pas l'augmente. Livrable : docs/copy/ux-writing-guide.md section "Onboarding".
+Puis @copywriter : lis docs/ux/onboarding-flow.md et docs/copy/brand-voice.md. Rédige le microcopy de chaque étape : welcome message personnalisé, labels de checklist motivants (pas "Étape 1" mais "Crée ton premier X"), tooltips concis, messages de succès engageants, messages d'erreur humains et actionnables, emails de réengagement (sujet + corps). Chaque texte réduit la friction au lieu de l'augmenter ; emails : Test du lecteur (founder-preferences.md), un seul appel à l'action. Livrable : docs/copy/ux-writing-guide.md section "Onboarding".
 
 Puis @data-analyst : lis docs/ux/onboarding-flow.md et configure le funnel d'activation : event par étape, taux de complétion cible, cohorte analysis par semaine, alerte si drop > 20% entre deux étapes sur 48h. Définis le "activation rate" comme KPI clé. Livrable : docs/analytics/tracking-plan.md section "Onboarding funnel".
 
@@ -1502,7 +1509,7 @@ Critères de validation : le time-to-value est < 3 minutes, chaque étape a un t
       {
         title:"Design système de notifications",
         agents:["ux","design","fullstack"],
-        quand:"Dès que le produit a des événements à communiquer à l'utilisateur (inscription, action d'un autre utilisateur, statut d'un process, alertes). Les notifications mal conçues sont la première cause de désactivation — trop = spam, pas assez = utilisateur perdu. Si coupure : 'Lis docs/ux/notification-system.md et docs/design/component-library.md section Notifications, quels agents restent ?'",
+        quand:"Dès que le produit a des événements à communiquer à l'utilisateur (inscription, action d'un autre utilisateur, statut d'un process, alertes). Les notifications mal conçues sont la première cause de désactivation : trop = spam, pas assez = utilisateur perdu. Si coupure : 'Lis docs/ux/notification-system.md et docs/design/component-library.md section Notifications, quels agents restent ?'",
         prompt:`@ux Lis project-context.md (persona, parcours utilisateur). Lis docs/ux/user-flows.md et docs/product/functional-specs.md s'ils existent. S'ils n'existent pas, pose-moi les questions : quels événements déclenchent une notification ? Quels canaux sont disponibles (in-app, email, push, SMS) ? Quel est le volume attendu de notifications par utilisateur par jour ?
 
 Architecture du système de notifications :
@@ -1529,13 +1536,13 @@ Critères de validation : la matrice type × canal × urgence est complète et j
     ]
   },
   {
-    category:"Phase 2 — Développement",
+    category:"Phase 2 : Développement",
     icon:"💻",
     items:[
       {
         title:"Développer une feature",
         agents:["fullstack","qa","data-analyst"],
-        quand:"Idéalement après specs et design system — fonctionne aussi directement avec project-context.md. Remplace [nom de la feature] par ta feature avant de lancer. Si coupure sur une feature complexe : 'Lis docs/dev-decisions.md et src/, où en est l'implémentation de [feature] ?'",
+        quand:"Idéalement après specs et design system, mais fonctionne aussi directement avec project-context.md. Remplace [nom de la feature] par ta feature avant de lancer. Si coupure sur une feature complexe : 'Lis docs/dev-decisions.md et src/, où en est l'implémentation de [feature] ?'",
         prompt:`@fullstack Implémente la feature [nom de la feature, ex : "système de notifications" ou "tableau de bord analytics"]. Si ce prompt contient encore des crochets [...], signale-le et demande les informations manquantes avant de continuer. Si la description fait moins de 20 mots, pose 3 questions de clarification avant de coder (quels écrans ? quels états ? quelles données ?).
 
 
@@ -1573,7 +1580,7 @@ Critères de validation : la feature implémente tous les critères d'acceptatio
       {
         title:"Intégrer le paiement Stripe",
         agents:["fullstack","legal","infrastructure"],
-        quand:"Plans tarifaires validés dans la roadmap. Triple chaînage : si timeout, relancer l'agent manquant séparément. Le paiement est la feature la plus critique — zéro droit à l'erreur. Pour reprendre : 'Lis src/app/api/stripe/ et docs/legal/cgu-draft.md, quels agents n'ont pas terminé ?'",
+        quand:"Plans tarifaires validés dans la roadmap. Triple chaînage : si timeout, relancer l'agent manquant séparément. Le paiement est la feature la plus critique : zéro droit à l'erreur. Pour reprendre : 'Lis src/app/api/stripe/ et docs/legal/cgu-draft.md, quels agents n'ont pas terminé ?'",
         prompt:`@fullstack Lis docs/product/functional-specs.md et docs/product/pricing-strategy.md (plans tarifaires, pricing). S'ils n'existent pas, pose-moi les questions pour spécifier les plans (nombre de tiers, prix, features par tier, essai gratuit oui/non, devise) et génère les specs avant de coder.
 
 Intègre Stripe :
@@ -1587,7 +1594,7 @@ Intègre Stripe :
 
 Livrables : code dans src/app/api/stripe/ + src/lib/stripe.ts (helper functions).
 
-Puis @legal : lis docs/product/pricing-strategy.md et le code stripe. Vérifie la conformité des CGV avec le modèle d'abonnement : droit de rétractation (14 jours e-commerce UE), politique de remboursement, résiliation, transparence tarifaire (TVA incluse/exclue). Mets à jour docs/legal/cgu-draft.md.
+Puis @legal : lis docs/product/pricing-strategy.md et le code stripe. Vérifie la conformité des CGV avec le modèle d'abonnement : droit de rétractation (14 jours e-commerce UE), politique de remboursement, résiliation, transparence tarifaire (TVA incluse/exclue). Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : mets à jour docs/legal/cgu-draft.md.
 
 Puis @infrastructure : liste les variables d'environnement Stripe (STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_ID_*). Configure le monitoring webhook (alertes si taux d'échec > 1% ou latence > 5s). Mets à jour docs/infra/infrastructure.md.
 
@@ -1617,14 +1624,14 @@ Livrable : docs/ia/ai-architecture.md.
 
 Puis @fullstack : implémente les routes API dans src/app/api/ avec le Vercel AI SDK selon docs/ia/ai-architecture.md (vérifier que le provider utilise les structured outputs natifs et pas un tool forcé, refusé par les modèles 5.5). Streaming si supporté. Rate limiting côté serveur. Gestion des erreurs (timeout, rate limit, token overflow).
 
-Puis @legal : lis docs/ia/ai-architecture.md et vérifie la conformité RGPD de l'envoi de données au fournisseur IA (DPA, data residency, information utilisateur). EU AI Act si applicable. Note dans docs/legal/legal-audit.md.
+Puis @legal : lis docs/ia/ai-architecture.md et vérifie la conformité RGPD de l'envoi de données au fournisseur IA (DPA, data residency, information utilisateur). EU AI Act si applicable. Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : note dans docs/legal/legal-audit.md.
 
 Critères de validation : le tableau comparatif contient au moins 3 modèles avec des données réelles, le fallback est configuré, la conformité RGPD est documentée.`
       },
       {
         title:"Configurer CI/CD & déploiement",
         agents:["qa","infrastructure"],
-        quand:"Code source avec au moins un test. La CI/CD est le filet de sécurité — sans elle, chaque deploy est une loterie.",
+        quand:"Code source avec au moins un test. La CI/CD est le filet de sécurité : sans elle, chaque deploy est une loterie.",
         prompt:`@qa Lis le code dans src/ et docs/qa/qa-strategy.md s'il existe. Lis aussi docs/product/functional-specs.md pour identifier les parcours critiques.
 
 Écris le workflow GitHub Actions (.github/workflows/ci.yml) :
@@ -1680,7 +1687,7 @@ Analyse avancée :
 
 Livrable : docs/ia/model-selection.md.
 
-Puis @legal : lis docs/ia/model-selection.md et vérifie la conformité RGPD de chaque modèle recommandé (DPA fournisseur, data residency, opt-out training). Note dans docs/legal/legal-audit.md.
+Puis @legal : lis docs/ia/model-selection.md et vérifie la conformité RGPD de chaque modèle recommandé (DPA fournisseur, data residency, opt-out training). Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : note dans docs/legal/legal-audit.md.
 
 Puis @ux : lis docs/ia/model-selection.md et propose l'UX de la feature IA — latence perçue (streaming, skeleton, animation), fallback UI si modèle indisponible, message d'erreur empathique. Ajoute dans docs/ux/wireframes.md.
 
@@ -1689,7 +1696,7 @@ Critères de validation : le tableau contient au moins 5 modèles avec des donn�
       {
         title:"Setup initial du projet (scaffold + DB + auth)",
         agents:["fullstack","infrastructure","legal"],
-        quand:"Premier prompt de développement — avant 'Développer une feature'. Livrable volumineux : si timeout, relancer l'agent manquant. Beaucoup de fichiers à créer. Pour reprendre : 'Lis src/ et docs/dev-decisions.md, qu'est-ce qui a déjà été scaffold ? Continue.'",
+        quand:"Premier prompt de développement, avant 'Développer une feature'. Livrable volumineux : si timeout, relancer l'agent manquant. Beaucoup de fichiers à créer. Pour reprendre : 'Lis src/ et docs/dev-decisions.md, qu'est-ce qui a déjà été scaffold ? Continue.'",
         prompt:`@fullstack Lis project-context.md (stack technique, modèle économique). Lis docs/product/functional-specs.md et docs/product/v1-scope.md si disponibles. S'ils n'existent pas, pose-moi les questions pour les créer (features V1, modèle de données, auth provider) et génère-les avant de continuer. Lis docs/design/design-tokens.json si disponible.
 
 Scaffolde le projet complet (un fichier par appel Write — commencer par les fichiers fondation) :
@@ -1721,7 +1728,7 @@ Puis @infrastructure : lis docs/dev-decisions.md. Configure selon l'hébergement
 - Dans tous les cas : .env.example complet SANS valeurs réelles, route /api/health avec vérification DB.
 Mets à jour docs/infra/infrastructure.md.
 
-Puis @legal : lis docs/dev-decisions.md et vérifie les implications RGPD du schéma de données (quelles données personnelles, bases légales, durées de conservation). Mets à jour docs/legal/rgpd-checklist.md.
+Puis @legal : lis docs/dev-decisions.md et vérifie les implications RGPD du schéma de données (quelles données personnelles, bases légales, durées de conservation). Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : mets à jour docs/legal/rgpd-checklist.md.
 
 Pre-commit obligatoire (Règle n°6) : AVANT de commiter, exécuter npx tsc --noEmit && npm run lint && npm run build. Si échec → corriger d'abord.
 Actions infra : lister TOUTES les variables d'environnement à ajouter (Replit Secrets ou équivalent Cloudflare), les packages à installer, et les commandes de migration DB dans le handoff.
@@ -1731,7 +1738,7 @@ Critères de validation : le projet démarre avec npm run dev sans erreur, TypeS
       {
         title:"Vérifier le handoff design -> code",
         agents:["design","qa","fullstack"],
-        quand:"Après l'implémentation des premiers composants — pour détecter les écarts avant qu'ils se propagent. Le handoff est le moment où la qualité se perd le plus souvent.",
+        quand:"Après l'implémentation des premiers composants, pour détecter les écarts avant qu'ils se propagent. Le handoff est le moment où la qualité se perd le plus souvent.",
         prompt:`@design Lis docs/design/design-tokens.json et docs/design/design-system.md (tokens de référence). S'ils n'existent pas, signale-le — cet audit nécessite un design system défini. Lis le code implémenté dans src/ (composants, styles, classes Tailwind).
 
 Audite le code produit par @fullstack contre les specs du design system (pages publiques ET backoffice/admin — le backoffice utilise le MÊME design system) :
@@ -1755,7 +1762,7 @@ Critères de validation : zéro écart bloquant restant, tous les contrastes pas
       {
         title:"Gestion cookies & consent (RGPD)",
         agents:["legal","fullstack","infrastructure"],
-        quand:"Dès que le site collecte des données utilisateur (analytics, auth, pixels marketing). Obligatoire avant la mise en production — les amendes CNIL sont réelles et proportionnelles au CA. 3 agents. Si coupure : 'Lis docs/legal/cookie-policy.md, quel agent n'a pas terminé ?'",
+        quand:"Dès que le site collecte des données utilisateur (analytics, auth, pixels marketing). Obligatoire avant la mise en production : les amendes CNIL sont réelles et proportionnelles au CA. 3 agents. Si coupure : 'Lis docs/legal/cookie-policy.md, quel agent n'a pas terminé ?'",
         prompt:`@legal Lis project-context.md (modèle économique, données collectées). Lis docs/legal/rgpd-checklist.md et docs/legal/legal-audit.md s'ils existent. S'ils n'existent pas, pose-moi les questions sur les données collectées (analytics, auth, paiement, marketing) et les services tiers utilisés (Stripe, Umami, outil de session replay éventuel, etc.) pour calibrer l'audit. Umami ne pose pas de cookie : vérifier les conditions de dispense de consentement CNIL avant de le soumettre au bandeau.
 
 Audit cookies et consentement complet :
@@ -1852,7 +1859,7 @@ Critères de validation : aucun écran blanc en cas d'erreur, chaque erreur API 
       {
         title:"Performance budget & optimisation",
         agents:["infrastructure","fullstack","design"],
-        quand:"Après le setup initial et les premiers composants — avant que la dette de performance ne s'accumule. Plus facile de maintenir un budget perf que de rattraper un site lent. 3 agents. Si coupure : 'Lis docs/infra/performance-budget.md, quels agents n'ont pas terminé ?'",
+        quand:"Après le setup initial et les premiers composants, avant que la dette de performance ne s'accumule. Plus facile de maintenir un budget perf que de rattraper un site lent. 3 agents. Si coupure : 'Lis docs/infra/performance-budget.md, quels agents n'ont pas terminé ?'",
         prompt:`@infrastructure Lis project-context.md (stack technique, hébergement). Lis docs/infra/infrastructure.md et docs/infra/performance-audit.md s'ils existent. S'ils n'existent pas, pose-moi les questions sur la stack (Next.js, framework CSS, libs lourdes), l'hébergeur, et les pays cibles (latence CDN).
 
 Performance budget et plan d'optimisation :
@@ -1926,7 +1933,7 @@ Critères de validation : chaque source a un connecteur avec gestion d'erreur, l
       {
         title:"Fine-tuning et prompt engineering avancé",
         agents:["ia","data-analyst"],
-        quand:"Le produit utilise des LLM et les prompts actuels sont soit trop coûteux, soit inconsistants en qualité. Optimiser avant de scaler — un prompt 2x meilleur coûte souvent 3x moins cher (modèle plus petit suffisant). Si coupure : 'Lis docs/ia/prompt-optimization.md et docs/ia/prompt-library.md, quels agents restent ?'",
+        quand:"Le produit utilise des LLM et les prompts actuels sont soit trop coûteux, soit inconsistants en qualité. Optimiser avant de scaler : un prompt 2x meilleur coûte souvent 3x moins cher (modèle plus petit suffisant). Si coupure : 'Lis docs/ia/prompt-optimization.md et docs/ia/prompt-library.md, quels agents restent ?'",
         prompt:`@ia Lis project-context.md (IA utilisée, budget IA). Lis docs/ia/ai-architecture.md et docs/ia/prompt-library.md s'ils existent. S'ils n'existent pas, pose-moi les questions : quels use cases LLM dans le produit, quels modèles utilisés, quel coût mensuel actuel, quels problèmes de qualité observés.
 
 Audit et optimisation des prompts :
@@ -1952,7 +1959,7 @@ Critères de validation : chaque prompt du produit est documenté dans la prompt
       {
         title:"Design de base de données & optimisation",
         agents:["fullstack","infrastructure"],
-        quand:"Avant ou pendant le développement — dès que les specs fonctionnelles existent. Un schéma DB mal conçu génère de la dette technique qui coûte 10x plus cher à corriger après lancement.",
+        quand:"Avant ou pendant le développement, dès que les specs fonctionnelles existent. Un schéma DB mal conçu génère de la dette technique qui coûte 10x plus cher à corriger après lancement.",
         prompt:`@fullstack Lis project-context.md (stack technique). Lis docs/product/functional-specs.md s'il existe. S'il n'existe pas, pose-moi les questions : quelles entités métier (utilisateurs, produits, commandes...), quelles relations entre elles, quel volume de données attendu, quelles requêtes fréquentes.
 
 Architecture base de données complète (D1/Neon priorité futurs projets, PostgreSQL Replit pour legacy) :
@@ -1975,7 +1982,7 @@ Critères de validation : chaque table a une clé primaire et des timestamps, le
       {
         title:"API design & documentation",
         agents:["fullstack","qa"],
-        quand:"Avant l'implémentation des routes API — ou pour documenter une API existante. Une API bien conçue est utilisable sans lire le code source. Si coupure : 'Lis docs/dev-decisions.md section API, quelles routes manquent ?'",
+        quand:"Avant l'implémentation des routes API, ou pour documenter une API existante. Une API bien conçue est utilisable sans lire le code source. Si coupure : 'Lis docs/dev-decisions.md section API, quelles routes manquent ?'",
         prompt:`@fullstack Lis project-context.md (stack technique). Lis docs/product/functional-specs.md s'il existe. S'il n'existe pas, pose-moi les questions : quelles actions l'utilisateur peut faire (CRUD sur quelles entités), quelles intégrations tierces (webhooks, OAuth), quel format de réponse attendu.
 
 Design API complet (les conventions REST standard sont appliquées sans les re-documenter — spécifier uniquement les décisions de CE projet) :
@@ -1996,7 +2003,7 @@ Critères de validation : chaque endpoint a ses types TypeScript (request + resp
       {
         title:"Authentification & autorisation",
         agents:["fullstack","infrastructure","legal"],
-        quand:"Dès que le produit a des utilisateurs avec des comptes. L'auth est la feature la plus critique — une faille = game over. Si coupure : 'Lis docs/dev-decisions.md section Auth, quels agents restent ?'",
+        quand:"Dès que le produit a des utilisateurs avec des comptes. L'auth est la feature la plus critique : une faille = game over. Si coupure : 'Lis docs/dev-decisions.md section Auth, quels agents restent ?'",
         prompt:`@fullstack Lis project-context.md (stack technique, données sensibles). Lis docs/product/functional-specs.md s'il existe. S'il n'existe pas, pose-moi les questions : quels rôles utilisateur (admin, user, guest), quelles méthodes de connexion (email/password, OAuth, magic link), quelles données sensibles à protéger.
 
 Architecture d'authentification et d'autorisation :
@@ -2011,7 +2018,7 @@ Livrable : docs/dev-decisions.md section "Auth" + code dans src/lib/auth/.
 
 Puis @infrastructure : lis le design auth et configure : variables d'environnement pour les secrets OAuth, HTTPS obligatoire, headers de sécurité (HSTS, CSP). Mets à jour docs/infra/infrastructure.md.
 
-Puis @legal : vérifie la conformité RGPD de la gestion des comptes : droit à l'oubli (suppression de compte), portabilité des données, durée de conservation des sessions, politique de mots de passe. Mets à jour docs/legal/rgpd-checklist.md.
+Puis @legal : vérifie la conformité RGPD de la gestion des comptes : droit à l'oubli (suppression de compte), portabilité des données, durée de conservation des sessions, politique de mots de passe. Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : mets à jour docs/legal/rgpd-checklist.md.
 
 Critères de validation : tous les flows d'auth sont documentés avec états d'erreur, les permissions sont vérifiées sur chaque route protégée, le rate limiting est implémenté, la conformité RGPD est couverte.`
       },
@@ -2062,13 +2069,13 @@ Critères de validation : le bug est reproduit et corrigé, un test de non-régr
     ]
   },
   {
-    category:"Phase 3 — Visibilité",
+    category:"Phase 3 : Visibilité",
     icon:"📡",
     items:[
       {
         title:"Stratégie SEO technique & éditoriale",
         agents:["seo","infrastructure"],
-        quand:"Contenu rédigé, site en production ou pré-lancement. Le SEO est un investissement long terme — commencer tôt.",
+        quand:"Contenu rédigé, site en production ou pré-lancement. Le SEO est un investissement long terme : commencer tôt.",
         prompt:`@seo Lis project-context.md (persona, secteur). Lis docs/copy/landing-page-copy.md et docs/strategy/brand-platform.md. S'ils n'existent pas, pose-moi les questions sur le persona cible, les mots-clés de marque et le contenu principal du site pour calibrer l'audit.
 
 
@@ -2097,7 +2104,7 @@ Audit SEO complet :
    d. Questions utilisateur : extraire les "People Also Ask" et questions fréquentes liées aux mots-clés primaires. Chaque question = opportunité de contenu FAQ ou article.
    e. Intention par étape du funnel : mapper les mots-clés sur le parcours utilisateur (découverte → considération → décision → achat). Prioriser les mots-clés à forte intention de conversion.
    f. Priorisation : matrice volume × difficulté × intention × pertinence persona. P0 = fort volume + faible difficulté + forte intention. P2 = faible volume ou forte difficulté.
-5. Contenu : lacunes par rapport aux concurrents (content gap), pages thin content (< 300 mots sans valeur), opportunités de contenu longue traîne. Plan de contenu avec calendrier de publication aligné sur les clusters de mots-clés.
+5. Contenu : lacunes par rapport aux concurrents (content gap), pages thin content (< 300 mots sans valeur), opportunités de contenu longue traîne. Priorités de contenu par cluster (le calendrier éditorial relève du prompt « Stratégie de contenu & calendrier éditorial » : pas de second calendrier ici).
 6. Stratégie de liens : opportunités de backlinks (guest posts, annuaires sectoriels, partenariats, mentions presse). Audit des backlinks concurrents via WebSearch.
 
 Audite en priorité les pages à plus fort trafic/conversion potentiel.
@@ -2106,7 +2113,7 @@ Livrables (un fichier à la fois) : docs/seo/seo-strategy.md + docs/seo/keyword-
 
 Puis @infrastructure : lis docs/seo/seo-strategy.md et vérifie les Core Web Vitals actuels. Identifie les bottlenecks techniques (bundle size, images non optimisées, TTFB). Mets à jour docs/infra/performance-audit.md.
 
-IMPORTANT : le SEO couvre le référencement Google ET Bing (canonicals absolus, IndexNow, Bing Webmaster Tools). Pour la visibilité sur les IA génératives (ChatGPT, Claude, Gemini, Perplexity), lancer aussi le prompt "Visibilité sur les IA génératives (GEO)". Les deux sont complémentaires et doivent être lancés ensemble en Phase 3.
+IMPORTANT : le SEO couvre le référencement Google ET Bing (canonicals absolus, IndexNow, Bing Webmaster Tools). Pour la visibilité sur les IA génératives (ChatGPT, Claude, Gemini, Perplexity), lancer aussi le prompt "Visibilité sur les IA génératives (GEO)". Les deux sont complémentaires et doivent être lancés ensemble en Phase 3. Après le lancement, le suivi SEO (Search Console, Bing, Umami, indexation) passe par la revue hebdo organique (catégorie Post-lancement).
 
 Critères de validation : le keyword map contient au minimum 20 mots-clés avec volume réel (pas inventé), chaque mot-clé a une page cible assignée, les clusters sémantiques sont formés, le content gap vs concurrents est documenté, chaque recommandation est actionnable avec priorité P0/P1/P2.`
       },
@@ -2127,14 +2134,14 @@ Analyse et plan GEO :
 
 Livrables : docs/geo/geo-strategy.md + docs/geo/content-restructuring.md.
 
-Puis @copywriter : lis docs/geo/content-restructuring.md et rédige les claims vérifiables et FAQ optimisées pour la landing page et les pages clés. Intègre dans docs/copy/landing-page-copy.md et docs/copy/content-strategy.md si existants.
+Puis @copywriter : lis docs/geo/content-restructuring.md et rédige les claims vérifiables et FAQ optimisées pour la landing page et les pages clés. Intègre dans docs/copy/landing-page-copy.md et docs/copy/content-strategy.md si existants. Ton de docs/copy/brand-voice.md ; chaque claim reste utile au lecteur sans la marque (Test du lecteur, founder-preferences.md).
 
 Critères de validation : au moins 10 claims vérifiables documentés, la FAQ est structurée pour la citation LLM, les entités de marque sont cohérentes avec docs/strategy/verbal-identity.md.`
       },
       {
         title:"Stratégie de contenu & calendrier éditorial",
         agents:["copywriter","seo","geo"],
-        quand:"Après la stratégie SEO — pour alimenter l'acquisition organique avec du contenu régulier. Le contenu est le seul canal d'acquisition qui s'apprécie avec le temps. Contenu long (articles piliers). Si coupure : 'Lis docs/copy/content-strategy.md, combien d'articles sont rédigés ? Continue.'",
+        quand:"Après la stratégie SEO, pour alimenter l'acquisition organique avec du contenu régulier. Le contenu est le seul canal d'acquisition qui s'apprécie avec le temps. Contenu long (articles piliers). Si coupure : 'Lis docs/copy/content-strategy.md, combien d'articles sont rédigés ? Continue.'",
         prompt:`@copywriter Lis docs/seo/keyword-map.md (mots-clés cibles avec volume et difficulté). S'il n'existe pas, pose-moi les questions pour le créer (secteur, persona, mots-clés principaux) et génère-le avant de continuer. Lis aussi docs/copy/brand-voice.md, docs/strategy/brand-platform.md, et docs/geo/geo-strategy.md si disponible.
 
 
@@ -2145,9 +2152,9 @@ Définis la stratégie de contenu complète :
    Anti-répétition obligatoire : le registre des articles déjà publiés (titres, mots-clés, piliers, dates, performances) est maintenu dans docs/copy/content-registry.md (ou en table de la base du projet si la stack le permet). Avant de générer un nouveau planning, le cron DOIT : (a) relire docs/copy/brand-voice.md pour vérifier l'alignement tonalité, (b) vérifier qu'aucun mot-clé déjà couvert (ni variante sémantique proche) n'est réutilisé (anti-cannibalisation SEO), (c) équilibrer la répartition par pilier (pas plus de 2 consécutifs sur le même) ET par étape funnel (au moins 1 contenu découverte + 1 considération + 1 décision par cycle), (d) varier les angles (how-to, comparatif, case study, FAQ — pas le même format 2 fois de suite). Un article peut revisiter un sujet ancien uniquement si > 6 mois et avec un angle clairement différent. Si tous les mots-clés du keyword map sont couverts → alerter l'utilisateur et recommander un nouveau cycle de keyword research (@seo). Feedback loop : le cron lit les métriques de performance via l'API Umami — pages vues, temps de lecture, taux de rebond par article — pour prioriser les sujets similaires aux articles performants. Escalade stratégique : si un pilier thématique sous-performe sur 2 cycles consécutifs (engagement < 50% de la moyenne), signaler à l'utilisateur "Pilier [X] en sous-performance — à revoir avec @creative-strategy avant le prochain cycle." Un pilier qui ne performe pas est peut-être un problème de positionnement, pas de SEO.
 4. Horaires de publication optimaux : via WebSearch, identifier les jours et heures de publication les plus performants par canal pour le secteur et le persona du projet. Blog : jour + heure de publication (ex : mardi 7h vs jeudi 10h selon le secteur). Social : horaires par plateforme (LinkedIn mardi-jeudi 8h-10h, X 12h-14h, etc.). Newsletter : jour d'envoi + heure. Documenter les sources des données. Le scheduling des crons doit utiliser ces horaires.
 5. Lead magnets : 1-2 contenus premium (checklist, template, guide PDF) servant de capture email. Lien avec la proposition de valeur.
-6. Distribution : où et comment promouvoir chaque contenu (newsletter, social, communities, syndication, Product Hunt Blog si pertinent).
+6. Distribution : où chaque contenu est utile au lecteur (newsletter, réseaux, communautés, syndication), au format natif du lieu ; en communauté, partager seulement en réponse à une question réelle et selon ses règles, jamais de dépôt de lien promotionnel.
 
-Rédige les 3 premiers articles piliers (structure détaillée : titre, H2/H3, points clés par section, CTA, meta description, claims GEO, élément first-hand propre au projet). Écriture sans signature IA (« Écriture client-facing », _base-agent-protocol.md).
+Rédige les 3 premiers articles piliers (structure détaillée : titre, H2/H3, points clés par section, au plus un lien discret vers une ressource utile (aucun appel commercial), meta description, claims GEO, élément first-hand propre au projet). Écriture sans signature IA (« Écriture client-facing », _base-agent-protocol.md). Test du lecteur (founder-preferences.md § Test du lecteur) sur chaque contenu avant livraison : intéressant ? pas lourd ? zéro auto-promotion ? ton de docs/copy/brand-voice.md (exemples à imiter et à éviter) ? naturel ? Une seule réponse non = réécrire.
 
 7. Automatisation : pipeline de génération IA des articles (prompts de génération calibrés sur les mots-clés, workflow de relecture, publication automatisée via API ou CMS). Un fondateur solo ne produit pas manuellement 2 contenus/semaine : l'IA le fait, avec un élément first-hand par article et une validation fondateur sur un échantillon des premiers articles (garde-fou « scaled content abuse »). Si le projet utilise les agents Grok en post-lancement (revue hebdo organique) : les articles du site passent par la chaîne de déploiement, mais leur diffusion sur les réseaux est publiée par Grok (jamais deux canaux de publication pour un même compte).
 
@@ -2162,7 +2169,7 @@ Critères de validation : chaque article du calendrier a un mot-clé cible uniqu
     ]
   },
   {
-    category:"Phase 4 — Acquisition & Croissance",
+    category:"Phase 4 : Acquisition & Croissance",
     icon:"📈",
     items:[
       {
@@ -2182,9 +2189,9 @@ Définis la stratégie d'acquisition :
 
 Livrable : docs/growth/acquisition-plan.md.
 
-Puis @social : prends docs/growth/acquisition-plan.md. Lis docs/copy/brand-voice.md — s'il n'existe pas, pose-moi les questions. Planifie le calendrier éditorial 4 semaines avec formats natifs par plateforme, heures de publication optimales, hashtags. Livrable : docs/social/editorial-calendar.md.
+Puis @social : prends docs/growth/acquisition-plan.md. Lis docs/copy/brand-voice.md — s'il n'existe pas, pose-moi les questions. Planifie le calendrier éditorial 4 semaines avec formats natifs par plateforme, heures de publication optimales, hashtags seulement s'ils apportent une vraie découvrabilité sur la plateforme (2 maximum, jamais en rafale), cadence alignée sur docs/social/social-strategy.md si elle existe. Livrable : docs/social/editorial-calendar.md.
 
-Puis @copywriter : prends les deux livrables et rédige les accroches et copies pour chaque canal identifié. Adapte le ton au canal (LinkedIn ≠ X ≠ Reddit). Livrable : docs/copy/acquisition-copies.md.
+Puis @copywriter : prends les deux livrables et rédige les accroches et copies pour chaque canal identifié. Ton de docs/copy/brand-voice.md (exemples à imiter et à éviter), décliné au format natif de chaque canal. Test du lecteur (founder-preferences.md § Test du lecteur) sur chaque contenu avant livraison : intéressant ? pas lourd ? zéro auto-promotion ? ton de docs/copy/brand-voice.md (exemples à imiter et à éviter) ? naturel ? Une seule réponse non = réécrire. Livrable : docs/copy/acquisition-copies.md.
 
 Critères de validation : chaque canal a un CAC estimé et une timeline, le budget est alloué, les quick wins sont actionnables immédiatement.`
       },
@@ -2192,7 +2199,7 @@ Critères de validation : chaque canal a un CAC estimé et une timeline, le budg
         title:"Outils de vente & sales enablement",
         agents:["sales-enablement","copywriter","design","fullstack"],
         quand:"Produit prêt à vendre, besoin de propositions commerciales, deck de vente, gestion des objections, ROI calculator. L'armurier qui équipe le fondateur pour closer sans décrocher le téléphone.",
-        prompt:`@sales-enablement Lis project-context.md (persona, modèle économique, promesse unique, objectif 6 mois). Lis docs/strategy/brand-platform.md et docs/strategy/personas.md s'ils existent. Lis docs/product/functional-specs.md (features), docs/product/pricing-strategy.md (prix) et docs/growth/growth-strategy.md (funnel).
+        prompt:`@sales-enablement Lis project-context.md (persona, modèle économique, promesse unique, objectif 6 mois). Lis docs/strategy/brand-platform.md et docs/strategy/personas.md s'ils existent. Lis docs/product/functional-specs.md (features), docs/product/pricing-strategy.md (prix) et docs/growth/growth-strategy.md (funnel). Lis docs/copy/brand-voice.md (ton, exemples à imiter et à éviter) : propositions, deck, réponses aux objections et scripts partent de ce ton, sans superlatif ni promesse non livrée.
 
 
 Produis dans docs/sales/ :
@@ -2210,7 +2217,7 @@ Critères de validation : chaque document est calibré sur le persona (pas gén�
       {
         title:"Stratégie earned media & visibilité presse",
         agents:["growth","copywriter","seo"],
-        quand:"Produit lancé, besoin de couverture presse en ligne SANS équipe PR. Automatisable par IA à 80-100%. Budget : 100-300€/mois pour les communiqués.",
+        quand:"Produit lancé, besoin de couverture presse en ligne SANS équipe PR. Automatisable par IA à 80-100%. Budget des communiqués vérifié par WebSearch à la date du jour.",
         prompt:`@growth Lis project-context.md et docs/strategy/brand-platform.md. Active le module Earned Media Distribution (7 pipelines documentés dans ton protocole).
 
 Produis docs/growth/earned-media-plan.md :
@@ -2224,6 +2231,7 @@ Produis docs/growth/earned-media-plan.md :
 Puis @copywriter : produis les templates dans docs/copy/ :
 1. press-release.md — template communiqué (pyramide inversée : titre < 80 chars, lead 2 phrases, corps, boilerplate, contact). Ton factuel et newsworthy, pas promotionnel.
 2. media-kit.md — one-pager kit presse (boilerplate, bio fondateur 3e personne 100 mots, visuels, faits marquants, liens).
+Ton de docs/copy/brand-voice.md ; communiqués, kit presse et emails de partenariat passent le Test du lecteur (founder-preferences.md) : l'information sert le journaliste ou le partenaire, pas la marque.
 
 Puis @seo : vérifie que les communiqués intègrent les mots-clés cibles et que Organization.logo est dans le JSON-LD.
 
@@ -2234,27 +2242,27 @@ Critères de validation : au moins 3 pipelines activés avec budget et fréquenc
       {
         title:"Stratégie social media",
         agents:["social","copywriter","legal"],
-        quand:"Besoin d'une présence organique sur les réseaux. Les réseaux sociaux sont un marathon, pas un sprint — la régularité bat la viralité. 3 agents. Si coupure : 'Lis docs/social/social-strategy.md, quel agent n'a pas terminé ?'",
+        quand:"Besoin d'une présence organique sur les réseaux. Les réseaux sociaux sont un marathon, pas un sprint : la régularité bat la viralité. 3 agents. Si coupure : 'Lis docs/social/social-strategy.md, quel agent n'a pas terminé ?'",
         prompt:`@social Lis docs/copy/brand-voice.md (ton de marque, vocabulaire) et docs/strategy/personas.md. Pour chaque fichier manquant, pose-moi les questions nécessaires pour le créer et génère-le avant de continuer. Lis aussi project-context.md (présence existante, budget).
 
 
 Stratégie social media complète :
 1. Social Listening & Monitoring : keywords à monitorer (marque, concurrents, secteur, pain points), outils (Brand24/Mention ou alertes Google en budget zéro), cadence hebdomadaire, boucle insights → ajustement calendrier.
-2. Content Pillars : définir 3-5 piliers spécifiques au projet (PAS génériques). Répartition cible (ex: 40% éducation, 25% preuves sociales, 20% engagement, 15% produit). Framework 3E : chaque post doit Éduquer, Divertir, OU Engager. Chaque post rattaché à un pilier.
+2. Content Pillars : définir 3-5 piliers spécifiques au projet (PAS génériques). Répartition propre au projet, très majoritairement utile au lecteur (savoir-faire, retours d'expérience, coulisses du métier) ; posts sur le produit rares, factuels et utiles en eux-mêmes. Framework 3E : chaque post doit Éduquer, Divertir, OU Engager. Chaque post rattaché à un pilier.
 3. Plateformes prioritaires : 2-3 max, choisies selon où le persona passe du temps. Justification par plateforme + logique d'algorithme actuelle, reconfirmée par WebSearch (elle change souvent).
-4. Hooks & Copywriting : formules (pattern interrupt, question provocante, stat choc sourcée, storytelling open loop, how-to avec chiffre), sans tics d'écriture IA. Visuels réalistes générés par IA : label « contenu IA » exigé par les plateformes. Adaptation par plateforme.
-5. Social Flywheel : la stratégie est une boucle, pas une ligne — contenu → engagement actif (réponses, DMs) → construction communauté (hashtag brandé) → UGC/advocacy → amplification → nouveau contenu.
-6. Stratégie UGC : hashtag brandé, protocole de re-share (permission, crédit, format), intégration au calendrier (X% des posts = UGC curé).
+4. Accroches et écriture : partir d'une observation concrète ou du problème du lecteur, dans le ton de docs/copy/brand-voice.md (exemples à imiter et à éviter) ; pas de formules virales (pattern interrupt, question provocante, stat choc, open loop), pas de tics d'écriture IA. Visuels réalistes générés par IA : label « contenu IA » exigé par les plateformes. Adaptation par plateforme.
+5. Social Flywheel : la stratégie est une boucle, pas une ligne — contenu → engagement actif (réponses, DMs) → construction communauté → UGC/advocacy → amplification → nouveau contenu.
+6. Stratégie UGC (si le persona publie déjà sur le sujet) : protocole de re-share (permission, crédit, format), intégration au calendrier (X% des posts = UGC curé).
 7. Formats natifs : carrousels, threads, vidéos courtes, polls, stories, adaptés aux algorithmes actuels (vérifiés par WebSearch).
 8. Rythme de publication : fréquence réaliste (3 posts/semaine > 7 bâclés).
 9. KPIs par plateforme : reach, engagement rate, clicks, conversions. Benchmarks sectoriels.
-10. Automatisation : workflow de génération et scheduling des posts via IA, repurposing automatique. Un fondateur solo ne crée pas 15 posts/semaine manuellement. Si le projet utilise les agents Grok en post-lancement (.claude/workflows/revue-hebdo-organique.md) : Claude prépare les posts (textes et visuels finaux), Grok les publie et gère les commentaires, pas de scheduler en parallèle (jamais deux canaux de publication pour un même compte).
+10. Automatisation : workflow de génération et scheduling des posts via IA, repurposing automatique. L'automatisation sert la régularité du rythme défini au point 8, jamais le volume. Si le projet utilise les agents Grok en post-lancement (.claude/workflows/revue-hebdo-organique.md) : Claude prépare les posts (textes et visuels finaux), Grok les publie et gère les commentaires, pas de scheduler en parallèle (jamais deux canaux de publication pour un même compte).
 
 Livrable : docs/social/social-strategy.md.
 
-Puis @copywriter : prends docs/social/social-strategy.md et rédige 3 templates de posts par plateforme + accroches type + 5 hooks d'accroche réutilisables. Livrable : docs/social/content-templates.md.
+Puis @copywriter : prends docs/social/social-strategy.md et rédige 3 posts exemples par plateforme depuis docs/copy/brand-voice.md (exemples à imiter et à éviter), sans formule d'accroche réutilisable. Test du lecteur (founder-preferences.md § Test du lecteur) sur chaque contenu avant livraison : intéressant ? pas lourd ? zéro auto-promotion ? ton de docs/copy/brand-voice.md (exemples à imiter et à éviter) ? naturel ? Une seule réponse non = réécrire. Livrable : docs/social/content-templates.md.
 
-Puis @legal : vérifie les mentions obligatoires sur les posts sponsorisés/paid (règles ARPP, FTC selon le pays), les règles de concours/jeux si mentionnés, et le consentement pour le retargeting. Note dans docs/legal/legal-audit.md.
+Puis @legal : vérifie les mentions obligatoires sur les posts sponsorisés/paid (règles ARPP, FTC selon le pays), les règles de concours/jeux si mentionnés, et le consentement pour le retargeting. Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : note dans docs/legal/legal-audit.md.
 
 Critères de validation : les plateformes sont justifiées par le persona (pas par habitude), le rythme est réaliste, les KPIs sont mesurables.`
       },
@@ -2282,11 +2290,11 @@ Critères de validation : chaque étape du funnel a un taux documenté (réel ou
       {
         title:"Plan de lancement (0 -> premiers utilisateurs)",
         agents:["growth","copywriter","social"],
-        quand:"Produit prêt à lancer — pour orchestrer les 48 premières heures et maximiser la traction initiale. Triple chaînage : si timeout, relancer l'agent manquant séparément. 3 agents. Si coupure : 'Lis docs/growth/launch-plan.md et docs/copy/launch-copies.md, quels agents restent ?'",
+        quand:"Produit prêt à lancer, pour orchestrer les 48 premières heures et maximiser la traction initiale. Triple chaînage : si timeout, relancer l'agent manquant séparément. 3 agents. Si coupure : 'Lis docs/growth/launch-plan.md et docs/copy/launch-copies.md, quels agents restent ?'",
         prompt:`@growth Lis project-context.md (persona, secteur, objectif). Lis docs/strategy/brand-platform.md et docs/growth/acquisition-plan.md si disponibles. S'ils n'existent pas, pose-moi les questions pour les créer (persona, canaux préférés, budget, communautés cibles) et génère-les avant de continuer.
 
 Plan de lancement pour les 48 premières heures :
-1. Plateforme de lancement : Product Hunt, Hacker News Show HN, BetaList, Reddit (subreddits cibles), IndieHackers — avec justification selon le persona et le secteur.
+1. Plateforme de lancement : Product Hunt, Hacker News Show HN, BetaList, Reddit (subreddits cibles, règles d'autopromotion de chacun respectées), IndieHackers — avec justification selon le persona et le secteur.
 2. Assets à préparer : tagline (< 10 mots), description courte (80 mots), description longue (250 mots), visuels/screenshots (specs de taille par plateforme), maker comment, 5 réponses types aux questions anticipées.
 3. J-7 checklist : tester le produit en conditions réelles, prévenir sa communauté du lancement (sans demander d'upvotes : Product Hunt et Hacker News l'interdisent et pénalisent), planifier les posts, vérifier le monitoring (le site tiendra-t-il le pic ?).
 4. J0 timeline heure par heure : publication, relais social, réponses communauté, engagement, ajustement en temps réel.
@@ -2296,16 +2304,16 @@ Plan de lancement pour les 48 premières heures :
 
 Livrable : docs/growth/launch-plan.md.
 
-Puis @copywriter : lis docs/growth/launch-plan.md et rédige tous les textes de lancement (tagline, descriptions, maker comment, 5 réponses types). Ton : authentique, pas corporate. Livrable : docs/copy/launch-copies.md.
+Puis @copywriter : lis docs/growth/launch-plan.md et rédige tous les textes de lancement (tagline, descriptions, maker comment, 5 réponses types). Ton de docs/copy/brand-voice.md (exemples à imiter et à éviter). Test du lecteur (founder-preferences.md § Test du lecteur) sur chaque contenu avant livraison : intéressant ? pas lourd ? zéro auto-promotion ? ton de docs/copy/brand-voice.md (exemples à imiter et à éviter) ? naturel ? Une seule réponse non = réécrire. Livrable : docs/copy/launch-copies.md.
 
-Puis @social : lis docs/growth/launch-plan.md et planifie les posts sociaux J-3 à J+7 pour amplifier le lancement. Formats natifs par plateforme. Livrable : section ajoutée dans docs/social/editorial-calendar.md.
+Puis @social : lis docs/growth/launch-plan.md et planifie les posts sociaux J-3 à J+7 : une seule annonce factuelle par plateforme, les autres posts utiles au lecteur même sans le lancement (problème résolu, coulisses, retours réels des premiers utilisateurs), Test du lecteur sur chacun ; agents Grok en place : ils publient (un seul canal de publication par compte). Formats natifs par plateforme. Livrable : section ajoutée dans docs/social/editorial-calendar.md.
 
 Critères de validation : la timeline J0 est heure par heure, les objectifs sont chiffrés, les assets sont prêts 7 jours avant le lancement.`
       },
       {
         title:"Concevoir un programme de referral",
         agents:["growth","product-manager","fullstack"],
-        quand:"Premiers utilisateurs satisfaits — pour activer le canal d'acquisition à coût quasi nul. Le referral est le seul canal qui s'améliore avec la satisfaction client. 3 agents (specs + code). Si coupure : 'Lis docs/growth/referral-program.md et src/, qu'est-ce qui est implémenté ?'",
+        quand:"Premiers utilisateurs satisfaits, pour activer le canal d'acquisition à coût quasi nul. Le referral est le seul canal qui s'améliore avec la satisfaction client. 3 agents (specs + code). Si coupure : 'Lis docs/growth/referral-program.md et src/, qu'est-ce qui est implémenté ?'",
         prompt:`@growth Lis docs/growth/acquisition-plan.md et docs/analytics/kpi-framework.md. S'ils n'existent pas, pose-moi les questions pour les créer (canaux actuels, CAC par canal, NPS ou satisfaction utilisateur) et génère-les avant de continuer.
 
 Mécanique de referral complète :
@@ -2331,7 +2339,7 @@ Critères de validation : le K-factor cible est défini, les anti-abus sont en p
       {
         title:"Réduire le churn et fidéliser les utilisateurs",
         agents:["growth","data-analyst","copywriter"],
-        quand:"Produit en production avec des utilisateurs — le churn est le premier ennemi de la croissance. Réduire le churn de 5% augmente les profits de 25-95%. 3 agents. Si coupure : 'Lis docs/growth/retention-playbook.md, quels agents restent ?'",
+        quand:"Produit en production avec des utilisateurs : le churn est le premier ennemi de la croissance. Réduire le churn de 5% augmente les profits de 25-95%. 3 agents. Si coupure : 'Lis docs/growth/retention-playbook.md, quels agents restent ?'",
         prompt:`@growth Lis docs/analytics/kpi-framework.md et docs/analytics/tracking-plan.md. S'ils n'existent pas, pose-moi les questions pour les créer (KPIs AARRR, events de rétention, outils analytics) et génère-les avant de continuer. Si des données de cohortes sont disponibles, colle-les dans le prompt.
 
 Playbook de rétention complet :
@@ -2346,14 +2354,14 @@ Livrable : docs/growth/retention-playbook.md.
 
 Puis @data-analyst : lis docs/growth/retention-playbook.md et configure le dashboard de rétention (cohortes, signaux d'alerte, segments, NRR). Livrable : mise à jour de docs/analytics/dashboard-specs.md.
 
-Puis @copywriter : lis docs/growth/retention-playbook.md et rédige les séquences email de réengagement et win-back. Objet (2 variantes A/B) + corps (< 150 mots, empathique pas culpabilisant) + CTA unique par email. Livrable : docs/copy/retention-emails.md.
+Puis @copywriter : lis docs/growth/retention-playbook.md et docs/copy/brand-voice.md (exemples à imiter et à éviter), puis rédige les séquences email de réengagement et win-back. Objet (2 variantes A/B) + corps (< 150 mots, empathique pas culpabilisant) + CTA unique par email. Test du lecteur (founder-preferences.md § Test du lecteur) sur chaque contenu avant livraison : intéressant ? pas lourd ? zéro auto-promotion ? ton de docs/copy/brand-voice.md (exemples à imiter et à éviter) ? naturel ? Une seule réponse non = réécrire. Livrable : docs/copy/retention-emails.md.
 
 Critères de validation : chaque segment a une stratégie de traitement, les signaux de churn ont des seuils quantifiés, les emails sont conformes RGPD.`
       },
       {
         title:"Configurer une motion PLG (Product-Led Growth)",
         agents:["growth","product-manager","ux"],
-        quand:"Modèle freemium ou free trial — pour que le produit soit son propre moteur de croissance. Le PLG fonctionne quand le produit délivre de la valeur AVANT le paiement. 3 agents. Si coupure : 'Lis docs/growth/plg-strategy.md, quels agents restent ?'",
+        quand:"Modèle freemium ou free trial, pour que le produit soit son propre moteur de croissance. Le PLG fonctionne quand le produit délivre de la valeur AVANT le paiement. 3 agents. Si coupure : 'Lis docs/growth/plg-strategy.md, quels agents restent ?'",
         prompt:`@growth Lis docs/product/pricing-strategy.md (tiers, feature gating). S'il n'existe pas, pose-moi les questions pour le créer (modèle freemium vs trial, features par tier, prix) et génère-le avant de continuer. Lis aussi docs/analytics/kpi-framework.md et project-context.md.
 
 Mécanique PLG complète :
@@ -2375,7 +2383,7 @@ Critères de validation : le free tier délivre de la valeur en < 5 min, chaque 
       {
         title:"Diagnostiquer le product-market fit",
         agents:["product-manager","growth","data-analyst"],
-        quand:"Après 4-6 semaines en production avec 50+ utilisateurs actifs — avant de scaler l'acquisition. Scaler sans PMF = brûler du cash plus vite. 3 agents. Si coupure : 'Lis docs/product/pmf-diagnostic.md, quels agents restent ?'",
+        quand:"Après 4-6 semaines en production avec 50+ utilisateurs actifs, avant de scaler l'acquisition. Scaler sans PMF = brûler du cash plus vite. 3 agents. Si coupure : 'Lis docs/product/pmf-diagnostic.md, quels agents restent ?'",
         prompt:`@product-manager Lis docs/analytics/kpi-framework.md (KPIs, North Star Metric). S'il n'existe pas, pose-moi les questions pour le créer (objectif, KPI North Star, métriques de rétention) et génère-le avant de continuer. Si des données utilisateur sont disponibles (analytics, NPS, feedbacks), colle-les dans le prompt ou dans project-context.md section Notes libres.
 
 Protocole de mesure du Product-Market Fit :
@@ -2397,7 +2405,7 @@ Critères de validation : chaque métrique a un seuil cible, le verdict est argu
       {
         title:"Emailing : séquences & automation",
         agents:["growth","copywriter","data-analyst","legal"],
-        quand:"Produit avec une base d'utilisateurs inscrits (même petite) — pour convertir les inscrits en actifs puis en payants, et automatiser tout l'emailing. L'email reste le canal avec le meilleur ROI en 2026 — à condition de ne pas spammer. 4 agents. Si coupure : 'Lis docs/growth/email-automation-plan.md, quels agents restent ?'",
+        quand:"Produit avec une base d'utilisateurs inscrits (même petite), pour convertir les inscrits en actifs puis en payants, et automatiser tout l'emailing. L'email reste le canal avec le meilleur ROI en 2026, à condition de ne pas spammer. 4 agents. Si coupure : 'Lis docs/growth/email-automation-plan.md, quels agents restent ?'",
         prompt:`@growth Lis project-context.md (persona, modèle économique). Lis docs/growth/growth-strategy.md et docs/analytics/kpi-framework.md s'ils existent. Lis docs/ux/user-flows.md pour les parcours utilisateur. S'ils n'existent pas, pose-moi les questions : parcours utilisateur principal, points de conversion, taille de la base email, outil d'emailing actuel ou budget pour en choisir un.
 
 Stratégie d'emailing automation complète :
@@ -2413,18 +2421,18 @@ Stratégie d'emailing automation complète :
 
 Livrable : docs/growth/email-automation-plan.md.
 
-Puis @copywriter : lis docs/growth/email-automation-plan.md et docs/copy/brand-voice.md (ton de marque). Choisis le framework de persuasion par email (AIDA pour l'activation, PAS pour la récupération churn — documenté [Framework : X]) et le niveau de conscience Schwartz du destinataire par étape de séquence (Unaware au début → Product-Aware pour la conversion). Extrais les 3-5 objections du persona (personas.md) : au moins 1 email traite chaque objection majeure. Rédige les templates de chaque séquence : objet (< 50 caractères, 2 variantes A/B, testé anti-spam), preview text, corps (< 200 mots, 1 CTA unique par email, mobile-first), note de segmentation. Ton : humain, utile, pas vendeur, sans signature IA. Livrable : docs/copy/email-sequences.md.
+Puis @copywriter : lis docs/growth/email-automation-plan.md et docs/copy/brand-voice.md (ton de marque). Choisis le framework de persuasion par email (AIDA pour l'activation, PAS pour la récupération churn — documenté [Framework : X]) et le niveau de conscience Schwartz du destinataire par étape de séquence (Unaware au début → Product-Aware pour la conversion). Extrais les 3-5 objections du persona (personas.md) : au moins 1 email traite chaque objection majeure. Rédige les templates de chaque séquence : objet (< 50 caractères, 2 variantes A/B, testé anti-spam), preview text, corps (< 200 mots, 1 CTA unique par email, mobile-first), note de segmentation. Ton : humain, utile, pas vendeur, sans signature IA. Test du lecteur (founder-preferences.md § Test du lecteur) sur chaque contenu avant livraison : intéressant ? pas lourd ? zéro auto-promotion ? ton de docs/copy/brand-voice.md (exemples à imiter et à éviter) ? naturel ? Une seule réponse non = réécrire. Newsletter : contenu éditorial, aucun appel commercial (au plus un lien discret vers une ressource utile). Livrable : docs/copy/email-sequences.md.
 
 Puis @data-analyst : lis docs/growth/email-automation-plan.md et configure le tracking : events d'ouverture/clic/conversion par séquence, dashboard de performance email (taux par séquence, par cohorte, tendance), alertes si délivrabilité < 95% ou désabonnement > 1%. Mets à jour docs/analytics/tracking-plan.md.
 
-Puis @legal : vérifie la conformité RGPD (consentement opt-in / double opt-in si requis, lien de désinscription, mention de l'expéditeur, base légale par séquence, gestion des préférences). Note dans docs/legal/legal-audit.md.
+Puis @legal : vérifie la conformité RGPD (consentement opt-in / double opt-in si requis, lien de désinscription, mention de l'expéditeur, base légale par séquence, gestion des préférences). Mode minimal tant que le produit n'est pas en production (3 points max dans le handoff, le reste dans docs/legal/backlog-validation-finale.md) ; en production : note dans docs/legal/legal-audit.md.
 
 Critères de validation : chaque séquence a un trigger, un timing et un objectif mesurable, chaque email a un objectif unique et un CTA unique, les objections du persona sont traitées, les templates sont rédigés et conformes RGPD, le tracking par séquence est configuré.`
       },
       {
         title:"Automatisation marketing complète",
         agents:["growth","ia","fullstack","copywriter"],
-        quand:"Le produit a une audience (même petite) et tu veux scaler le contenu sans y passer tes journées. Règle Gradient Agents : ne jamais recommander une stratégie de contenu qui suppose une production manuelle régulière. Un fondateur solo ne peut pas produire 20 posts/semaine — l'IA si. Si coupure : 'Lis docs/growth/marketing-automation-plan.md et docs/ia/prompt-library.md section Content automation, quels agents restent ?'",
+        quand:"Le produit a une audience (même petite) et tu veux scaler le contenu sans y passer tes journées. Règle Gradient Agents : ne jamais recommander une stratégie de contenu qui suppose une production manuelle régulière. L'IA tient la régularité ; la cadence reste celle de la stratégie sociale, jamais le volume pour le volume. Si coupure : 'Lis docs/growth/marketing-automation-plan.md et docs/ia/prompt-library.md section Content automation, quels agents restent ?'",
         prompt:`@growth Lis project-context.md (persona, canaux d'acquisition, budget). Lis docs/strategy/brand-platform.md (positionnement, promesse) et docs/copy/brand-voice.md (ton de marque) AVANT de décider les volumes et fréquences — la cadence de publication est une décision de positionnement autant que de croissance. Lis docs/growth/growth-strategy.md, docs/seo/seo-strategy.md et docs/social/social-strategy.md s'ils existent. S'ils n'existent pas, pose-moi les questions : quels canaux de contenu actifs (blog, LinkedIn, X, newsletter, YouTube), quelle fréquence cible, quels sujets.
 
 Rappel : cette stratégie applique la règle CLAUDE.md "Automatisation par défaut du contenu récurrent". Chaque canal DOIT documenter comment il s'automatise.
@@ -2433,35 +2441,35 @@ Stratégie d'automatisation marketing :
 1. Audit des canaux de contenu : pour chaque canal actif, documenter le workflow actuel (manuel vs semi-auto vs full auto), la fréquence actuelle vs cible, le ROI estimé (trafic/leads par contenu publié).
 2. Pipeline de génération de contenu IA :
    - Blog/SEO : template de prompt par type d'article (how-to, comparatif, case study, listicle), chaque article avec un élément first-hand propre au projet (garde-fou « scaled content abuse »). Input : keyword + brief → Output : article structuré avec meta title/description. Flux progressif obligatoire : brief → plan/storyboard → rédaction → review (ne jamais générer un article final en une seule passe). Workflow : génération → review humain rapide (5 min) → publication.
-   - Social : repurposing automatique d'un article en 3-5 posts (LinkedIn, X, thread). Adaptation du format et du ton par plateforme. Template de prompt par plateforme.
+   - Social : déclinaison d'un article en posts natifs (LinkedIn, X, thread) seulement quand une idée tient seule, dans la cadence de docs/social/social-strategy.md. Adaptation du format et du ton par plateforme. Template de prompt par plateforme.
    - Newsletter : agrégation automatique des contenus de la semaine + édito généré. Template avec sections récurrentes.
    - Email nurturing : séquences déclenchées par comportement (voir prompt "Emailing automation" pour le détail).
-3. Scheduling et publication perpétuelle : choix de l'outil (Buffer, Typefully, Resend, ou API directe). Calendrier éditorial automatisé : X articles/semaine, Y posts sociaux/jour, Z newsletters/mois. Horaires optimaux par plateforme et par secteur (via WebSearch — données réelles sur les meilleurs jours/heures de publication pour le persona cible). Le scheduling doit fonctionner à durée ILLIMITÉE : à chaque fin de cycle, le prochain cycle est généré automatiquement à partir du keyword map SEO (mots-clés non encore couverts), des performances du cycle précédent (taux d'engagement, trafic), et de la saisonnalité du secteur. Cron de régénération du planning : hebdomadaire.
+3. Scheduling et publication perpétuelle : choix de l'outil (Buffer, Typefully, Resend, ou API directe) ; agents Grok en post-lancement (.claude/workflows/revue-hebdo-organique.md) : posts publiés par Grok, aucun scheduler social en parallèle (un seul canal de publication par compte). Calendrier éditorial automatisé : X articles/semaine, Y posts sociaux/semaine, Z newsletters/mois (cadence de docs/social/social-strategy.md, qualité avant volume). Horaires optimaux par plateforme et par secteur (via WebSearch — données réelles sur les meilleurs jours/heures de publication pour le persona cible). Le scheduling doit fonctionner à durée ILLIMITÉE : à chaque fin de cycle, le prochain cycle est généré automatiquement à partir du keyword map SEO (mots-clés non encore couverts), des performances du cycle précédent (taux d'engagement, trafic), et de la saisonnalité du secteur. Cron de régénération du planning : hebdomadaire.
 4. Repurposing cross-canal : un contenu source (article, vidéo, podcast) → déclinaison automatique sur tous les canaux. Matrice source → déclinaisons avec prompt template pour chaque transformation.
 5. Triggers comportementaux : contenu personnalisé déclenché par des actions utilisateur (signup → welcome sequence, feature usage → tips, inactivité → réengagement). Mapper chaque trigger à un contenu.
-6. Métriques et feedback loop : taux d'engagement par contenu généré vs contenu manuel (objectif : ≥ 80% de la performance manuelle), coût par contenu (tokens IA + temps de review), volume de publication vs objectif. A/B testing automatisé : 2 variantes de titre/hook, sélection automatique après 100 impressions.
-7. Garde-fous qualité en 2 étapes : (1) LLM-as-judge automatique produit un rapport de pré-review pour chaque contenu : claims factuels détectés avec source nécessaire, score de divergence de ton vs brand-voice.md, vérification anti-doublon vs content_registry (3 articles les plus proches listés), claims GEO présents — bloque si score < 7/10 ; (2) review humain ciblé (< 5 min) porte UNIQUEMENT sur le rapport de pré-review (pas la relecture complète) — go/no-go final. Blacklist de sujets sensibles, approbation humaine requise pour les contenus controversés.
+6. Métriques et feedback loop : taux d'engagement par contenu généré vs contenu manuel (objectif : au moins la performance du contenu manuel ; l'autopilot ne produit jamais moins bien, anti-pattern n°10 de founder-preferences.md), coût par contenu (tokens IA + temps de review), volume de publication vs objectif. A/B testing automatisé : 2 variantes de titre/hook, sélection automatique après 100 impressions.
+7. Garde-fous qualité en 2 étapes : (1) LLM-as-judge automatique produit un rapport de pré-review pour chaque contenu : claims factuels détectés avec source nécessaire, score de divergence de ton vs brand-voice.md, vérification anti-doublon vs content_registry (3 articles les plus proches listés), claims GEO présents, Test du lecteur (founder-preferences.md) ; bloque si un critère de la grille de .claude/workflows/revue-hebdo-organique.md § 5 est sous 9/10 ou si le Test du lecteur échoue ; (2) review humain ciblé (< 5 min) porte UNIQUEMENT sur le rapport de pré-review (pas la relecture complète) — go/no-go final. Blacklist de sujets sensibles, approbation humaine requise pour les contenus controversés.
 
 Livrable : docs/growth/marketing-automation-plan.md.
 
-Puis @ia : lis docs/growth/marketing-automation-plan.md, docs/copy/brand-voice.md ET docs/strategy/brand-platform.md. Conçois les prompts de génération pour chaque type de contenu. Chaque system prompt DOIT inclure : (a) la promesse de marque issue de brand-platform.md, (b) les 3 mots-clés du ton de marque de brand-voice.md, (c) les sujets/angles que la marque n'aborde PAS (exclusions du creative brief), (d) claims GEO et entités nommées à intégrer. User prompt template (variables : sujet, keyword, audience, titres des 5 derniers articles publiés comme contexte négatif). Few-shot examples tirés de docs/copy/content-templates.md. Intègre une étape LLM-as-judge avant le review humain : vérification automatique de la factualité, du ton de marque, et de l'absence d'hallucination. Optimise le coût dans l'ordre de ia.md (caching, batch, effort, puis routage mesuré) sans descendre sous la qualité requise. Estime le coût mensuel de la production automatisée + budget cap avec alerte si dépassement. Livrable : docs/ia/prompt-library.md section "Content automation".
+Puis @ia : lis docs/growth/marketing-automation-plan.md, docs/copy/brand-voice.md ET docs/strategy/brand-platform.md. Conçois les prompts de génération pour chaque type de contenu. Chaque system prompt DOIT inclure : (a) la promesse de marque issue de brand-platform.md, (b) le ton de brand-voice.md (traits, exemples à imiter et à éviter), (c) les sujets/angles que la marque n'aborde PAS (exclusions du creative brief), (d) claims GEO et entités nommées à intégrer, (e) les 5 questions du Test du lecteur (founder-preferences.md) en contrôle de fin de génération. User prompt template (variables : sujet, keyword, audience, titres des 5 derniers articles publiés comme contexte négatif). Few-shot examples tirés de docs/copy/content-templates.md (produit par @copywriter : le lancer avant @ia si le fichier est absent). Intègre une étape LLM-as-judge avant le review humain : vérification automatique de la factualité, du ton de marque, et de l'absence d'hallucination. Optimise le coût dans l'ordre de ia.md (caching, batch, effort, puis routage mesuré) sans descendre sous la qualité requise. Estime le coût mensuel de la production automatisée + budget cap avec alerte si dépassement. Livrable : docs/ia/prompt-library.md section "Content automation".
 
 Puis @fullstack : lis docs/growth/marketing-automation-plan.md et docs/ia/prompt-library.md. Implémente :
 1. Table content_registry (dans la base du projet, D1 ou Postgres) : id, title, target_keyword, secondary_keywords (tableau Postgres ou JSON sur D1), url, status (draft/review/published/failed), published_at, performance_score, pillar_theme, content_type, word_count, created_at. + Table content_performance : content_id, views, clicks, time_on_page, conversions, bounce_rate, measured_at. Si le projet n'a pas de DB, utiliser un fichier JSON (pas markdown) avec le même schéma, limité à ~200 entrées avant migration DB.
 2. Crons de génération dans src/scripts/ (article generator, social post generator) — planifiés aux horaires optimaux identifiés par @growth. Résilience obligatoire : retry avec backoff exponentiel (3 tentatives, 1s/4s/16s), alerte admin si échec après retries, idempotence par clé unique (hash keyword + date), validation des inputs avant génération (keyword map non vide, brand voice présent). Utiliser le prompt caching Anthropic (system prompt identique pour toutes les générations d'un même type : les lectures de cache coûtent une fraction du prix d'entrée, vérifier cache_read_input_tokens) et la Batch API pour les générations non urgentes.
 3. Cron de régénération du planning (hebdomadaire) : lit le keyword map SEO ET la table content_registry (pas un fichier markdown), vérifie anti-cannibalisation (similarité sémantique — demander au LLM "ce sujet est-il distinct de ces N articles existants ?"), diversité piliers (max 2 consécutifs), variété angles, équilibre funnel. Lit content_performance pour ajuster : pilier qui sous-performe → réduire fréquence, format qui surperforme → augmenter proportion. Met à jour content_registry après chaque publication. Le calendrier ne s'arrête JAMAIS.
 4. API routes : POST /api/admin/content/generate, GET /api/admin/content/queue, PATCH /api/admin/content/:id/approve, GET /api/admin/content/schedule, GET /api/admin/content/registry (consultation du registre avec filtres par keyword/pilier/date).
-5. Intégration APIs de publication (Buffer, Resend, ou API social directe) — publication automatique aux horaires configurés. Statut mis à jour dans content_registry (published/failed).
+5. Intégration APIs de publication (Buffer, Resend, ou API social directe ; réseaux sociaux exclus si Grok publie) — publication automatique aux horaires configurés. Statut mis à jour dans content_registry (published/failed).
 6. Dashboard admin : file de review + calendrier visuel + métriques par contenu + ROI du pipeline (temps humain économisé × coût horaire / coût tokens).
 
-Puis @copywriter : lis docs/growth/marketing-automation-plan.md et docs/copy/brand-voice.md. Rédige les templates de contenu pour chaque canal avec le ton de marque : structure d'article type (intro hook, sections, CTA), format de post LinkedIn (hook → insight → CTA), format tweet/thread, template newsletter. Ces templates servent de few-shot pour les prompts IA. Livrable : docs/copy/content-templates.md.
+Puis @copywriter : lis docs/growth/marketing-automation-plan.md et docs/copy/brand-voice.md. Rédige les templates de contenu pour chaque canal avec le ton de marque : structure d'article type (intro, sections, au plus un lien discret vers une ressource utile), format de post LinkedIn (observation concrète, idée utile, sans appel commercial), format tweet/thread, template newsletter. Ces templates servent de few-shot pour les prompts IA : chacun passe le Test du lecteur (founder-preferences.md). Livrable : docs/copy/content-templates.md.
 
-Critères de validation : chaque canal a un workflow automatisé documenté, les prompts de génération sont testés avec 3 exemples par type (scorés ≥ 7/10 par LLM-as-judge), le coût mensuel est décomposé (articles × tokens × prix modèle + posts × tokens + review automatique) avec ROI explicite, les crons ont retry + alertes + idempotence, le content_registry est opérationnel (DB ou JSON), le calendrier éditorial est perpétuel et auto-corrigeant (feedback loop fermée).`
+Critères de validation : chaque canal a un workflow automatisé documenté, les prompts de génération sont testés avec 3 exemples par type (chaque critère ≥ 9/10 par LLM-as-judge, Test du lecteur passé), le coût mensuel est décomposé (articles × tokens × prix modèle + posts × tokens + review automatique) avec ROI explicite, les crons ont retry + alertes + idempotence, le content_registry est opérationnel (DB ou JSON), le calendrier éditorial est perpétuel et auto-corrigeant (feedback loop fermée).`
       },
       {
         title:"Analyse automatisée des feedbacks utilisateurs",
         agents:["data-analyst","ux","product-manager"],
-        quand:"Produit lancé avec des utilisateurs actifs (même peu). Les feedbacks bruts (support, reviews, NPS, in-app) contiennent de l'or — mais personne ne les lit systématiquement. L'IA le fait en continu. Si coupure : 'Lis docs/analytics/feedback-analysis.md, quels agents restent ?'",
+        quand:"Produit lancé avec des utilisateurs actifs (même peu). Les feedbacks bruts (support, reviews, NPS, in-app) contiennent de l'or, mais personne ne les lit systématiquement. L'IA le fait en continu. Si coupure : 'Lis docs/analytics/feedback-analysis.md, quels agents restent ?'",
         prompt:`@data-analyst Lis project-context.md (persona, KPI North Star). Lis docs/analytics/kpi-framework.md et docs/analytics/tracking-plan.md s'ils existent. S'ils n'existent pas, pose-moi les questions : quelles sources de feedback existent (support email, chat, NPS, avis stores, réseaux sociaux, in-app feedback widget), quel volume, quel outil actuel.
 
 Pipeline d'analyse automatisée des feedbacks :
@@ -2483,13 +2491,13 @@ Critères de validation : chaque source de feedback est inventoriée, le pipelin
     ]
   },
   {
-    category:"Phase 5 — Audit & Validation",
+    category:"Phase 5 : Audit & Validation",
     icon:"✅",
     items:[
       {
         title:"Revue croisée GO/NO-GO",
         agents:["reviewer","legal"],
-        quand:"Fin de phase ou pré-lancement. La revue est le dernier filet de sécurité avant de lancer — ne pas la sauter. Lit tous les livrables — session potentiellement longue. Si coupure : 'Lis docs/reviews/cross-review-report.md, où en est l'audit ?'",
+        quand:"Fin de phase ou pré-lancement. La revue est le dernier filet de sécurité avant de lancer : ne pas la sauter. Lit tous les livrables (session potentiellement longue). Si coupure : 'Lis docs/reviews/cross-review-report.md, où en est l'audit ?'",
         prompt:`@reviewer Lis tous les livrables dans docs/. Si aucun livrable n'existe, signale-le et propose les étapes pour les créer. Audite la cohérence croisée sur ces axes :
 
 1. Brand ↔ Copy : le ton dans docs/copy/ est-il aligné avec docs/strategy/brand-platform.md et docs/copy/brand-voice.md ?
@@ -2507,13 +2515,13 @@ Identifie les angles morts et contradictions. Applique les 9 gates binaires du f
 
 Calibration VALEUR (pas juste code) : évaluer la valeur perçue par le persona final — le produit résout-il vraiment son problème ? Les outputs générés sont-ils utiles ? La promesse marketing correspond-elle à l'expérience réelle ?
 Bugs corrigés dans la session : tout problème identifié est corrigé par l'agent responsable, relancé immédiatement avec le rapport de corrections (le reviewer ne corrige pas lui-même). Ne JAMAIS lister des bugs "à corriger plus tard".
-11. Écriture et IA : zéro tiret cadratin ni tic d'écriture IA, zéro témoignage inventé dans le client-facing ; chaque feature IA a ses états d'échec/refus et ses tests avec LLM mocké.
+11. Écriture et IA : zéro tiret cadratin ni tic d'écriture IA, zéro témoignage inventé dans le client-facing, contenus éditoriaux (blog, posts, emails, newsletters) conformes au Test du lecteur (founder-preferences.md : zéro auto-promotion, ton de brand-voice.md) ; chaque feature IA a ses états d'échec/refus et ses tests avec LLM mocké.
 
 Agents testeurs persona (optionnels) : vérifier via Glob .claude/agents/testeur-* si des agents testeurs ont été créés. Si oui → les invoquer sur le site/livrables pour évaluer l'EXPÉRIENCE RÉELLE (6 questions valeur + 10 scénarios d'usage + comparaison SaaS premium), pas juste la conformité technique.
 
 Livrable : docs/reviews/cross-review-report.md.
 
-Puis @legal : lis docs/reviews/cross-review-report.md et vérifie que tous les points de conformité sont couverts. Ajoute les blockers légaux manquants si nécessaire. Mets à jour docs/legal/legal-audit.md.
+Puis @legal : lis docs/reviews/cross-review-report.md et vérifie que tous les points de conformité sont couverts. Ajoute les blockers légaux manquants si nécessaire et vérifie que docs/legal/backlog-validation-finale.md est entièrement traité. Mets à jour docs/legal/legal-audit.md.
 
 CCS (si docs/orchestration-plan.md contient une section CCS) : vérifie que chaque critère clé de succès de chaque phase a une note ≥ 9/10 donnée par un évaluateur distinct du producteur, avec sa preuve, ou un écart explicitement accepté par le fondateur. Un CCS sous 9 sans écart accepté = NO-GO.
 
@@ -2535,7 +2543,7 @@ Vérifie la cohérence croisée sur ces axes :
 7. Conformité légale : si docs/legal/ existe, est-il cohérent avec le modèle économique et les données traitées ? Si docs/legal/ n'existe pas et que le projet traite des données personnelles ou du paiement, signaler comme blocker.
 8. Performance : les choix techniques et visuels documentés sont-ils compatibles avec un LCP < 2.5s ?
 9. GEO/SEO : le contenu existant est-il structuré pour le référencement (headings, meta, JSON-LD) et citable par les LLM (entités nommées, claims vérifiables) ?
-10. Écriture client-facing : accents, zéro tiret cadratin ni tic d'écriture IA, zéro témoignage inventé.
+10. Écriture client-facing : accents, zéro tiret cadratin ni tic d'écriture IA, zéro témoignage inventé. Contenus éditoriaux : Test du lecteur (founder-preferences.md).
 
 Signale : contradictions, dérives par rapport au project-context.md, livrables manquants bloquants.
 
@@ -2548,7 +2556,7 @@ Critères de validation : chaque axe a un verdict basé sur les gates applicable
       {
         title:"Audit qualité & tests complets",
         agents:["qa","infrastructure"],
-        quand:"Code développé, avant release. Les tests sont l'assurance vie du produit — ils protègent les fonctionnalités qui marchent pendant que tu développes les suivantes. Beaucoup de fichiers (tests + CI). Si coupure : 'Lis docs/qa/qa-strategy.md et .github/workflows/, qu'est-ce qui manque ?'",
+        quand:"Code développé, avant release. Les tests sont l'assurance vie du produit : ils protègent les fonctionnalités qui marchent pendant que tu développes les suivantes. Beaucoup de fichiers (tests + CI). Si coupure : 'Lis docs/qa/qa-strategy.md et .github/workflows/, qu'est-ce qui manque ?'",
         prompt:`@qa Lis docs/product/functional-specs.md (critères d'acceptation Given/When/Then par user story, 5 états UI par écran, payloads API, events analytics). S'il n'existe pas, pose-moi les questions pour identifier les parcours critiques à tester. Lis docs/analytics/tracking-plan.md (events à valider) et docs/design/design-tokens.json (tokens à vérifier). Règle de dérivation : chaque critère Given/When/Then = au moins un test. Chaque état UI (défaut, loading, vide, erreur, succès) = un test par écran. Chaque payload API = tests d'intégration (endpoint, auth, schemas, codes d'erreur). Chaque event analytics = vérification par interception dynamique.
 
 Philosophie de test : Testing Trophy (integration-first). Distribution cible : static analysis (TypeScript strict + ESLint) → unit tests (30%) → integration tests (40%) → E2E tests (20%) → manual/exploratory (10%). Prioriser par risque : critique (paiement, auth, données perso) = couverture maximale, standard = unit + integration.
@@ -2587,7 +2595,7 @@ Critères de validation : couverture > 80%, zéro blocker critique non résolu, 
       {
         title:"Audit UX & conversion",
         agents:["ux","data-analyst","growth"],
-        quand:"Produit en production avec trafic. Les données sont la vérité — pas les opinions. 3 agents. Si coupure : 'Lis docs/ux/ux-audit.md, quels agents restent ?'",
+        quand:"Produit en production avec trafic. Les données sont la vérité, pas les opinions. 3 agents. Si coupure : 'Lis docs/ux/ux-audit.md, quels agents restent ?'",
         prompt:`@ux Lis docs/ux/user-flows.md (parcours définis). S'il n'existe pas, pose-moi les questions pour le créer (parcours critiques, étapes, points de décision) et génère-le avant de continuer. Lis aussi les données analytics fournies (coller dans le prompt ou dans project-context.md Notes libres).
 
 Audit UX sur les parcours critiques (calibration VALEUR — évaluer la valeur perçue par le persona, pas juste la conformité technique) :
@@ -2614,7 +2622,7 @@ Critères de validation : chaque friction a un impact estimé, les quick wins so
       {
         title:"Audit stratégique first principles",
         agents:["elon"],
-        quand:"Tu veux un regard brutal et honnête sur ton projet — pas des compliments polis. Utile à tout moment, particulièrement avant un pivot ou une levée.",
+        quand:"Tu veux un regard brutal et honnête sur ton projet, pas des compliments polis. Utile à tout moment, particulièrement avant un pivot ou une levée.",
         prompt:`@elon Lis project-context.md puis tous les livrables dans docs/ (stratégie, product, design, copy, analytics, infra, legal). Si aucun livrable n'existe, signale-le et base l'audit sur project-context.md seul.
 
 Audite en first principles — pas de complaisance :
@@ -2635,7 +2643,7 @@ Critères de validation : chaque dimension est notée avec justification, le ris
       {
         title:"Revue finale page par page (dernier kilomètre)",
         agents:["qa","fullstack","ux","design"],
-        quand:"Tout est développé, les tests E2E passent, mais tu veux t'assurer que CHAQUE page, CHAQUE bouton, CHAQUE texte fonctionne parfaitement avant de livrer. C'est le 'dernier kilomètre' — la différence entre un projet qui marche et un projet qui impressionne. 4 agents. Si coupure : 'Lis docs/qa/page-review-report.md, quelles pages restent à vérifier ?'",
+        quand:"Tout est développé, les tests E2E passent, mais tu veux t'assurer que CHAQUE page, CHAQUE bouton, CHAQUE texte fonctionne parfaitement avant de livrer. C'est le 'dernier kilomètre' : la différence entre un projet qui marche et un projet qui impressionne. 4 agents. Si coupure : 'Lis docs/qa/page-review-report.md, quelles pages restent à vérifier ?'",
         prompt:`@qa Lis project-context.md, docs/product/functional-specs.md, docs/design/design-system.md, docs/design/design-tokens.json, docs/copy/brand-voice.md, docs/ux/user-flows.md. Pour chaque fichier manquant, noter "[SANS RÉFÉRENCE]" dans le rapport.
 
 Phase 1 — Crawl exhaustif :
@@ -2715,10 +2723,10 @@ Puis @ux : vérifie que les corrections respectent les parcours utilisateur. Les
 
 Puis @design : vérifie que les corrections respectent le design system. Les fixes visuels utilisent-ils les bons tokens ?
 
-Score final du site = moyenne des scores de toutes les pages. Objectif : >= 9/10.
+Score du site = score de la page la plus faible (aucune moyenne ne compense). Objectif : >= 9/10.
 
 Tests de non-régression :
-@fullstack : configure Playwright toPage.screenshot() sur les 5 pages les plus critiques + pages avec le plus de bugs. Viewports : 375px, 768px, 1280px. Seuil : maxDiffPixelRatio 0.01. Baselines dans tests/screenshots/. Masquer les contenus dynamiques (dates, compteurs) avec mask ou clip pour éviter les faux positifs. Dark mode inclus si applicable.
+@fullstack : configure Playwright toPage.screenshot() sur les 5 pages les plus critiques + pages avec le plus de bugs. Viewports : 375px, 768px, 1280px. Seuil : maxDiffPixelRatio 0.005 (< 0,5 %, seuil du protocole et de « Audit qualité & tests complets »). Baselines dans tests/screenshots/. Masquer les contenus dynamiques (dates, compteurs) avec mask ou clip pour éviter les faux positifs. Dark mode inclus si applicable.
 
 Critères de validation : 100% des pages vérifiées sur 21 dimensions + accessibilité + cross-browser, 0 bug P0/P1/P2 restant, score >= 9/10 par page, cohérence globale validée, tests screenshot en place.
 
@@ -2727,7 +2735,7 @@ Anti-timeout : vérifier 2-3 pages simples OU 1 page complexe (formulaires, éta
       {
         title:"Audit réel d'une page ou feature (crash test)",
         agents:["qa","fullstack","ux"],
-        quand:"Tu viens de développer une page ou une feature et tu veux un audit COMPLET — pas juste le code, mais l'expérience réelle. Remplace [page/feature] par ta cible. Ce prompt simule un utilisateur qui fait n'importe quoi. Si la description fait moins de 20 mots, @qa posera des questions de clarification.",
+        quand:"Tu viens de développer une page ou une feature et tu veux un audit COMPLET, pas juste le code, mais l'expérience réelle. Remplace [page/feature] par ta cible. Ce prompt simule un utilisateur qui fait n'importe quoi. Si la description fait moins de 20 mots, @qa posera des questions de clarification.",
         prompt:`@qa Lis project-context.md. Cible de l'audit : [page ou feature, ex : "page pricing" ou "formulaire de création de projet" ou "dashboard analytics"].
 
 Tu es un utilisateur réel, pas un linter. Tu vas UTILISER cette page/feature comme un vrai humain — y compris en faisant des bêtises. L'objectif n'est pas de vérifier que le code compile, c'est de vérifier que l'EXPÉRIENCE est à 9/10.
@@ -2962,12 +2970,12 @@ Score avancé = tests OK / tests total × 10. Combiner avec le score de l'audit 
 
 Boucle d'itération : même protocole que l'audit rapide (3 itérations max, @fullstack corrige, @qa re-teste, escalade Thomas si P0/P1 persistants).
 
-Critère de fin combiné : audit rapide >= 9/10 ET audit exhaustif >= 8/10 ET 0 FAIL persona critique. Les P2 sont corrigés aussi (préférence fondateur), après les P0/P1.`
+Critère de fin combiné : audit rapide >= 9/10 ET audit exhaustif >= 9/10 ET 0 FAIL persona critique. Les P2 sont corrigés aussi (préférence fondateur), après les P0/P1.`
       },
       {
         title:"Checklist jour de lancement",
         agents:["orchestrator","qa","infrastructure","legal"],
-        quand:"Tout est développé, testé, prêt — tu es à J-1 du lancement. Cette checklist est ton filet de sécurité final. Mieux vaut reporter d'un jour que lancer avec un blocker.",
+        quand:"Tout est développé, testé, prêt : tu es à J-1 du lancement. Cette checklist est ton filet de sécurité final. Mieux vaut reporter d'un jour que lancer avec un blocker.",
         prompt:`@orchestrator Mode checklist pré-lancement. Lis project-context.md et docs/orchestration-plan.md. Fais un inventaire complet (Glob docs/**/*.md + src/**/*) et vérifie chaque point ci-dessous.
 
 Checklist GO/NO-GO :
@@ -3003,11 +3011,13 @@ Checklist GO/NO-GO :
 □ Mentions légales accessibles
 □ CGU/CGV si vente
 □ Politique de confidentialité à jour
+□ docs/legal/backlog-validation-finale.md entièrement traité (Phase 5)
 □ Bannière cookies/consent RGPD (si cookies non essentiels)
 □ Conformité accessibilité WCAG 2.2 AA (vérifier les violations critiques)
 
 **Communication**
-□ Annonce de lancement préparée (email, social, communautés)
+□ Annonce de lancement préparée (email, social, communautés), Test du lecteur passé (founder-preferences.md), règles d'autopromotion de chaque communauté respectées
+□ Revue hebdo organique prévue après le lancement (prompt « Mettre en place la revue hebdo organique »)
 □ Page de status / health check accessible
 
 Pour chaque point : vérifier concrètement (pas juste "oui je pense"). Statut : ✅ OK / ❌ BLOCKER / ⚠️ WARNING.
@@ -3021,7 +3031,7 @@ Critères de validation : chaque point a été vérifié concrètement (pas just
       {
         title:"Monitoring post-launch",
         agents:["infrastructure","data-analyst","copywriter"],
-        quand:"Site déployé en production. Le monitoring est ton système d'alerte précoce — sans lui, tu découvres les problèmes quand les utilisateurs te les signalent (ou partent).",
+        quand:"Site déployé en production. Le monitoring est ton système d'alerte précoce : sans lui, tu découvres les problèmes quand les utilisateurs te les signalent (ou partent).",
         prompt:`@infrastructure Lis docs/infra/infrastructure.md s'il existe. Lis aussi docs/analytics/tracking-plan.md pour identifier les métriques business à monitorer.
 
 Configure le monitoring complet :
@@ -3040,7 +3050,7 @@ Livrable : docs/infra/infrastructure.md + code dans src/app/api/health/.
 
 Puis @data-analyst : lis docs/infra/infrastructure.md et ajoute les métriques business (Umami) dans le monitoring (conversion rate, signup rate, temps de session moyen). Alerte si une métrique business drop > 20% sur 24h. Mets à jour docs/analytics/dashboard-specs.md.
 
-Puis @copywriter : rédige le template de communication incident (status page update, email aux utilisateurs, post social). Ton : transparent, rassurant, factuel. Livrable : ajout dans docs/copy/ux-writing-guide.md section "Communication incident".
+Puis @copywriter : rédige le template de communication incident (status page update, email aux utilisateurs, post social). Ton de docs/copy/brand-voice.md, registre incident : transparent, factuel. Livrable : ajout dans docs/copy/ux-writing-guide.md section "Communication incident".
 
 Suivi organique (SEO, GEO, réseaux sociaux, autorité) : hors périmètre de ce prompt, il relève de la revue hebdo organique (.claude/workflows/revue-hebdo-organique.md, catégorie Post-lancement de la bibliothèque).
 
@@ -3049,10 +3059,10 @@ Critères de validation : chaque type de monitoring est configuré avec des seui
       {
         title:"Audit accessibilité RGAA/WCAG",
         agents:["ux","fullstack","legal"],
-        quand:"Avant la mise en production, ou après une refonte. L'accessibilité est une obligation légale en France (RGAA) et une bonne pratique UX — 15% de la population mondiale a un handicap. Audit détaillé + corrections code. Si coupure : 'Lis docs/ux/accessibility-audit.md, quels agents restent ?'",
+        quand:"Avant la mise en production, ou après une refonte. L'accessibilité est une obligation légale en France (RGAA) et une bonne pratique UX : 15% de la population mondiale a un handicap. Audit détaillé + corrections code. Si coupure : 'Lis docs/ux/accessibility-audit.md, quels agents restent ?'",
         prompt:`@ux Lis project-context.md (type de site, audience). Lis docs/ux/ux-audit.md et docs/design/design-system.md s'ils existent. S'ils n'existent pas, pose-moi les questions sur le type de site (vitrine, SaaS, e-commerce), l'audience cible, et les obligations légales connues (secteur public et entreprises > 250 M€ de CA = RGAA ; depuis le 28 juin 2025, European Accessibility Act pour les services B2C comme l'e-commerce, hors microentreprises).
 
-Audit accessibilité complet RGAA/WCAG 2.1 AA :
+Audit accessibilité complet RGAA en vigueur (4.1.2, ou RGAA 5 s'il est publié : vérifier par WebSearch à la date du jour) et WCAG 2.2 AA :
 1. Audit automatisé : passer chaque page avec axe-core (via Playwright ou extension navigateur). Lister toutes les violations par sévérité (critical, serious, moderate, minor). Les outils automatisés détectent ~30% des problèmes — l'audit manuel est indispensable.
 2. Audit manuel — Navigation clavier : chaque parcours critique (signup, achat, recherche, navigation) doit être réalisable au clavier seul. Vérifier : focus visible sur tous les éléments interactifs, ordre de tabulation logique, pas de piège à focus (focus trap sauf modales), skip links.
 3. Audit manuel — Lecteurs d'écran : tester avec NVDA (Windows) ou VoiceOver (Mac). Vérifier : structure de headings (H1-H6 hiérarchiques), aria-labels sur les éléments interactifs, alt texts descriptifs sur les images (vides sur les images décoratives), live regions pour le contenu dynamique (notifications, mises à jour AJAX).
@@ -3073,7 +3083,7 @@ Critères de validation : zéro violation critique ou serious restante, la navig
       {
         title:"Audit de sécurité complet",
         agents:["infrastructure","fullstack","legal"],
-        quand:"Avant la mise en production, ou après l'ajout de fonctionnalités sensibles (paiement, auth, données personnelles). Une faille de sécurité détruit la confiance — et la confiance ne se reconstruit pas. Audit détaillé + corrections. Si coupure : 'Lis docs/infra/security-audit.md, quels agents restent ?'",
+        quand:"Avant la mise en production, ou après l'ajout de fonctionnalités sensibles (paiement, auth, données personnelles). Une faille de sécurité détruit la confiance, et la confiance ne se reconstruit pas. Audit détaillé + corrections. Si coupure : 'Lis docs/infra/security-audit.md, quels agents restent ?'",
         prompt:`@infrastructure Lis project-context.md (stack technique, hébergement). Lis docs/infra/infrastructure.md et docs/infra/security-checklist.md s'ils existent. S'ils n'existent pas, pose-moi les questions : stack, hébergeur, données sensibles traitées (PII, paiement, santé), auth provider, services tiers avec accès aux données.
 
 Audit de sécurité complet :
@@ -3120,7 +3130,7 @@ Critères de validation : l'outil est choisi avec justification budget/RGPD, les
       {
         title:"Évaluation des outputs IA (evals)",
         agents:["ia","qa","data-analyst"],
-        quand:"Le produit utilise des LLM en production et tu veux mesurer objectivement la qualité des réponses. Sans evals, tu navigues à l'aveugle — un changement de prompt ou de modèle peut dégrader silencieusement la qualité. Si coupure : 'Lis docs/ia/eval-framework.md et docs/qa/qa-strategy.md section LLM evals, quels agents restent ?'",
+        quand:"Le produit utilise des LLM en production et tu veux mesurer objectivement la qualité des réponses. Sans evals, tu navigues à l'aveugle : un changement de prompt ou de modèle peut dégrader silencieusement la qualité. Si coupure : 'Lis docs/ia/eval-framework.md et docs/qa/qa-strategy.md section LLM evals, quels agents restent ?'",
         prompt:`@ia Lis project-context.md (IA utilisée, use cases LLM). Lis docs/ia/ai-architecture.md et docs/ia/prompt-library.md s'ils existent. S'ils n'existent pas, pose-moi les questions : quels use cases LLM dans le produit (génération de texte, classification, extraction, RAG, conversation), quels modèles utilisés, quels critères de qualité importants par use case.
 
 Framework d'évaluation des outputs LLM :
@@ -3156,18 +3166,18 @@ Critères de validation : chaque use case LLM a un golden dataset de ≥ 50 cas,
       {
         title:"Mettre en place la revue hebdo organique (Claude × Grok)",
         agents:["orchestrator","data-analyst","seo","geo","social","copywriter","design"],
-        quand:"Site lancé, une fois par projet. Installe le suivi hebdomadaire SEO, GEO, réseaux sociaux et autorité : Claude mesure et prépare, les agents Grok publient. Session cloud recommandée (connecteur Google Drive, tâches planifiées). Si coupure : 'Lis project-context.md § Post-lancement et 00-LISEZMOI.md du dossier ORGA, quelle étape de la mise en place reste ?'",
+        quand:"Site lancé, une fois par projet. Installe le suivi hebdomadaire SEO, GEO, réseaux sociaux et autorité : Claude mesure et prépare, les agents Grok publient. Session cloud requise (connecteur Google Drive, get_session, create_trigger). Si coupure : 'Lis project-context.md § Post-lancement et 00-LISEZMOI.md du dossier ORGA, quelle étape de la mise en place reste ?'",
         prompt:`Applique .claude/workflows/revue-hebdo-organique.md § 7 (mise en place) pour ce projet, en chef de projet (session principale : appels API et échanges Drive faits par toi, les agents travaillent sur des chemins locaux du scratchpad).
 
 1. Dossier Drive : crée ORGA-<projet> via le connecteur Google Drive (structure du § 1 : 00-LISEZMOI.md, 01-Referentiel, 02-Pilotage, 03-Production, 04-Relais, 05-Journal). Tu crées toi-même chaque dossier et document : le connecteur ne modifie que ce qu'il a créé. Consolides-y la stratégie issue de docs/seo, docs/geo et docs/social, et ajoute dans chaque doc repo concerné une ligne qui pointe vers le Drive.
-2. Accès et référence : inventaire des accès réels (§ 2 : Search Console via le compte de service rangé à côté de _Cles-API.md, Bing, Umami, clés des API IA), référence initiale datée, jeu de 20-30 requêtes IA, registre robots/IA. Un accès manquant = « indisponible » ou demande à Grok, jamais une estimation. Aucune valeur de secret recopiée nulle part.
+2. Fiche de ton, Test du lecteur, accès et référence : fiche de ton dans 01-Referentiel tirée de docs/copy/brand-voice.md (traits, exemples à imiter et à éviter, par plateforme ; absente ou trop vague : @copywriter la produit avant tout post), Test du lecteur de founder-preferences.md recopié mot pour mot (Grok ne lit pas le repo) ; inventaire des accès réels (§ 2 : Search Console via le compte de service rangé à côté de _Cles-API.md, Bing, Umami, clés des API IA), référence initiale datée, jeu de 20-30 requêtes IA, registre robots/IA. Un accès manquant = « indisponible » ou demande à Grok, jamais une estimation. Aucune valeur de secret recopiée nulle part.
 3. Tâches planifiées : lis rate_limit_info dans get_session (seven_day, resetsAt) et crée avec create_trigger la revue complète à resetsAt + 30 min et la passe J+2 (nouvelle session à chaque déclenchement, connecteur Google Drive, notification push), avec le prompt du § 7. Inscris la « Prochaine revue » (date, heure UTC, AAAA-Wss) dans 00-LISEZMOI.md.
 4. Brief Grok : remplis .claude/workflows/brief-grok.md pour ce projet (aucun champ <...> vide), dépose-le dans 00-LISEZMOI.md et donne-moi le texte final à coller dans les instructions des agents Grok (tu ne configures pas Grok toi-même).
 5. project-context.md § Post-lancement : URL du dossier Drive, jour et heure de revue, identifiants des tâches planifiées, autorisations.
 
 Puis lance une première revue complète (§ 4, étapes 1 à 7), avec le statut réel (clôturée / partielle / bloquée).
 
-Critères de validation : dossier ORGA créé par le connecteur avec la structure du § 1, référence initiale datée avec sources, 2 tâches planifiées actives (identifiants notés), brief Grok sans champ vide remis, project-context § Post-lancement renseigné, première entrée dans 05-Journal.`
+Critères de validation : dossier ORGA créé par le connecteur avec la structure du § 1, fiche de ton (exemples à imiter et à éviter) et Test du lecteur dans 01-Referentiel, référence initiale datée avec sources, 2 tâches planifiées actives (identifiants notés), brief Grok sans champ vide remis, project-context § Post-lancement renseigné, première entrée dans 05-Journal.`
       },
       {
         title:"Lancer la revue hebdo maintenant",
@@ -3175,7 +3185,7 @@ Critères de validation : dossier ORGA créé par le connecteur avec la structur
         quand:"Revue organique à exécuter à la main : rattrapage, tâche planifiée qui n'a pas tourné, ou passe J+2 à forcer. Suppose la mise en place faite (dossier ORGA et project-context § Post-lancement renseignés).",
         prompt:`Applique .claude/workflows/revue-hebdo-organique.md pour ce projet (dossier Drive : URL dans project-context.md § Post-lancement). Mode : [revue complète | passe J+2].
 
-- Revue complète : les 7 étapes du § 4 dans l'ordre (reprendre, mesurer, diagnostiquer avant d'ouvrir le diagnostic de Grok, décider, appliquer et produire, contrôler avec la grille du § 5, capitaliser et transmettre). Chaque étape a son résultat vérifiable avant la suivante.
+- Revue complète : les 7 étapes du § 4 dans l'ordre (reprendre, mesurer, diagnostiquer avant d'ouvrir le diagnostic de Grok, décider, appliquer et produire, contrôler avec la grille du § 5 (Test du lecteur bloquant), capitaliser et transmettre). Chaque étape a son résultat vérifiable avant la suivante.
 - Passe J+2 : traite § Critiques des posts soumis dans le relais de Grok (posts refusés → corrections → nouvelle soumission, accords reportés en « validé » dans 03-Production) et ses demandes. Rien à traiter → fin en une ligne.
 
 Rappels : ne jamais simuler Grok (pas de relais reçu = « en attente Grok »), zéro donnée inventée, une action proposée n'est pas une action réalisée. Recontrôle resetsAt dans get_session : dérive de plus d'1 h → update_trigger et mise à jour de « Prochaine revue ».
@@ -3186,10 +3196,10 @@ Critères de validation : statut de la revue écrit (clôturée / partielle / bl
         title:"Générer ou mettre à jour le brief Grok",
         agents:["orchestrator"],
         quand:"À la mise en place de la revue hebdo, ou quand le projet change (réseaux, comptes, audience, règles, autorisations) : régénère le brief à coller dans les instructions des agents Grok.",
-        prompt:`Remplis .claude/workflows/brief-grok.md pour ce projet, à partir de project-context.md (positionnement, persona, § Post-lancement), des livrables docs/social et docs/seo, et du dossier Drive ORGA-<projet>.
+        prompt:`Remplis .claude/workflows/brief-grok.md pour ce projet, à partir de project-context.md (positionnement, persona, § Post-lancement), de la fiche de ton du dossier Drive ORGA-<projet> (01-Referentiel, sinon docs/copy/brand-voice.md) et des livrables docs/social et docs/seo.
 
-1. Remplace chaque champ <...> (projet, positionnement, audience, réseaux et comptes, langues, URL du dossier Drive). Aucun champ ne reste vide : une information manquante = question posée, jamais inventée.
-2. Garde intacts le rythme, le format des fichiers hebdo et les règles non négociables du modèle.
+1. Remplace chaque champ <...> (projet, positionnement, audience, réseaux et comptes, langues, ton du projet avec 2 exemples réels à imiter et 2 à éviter, URL du dossier Drive). Aucun champ ne reste vide : une information manquante = question posée, jamais inventée.
+2. Garde intacts le rythme, le format des fichiers hebdo, le Test du lecteur et les règles non négociables du modèle.
 3. Dépose la version remplie dans 00-LISEZMOI.md du dossier Drive (via le connecteur) en remplacement de l'ancienne.
 4. Donne-moi le texte final complet, prêt à coller dans les instructions des agents Grok, et la liste de ce qui a changé par rapport à la version précédente.
 
@@ -3204,7 +3214,7 @@ Critères de validation : zéro champ <...> restant (Grep), brief présent dans 
       {
         title:"Refondre un site existant",
         agents:["ux","design","fullstack","legal"],
-        quand:"Site en production avec problèmes UX/performance/dette technique. Triple chaînage : si timeout, relancer l'agent manquant séparément. Recommandé via @orchestrator pour les projets > 20 pages. 4 agents — session longue. Pour reprendre : 'Lis docs/ux/ux-audit.md, docs/design/ et docs/dev-decisions.md, où en est la refonte ?'",
+        quand:"Site en production avec problèmes UX/performance/dette technique. Triple chaînage : si timeout, relancer l'agent manquant séparément. Recommandé via @orchestrator pour les projets > 20 pages. 4 agents, session longue. Pour reprendre : 'Lis docs/ux/ux-audit.md, docs/design/ et docs/dev-decisions.md, où en est la refonte ?'",
         prompt:`@ux Lis docs/ux/user-flows.md (parcours existants), docs/analytics/kpi-framework.md (métriques actuelles) et docs/product/functional-specs.md (features). S'ils n'existent pas, audite directement le code dans src/ et pose-moi les questions sur les parcours critiques actuels (pages les plus visitées, taux de rebond, parcours d'achat/signup).
 
 Audit UX complet :
@@ -3366,7 +3376,7 @@ Livrable : docs/infra/post-mortem.md.
 
 Puis @qa : lis docs/infra/post-mortem.md et docs/qa/qa-strategy.md s'il existe. Propose les tests de non-régression à ajouter pour couvrir la cause racine et les scénarios similaires. Écris les scénarios Vitest (unit/integration) et Playwright (E2E) correspondants. Ajoute un test de monitoring/alerte si l'incident aurait dû être détecté plus tôt. Livrable : tests dans src/ + mise à jour de docs/qa/qa-strategy.md.
 
-Puis @copywriter : lis docs/infra/post-mortem.md et rédige les templates de communication incident : (a) update de status page (ton : factuel, transparent), (b) email aux utilisateurs impactés (ton : empathique, transparent, avec actions prises), (c) post social si nécessaire (ton : bref, rassurant). Si un geste commercial est justifié (incident > 4h ou perte de données), propose le format. Livrable : docs/copy/ux-writing-guide.md section "Communication incident".
+Puis @copywriter : lis docs/infra/post-mortem.md et complète pour cet incident la section « Communication incident » de docs/copy/ux-writing-guide.md (créée par « Monitoring post-launch »), dans le ton de docs/copy/brand-voice.md : (a) update de status page (ton : factuel, transparent), (b) email aux utilisateurs impactés (ton : empathique, transparent, avec actions prises), (c) post social si nécessaire (ton : bref, rassurant). Si un geste commercial est justifié (incident > 4h ou perte de données), propose le format. Livrable : docs/copy/ux-writing-guide.md section "Communication incident".
 
 Puis @data-analyst : lis docs/infra/post-mortem.md et mesure l'impact business de l'incident : comparaison des métriques clés (conversion, signup, revenu) pendant vs avant l'incident. Configure une alerte préventive sur les métriques qui auraient dû signaler le problème plus tôt. Livrable : docs/analytics/dashboard-specs.md section "Alertes incident".
 
@@ -3375,7 +3385,7 @@ Critères de validation : la cause racine est identifiée (pas juste le symptôm
       {
         title:"Collecter le feedback et planifier la v2",
         agents:["product-manager","data-analyst","ux","legal"],
-        quand:"Produit en production avec des utilisateurs actifs — pour transformer les retours en roadmap actionnable. Idéal après 1-2 mois de production avec > 50 utilisateurs actifs. 4 agents. Si coupure : 'Lis docs/product/feedback-roadmap-v2.md, quels agents restent ?'",
+        quand:"Produit en production avec des utilisateurs actifs, pour transformer les retours en roadmap actionnable. Idéal après 1-2 mois de production avec > 50 utilisateurs actifs. 4 agents. Si coupure : 'Lis docs/product/feedback-roadmap-v2.md, quels agents restent ?'",
         prompt:`@product-manager Lis docs/product/backlog.md, docs/analytics/kpi-framework.md et project-context.md (persona, North Star Metric). S'ils n'existent pas, pose-moi les questions pour les créer (features actuelles, KPIs, feedbacks reçus, persona principal) et génère-les avant de continuer. Si des données de feedback existent (tickets support, NPS, feature requests, reviews), colle-les dans le prompt — ce sont des données réelles, pas à inventer.
 
 Structure la collecte et la priorisation du feedback :
@@ -3399,7 +3409,7 @@ Critères de validation : chaque item de la roadmap est lié à des feedbacks r�
       {
         title:"Structurer les A/B tests de conversion",
         agents:["growth","data-analyst","fullstack","legal"],
-        quand:"Produit avec trafic suffisant (> 1000 visiteurs/semaine sur les pages cibles) — pour optimiser les taux de conversion avec des données, pas des opinions. Triple chaînage : si timeout, relancer l'agent manquant séparément. 4 agents. Si coupure : 'Lis docs/growth/ab-testing-plan.md, quels agents restent ?'",
+        quand:"Produit avec trafic suffisant (> 1000 visiteurs/semaine sur les pages cibles), pour optimiser les taux de conversion avec des données, pas des opinions. Triple chaînage : si timeout, relancer l'agent manquant séparément. 4 agents. Si coupure : 'Lis docs/growth/ab-testing-plan.md, quels agents restent ?'",
         prompt:`@growth Lis docs/analytics/kpi-framework.md, docs/growth/funnel-audit.md et project-context.md (North Star Metric, persona). S'ils n'existent pas, pose-moi les questions pour les créer (North Star Metric, taux de conversion par étape, pages à plus fort trafic, trafic mensuel) et génère-les avant de continuer.
 
 Définis le framework d'expérimentation complet :
@@ -3425,7 +3435,7 @@ Critères de validation : chaque test a une hypothèse falsifiable et un protoco
       {
         title:"Reporting investisseurs",
         agents:["data-analyst","product-manager"],
-        quand:"Levée de fonds en cours ou prévue, ou investisseurs existants à informer. Un bon reporting investisseur montre que tu maîtrises tes métriques — un mauvais reporting montre que tu pilotes à vue.",
+        quand:"Levée de fonds en cours ou prévue, ou investisseurs existants à informer. Un bon reporting investisseur montre que tu maîtrises tes métriques ; un mauvais reporting montre que tu pilotes à vue.",
         prompt:`@data-analyst Lis project-context.md (modèle économique, KPIs, stade de maturité). Lis docs/analytics/kpi-framework.md s'il existe. S'il n'existe pas, pose-moi les questions : modèle de revenu (SaaS, marketplace, transactionnel), stade (pre-seed, seed, série A), métriques actuelles connues (MRR, utilisateurs, churn), fréquence de reporting souhaitée.
 
 Dashboard et reporting investisseurs :
@@ -3447,7 +3457,7 @@ Critères de validation : toutes les métriques SaaS essentielles sont définies
       {
         title:"Veille concurrentielle automatisée",
         agents:["creative-strategy","data-analyst","growth"],
-        quand:"En continu, dès que le positionnement est défini. Connaître tes concurrents n'est pas optionnel — ignorer le marché c'est piloter les yeux fermés. Tâche récurrente. Si coupure : 'Lis docs/strategy/competitive-watch.md, quels agents restent ?'",
+        quand:"En continu, dès que le positionnement est défini. Connaître tes concurrents n'est pas optionnel : ignorer le marché c'est piloter les yeux fermés. Tâche récurrente. Si coupure : 'Lis docs/strategy/competitive-watch.md, quels agents restent ?'",
         prompt:`@creative-strategy Lis project-context.md (secteur, concurrents identifiés, positionnement). Lis docs/strategy/brand-platform.md et docs/strategy/competitive-benchmark.md s'ils existent. S'ils n'existent pas, pose-moi les questions : 3-5 concurrents directs, concurrents indirects, sur quels axes surveiller (pricing, features, contenu, levées de fonds, recrutement).
 
 Stratégie de veille concurrentielle :
@@ -3461,9 +3471,9 @@ Livrable : docs/strategy/competitive-watch.md + mise à jour de docs/strategy/co
 
 Puis @data-analyst : lis docs/strategy/competitive-watch.md et configure les outils de monitoring automatisé : alertes Google, suivi de positionnement SEO, dashboard de veille (fréquence de mise à jour, sources, métriques). Mets à jour docs/analytics/dashboard-specs.md section "Veille concurrentielle".
 
-Puis @growth : lis docs/strategy/competitive-watch.md et identifie les opportunités d'acquisition exploitables : mots-clés où les concurrents sont faibles, canaux sous-exploités par la concurrence, audiences des concurrents à cibler (audiences lookalike, comparatif content). Mets à jour docs/growth/growth-strategy.md section "Opportunités concurrentielles".
+Puis @growth : lis docs/strategy/competitive-watch.md et identifie les opportunités d'acquisition exploitables : mots-clés où les concurrents sont faibles, canaux sous-exploités par la concurrence, audiences des concurrents à cibler (audiences lookalike ; contenus comparatifs par catégorie, sans nommer de concurrent : règle commune n°9). Mets à jour docs/growth/growth-strategy.md section "Opportunités concurrentielles".
 
-GEO : surveiller la visibilité des concurrents sur les IA génératives (ChatGPT, Claude, Gemini, Perplexity). Faire exécuter par l'utilisateur (ou un outil de suivi de citations) les prompts de test du secteur ; l'agent ne peut pas interroger les LLM lui-même. Si un concurrent est cité et pas nous, c'est un signal d'action. Ajouter un axe "visibilité LLM" dans le rapport mensuel.
+GEO : surveiller la visibilité des concurrents sur les IA génératives (ChatGPT, Claude, Gemini, Perplexity). Prompts de test du secteur exécutés via API quand une clé existe (OpenAI, Anthropic, Gemini, Perplexity), par les agents Grok pour Grok, sinon par l'utilisateur qui colle les réponses ; jamais déduits. Revue hebdo organique en place : réutiliser son jeu de requêtes IA (pas de double mesure). Si un concurrent est cité et pas nous, c'est un signal d'action. Ajouter un axe "visibilité LLM" dans le rapport mensuel.
 
 Conformité : la veille concurrentielle doit rester dans le cadre légal — pas de scraping de données personnelles, pas d'accès non autorisé à des informations confidentielles. La surveillance des prix et des features publiques est légale. La surveillance des marques déposées (contrefaçon, usage abusif du nom) est recommandée.
 
@@ -3528,7 +3538,7 @@ Critères de validation : project-context.md <= 250 lignes hors mémo+historique
       {
         title:"Clôturer ma session (avant de quitter)",
         agents:["orchestrator"],
-        quand:"À utiliser AVANT de fermer Claude Code ou de changer de session. Sauvegarde l'état complet du projet pour que la prochaine session reprenne instantanément. Prend 1-2 minutes — évite 10 minutes de remise en contexte au retour.",
+        quand:"À utiliser AVANT de fermer Claude Code ou de changer de session. Sauvegarde l'état complet du projet pour que la prochaine session reprenne instantanément. Prend 1-2 minutes et évite 10 minutes de remise en contexte au retour.",
         prompt:`@orchestrator Mode clôture de session. Ne lance aucun agent. Exécute ce protocole de sauvegarde (12 étapes : 1, 2, 3, 4, 5, 5b, 5c, 5d, 5e, 5f, 5g, 6) :
 
 Note : en session cloud, le relais est automatique à 70 % de la fenêtre réelle du modèle, toujours avant le résumé automatique (.claude/workflows/relais-session.md) ; ce prompt reste la clôture volontaire avant de quitter.
@@ -3619,7 +3629,7 @@ Si timeout imminent : documenter dans le mémo de reprise "PROPAGATION P0 EN ATT
 Étape 5e — Mesure perf-trend (OBLIGATOIRE, garantie de perf cross-sessions) :
 1. Si scripts/perf-trend.sh existe (repo Agent-Team ; absent des projets clients), exécute-le depuis la racine du repo, sinon passe cette étape en le signalant. Le script mesure 7 métriques (M1 contexte commun, M2 /memories/*, M3 gates, M4 learnings actifs, M5 _orchestration-protocol.md, M6 fichiers docs/, M7 sur-invocation agent >3 = WARNING scope) et append une ligne dans docs/perf-trends.md.
 2. Lecture du résultat affiché en console : verdict session (PASS / WARNING / CRITICAL) + détail des 7 métriques avec seuils.
-3. Si exit code non-zero (WARNING TREND DEGRADANT — 3 sessions consécutives en WARNING ou CRITICAL) : STOP clôture immédiatement. Déclencher un audit profond (délégué à @reviewer ou @elon selon ampleur de la dérive) AVANT de continuer. Aucune clôture autorisée tant que le trend n est pas stabilisé.
+3. Si exit code non-zero (WARNING TREND DEGRADANT — 3 sessions consécutives en WARNING ou CRITICAL) : STOP clôture immédiatement. Déclencher un audit profond (délégué à @reviewer ; @elon uniquement si Thomas le demande) AVANT de continuer. Aucune clôture autorisée tant que le trend n est pas stabilisé.
 4. Si verdict session = WARNING isolé (1ère ou 2ème session consécutive) : signaler dans le mémo de reprise la métrique en cause + plan d action correctif pour la prochaine session, mais ne pas bloquer la clôture.
 5. Si verdict PASS : continuer la clôture normale.
 6. Référence : consulter docs/perf-trends.md pour visualiser l historique complet des trends et identifier les tendances de fond.
@@ -3711,6 +3721,7 @@ Si docs/orchestration-plan.md existe, lis-le. Reconstitue l'état d'avancement :
 - Phase en cours (et à quel point elle est avancée)
 - Phases restantes
 Si le fichier n'existe pas, signale-le — le projet fonctionne peut-être en mode agent-par-agent sans orchestration formelle.
+Si project-context.md § Post-lancement est renseigné (session cloud avec connecteur Drive) : lire « Prochaine revue » dans 00-LISEZMOI.md du dossier ORGA et signaler une revue manquée (prompt « Lancer la revue hebdo maintenant »).
 
 Étape 3 — Inventaire des livrables :
 Fais un Glob sur docs/**/*.md et src/**/*. Pour chaque fichier trouvé :
@@ -3760,7 +3771,7 @@ Critères de validation : le diagnostic couvre 100% des livrables existants, auc
 
 1. Mesurer : get_session. Le taux se calcule sur la fenêtre réelle du modèle (autocompact_state.effective_window), pas sur context_usage.max_tokens (simple plafond d'affichage) ; note aussi lineage. Termine l'unité de travail en cours si elle est presque finie, sinon note son état exact.
 2. Préparer : tout committer et pousser sur la branche de travail (unpushed_work: false), puis écrire docs/relais/AAAA-MM-JJ-HHMM-<sujet>.md au format du § 2 (objectif, fait avec preuves, en cours, prochaines étapes, décisions, pièges, tâches planifiées, questions ouvertes), lisible par quelqu'un qui ne sait rien de cette session, sans aucune valeur de secret. Committer et pousser.
-3. Lancer la relève : si lineage.depth + 1 dépasse lineage.limit, donne-moi en une ligne le message d'ouverture à coller dans une nouvelle session. Sinon create_session sur la même branche (titre <PROJET> · relève <n> (<sujet>), modèle et permissions hérités, prompt de relève du § 3), vérifie qu'elle a démarré, recrée vers elle les tâches planifiées rattachées à cette session puis supprime les anciennes.
+3. Lancer la relève : si lineage.depth + 1 dépasse lineage.limit, donne-moi en une ligne le message d'ouverture à coller dans une nouvelle session. Sinon create_session sur la même branche (titre <PROJET> · relève <n> (<sujet>), modèle et permissions hérités, prompt de relève du § 3), vérifie qu'elle a démarré (échec : une nouvelle tentative, sinon donne-moi le message d'ouverture), recrée vers elle les tâches planifiées rattachées à cette session puis supprime les anciennes.
 4. Message final en deux lignes : lien de la relève, où en est le travail. Ensuite, plus aucune action.
 
 Critères de validation : rien de non poussé, fichier de relais présent sur la branche, relève active (ou message d'ouverture fourni si plafond atteint), tâches planifiées rattachées migrées.`
