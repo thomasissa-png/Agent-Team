@@ -41,10 +41,10 @@
 - **Budget infra mensuel** : 0 (GitHub Pages)
 - **Budget acquisition mensuel** : 0
 - **Timeline** : En production
-- **Contraintes spécifiques** : Les 91 prompts doivent être auto-suffisants (fonctionner sans editer de fichiers manuellement)
+- **Contraintes spécifiques** : Les 95 prompts doivent être auto-suffisants (fonctionner sans editer de fichiers manuellement)
 
 ## Notes libres
-Mission actuelle : framework consolidé avec 91 prompts, 19 agents spécialisés + protocole d'orchestration, 9 gates binaires + G_PROOF. Système de qualité PASS/FAIL (plus de scoring 1-5). Cycle : Idee → V1 → Production → Croissance. Les 3 prompts Tout-en-un (autopilot, check-up, pivot) utilisent la carte de référence pour garantir la parité qualité avec les prompts individuels.
+Mission actuelle : framework consolidé avec 95 prompts, 19 agents spécialisés + protocole d'orchestration, 9 gates binaires + G_PROOF. Système de qualité PASS/FAIL (plus de scoring 1-5). Cycle : Idee → V1 → Production → Croissance. Les 3 prompts Tout-en-un (autopilot, check-up, pivot) utilisent la carte de référence pour garantir la parité qualité avec les prompts individuels.
 
 ## Historique des interventions agents
 | Agent | Date | Fichiers | Décisions clés | Pourquoi |

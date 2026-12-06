@@ -23,6 +23,7 @@ Le timeout vient d'un agent qui **lit trop avant d'écrire**. Règles :
 - Write le squelette immédiatement, Edit les détails ensuite
 - Max ~150 lignes par Write, sauvegarder au fur et à mesure
 - Un fichier = un appel Write. Jamais plusieurs fichiers d'un coup
+- Session cloud principale (jamais un sous-agent) : contexte ≥ 70 % de la fenêtre réelle (`get_session`) → relais auto `.claude/workflows/relais-session.md`
 
 **Chaque prompt de lancement de sous-agent DOIT inclure** : `ANTI-TIMEOUT : écris le fichier IMMÉDIATEMENT après lecture. Write d'abord, Edit ensuite.`
 
@@ -95,6 +96,7 @@ Pour toute règle/learning ajouté en fin de session, une obsolète doit être s
 | Review qualité | @reviewer |
 | Audit stratégique | @elon |
 | Créer un agent | @agent-factory |
+| Revue hebdo post-lancement (SEO, GEO, social, Grok) | workflow `.claude/workflows/revue-hebdo-organique.md` (session principale) |
 
 Agents dans `.claude/agents/`. Ambiguïté de domaine → trancher soi-même (founder-preferences), ne pas demander.
 
@@ -102,13 +104,11 @@ Agents dans `.claude/agents/`. Ambiguïté de domaine → trancher soi-même (fo
 
 - **Opus 5.5** (`claude-opus-5-5`, 7 agents) : agent-factory, reviewer, elon, fullstack, ia, qa, infrastructure
 - **Sonnet 5.5** (`claude-sonnet-5-5`, 12 agents) : copywriter, creative-strategy, data-analyst, design, geo, growth, legal, product-manager, sales-enablement, seo, social, ux
-- **Protocole d'orchestration** : appliqué par la session principale (pas un agent invocable — voir `_orchestration-protocol.md`). Tourne sur le modèle de la session.
 
 ## Références
 
-- Protocoles communs, conventions de chemin, mémoire organisationnelle : `_base-agent-protocol.md`
+- Protocoles communs, conventions de chemin, mémoire organisationnelle, test du framework : `_base-agent-protocol.md`
 - Gates binaires 9 gates + G_PROOF + verdicts : `_gates.md`
-- Protocole de test du framework : `_base-agent-protocol.md` section "Test du framework"
 - Préférences fondateur et stack par défaut (Cloudflare, Umami, VPS en renfort) : `docs/founder-preferences.md` (projets clients : `.claude/founder-preferences.md` globales + `docs/founder-preferences.md` du projet, prioritaire)
 - Historique des sessions du framework : `CHANGELOG.md` (repo Agent-Team)
 <!-- GRADIENT-AGENTS-END -->

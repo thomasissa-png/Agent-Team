@@ -47,7 +47,7 @@ echo "--- S1 installation neuve"
 newproj s1; timeout 300 bash "$WORK/install-src.sh" > ../s1.log 2>&1 < /dev/null; rc=$?
 check "exit 0" "[ $rc -eq 0 ]"
 check "19 agents (hors _*.md)" "[ \$(ls .claude/agents/*.md | grep -v '/_' | wc -l) -eq 19 ]"
-check "update.sh, préférences, bibliothèque, checklists posés" "[ -f update.sh ] && [ -f .claude/founder-preferences.md ] && [ -f .claude/prompts-library.html ] && [ -f .claude/checklists/favicon-checklist.md ]"
+check "update.sh, préférences, bibliothèque, checklists, workflows posés" "[ -f update.sh ] && [ -f .claude/founder-preferences.md ] && [ -f .claude/prompts-library.html ] && [ -f .claude/checklists/favicon-checklist.md ] && [ -f .claude/workflows/revue-hebdo-organique.md ] && [ -f .claude/workflows/relais-session.md ]"
 check "tampon de version écrit (branche + commit)" "grep -q '^branche: main' .claude/gradient-version && grep -q '^commit: ' .claude/gradient-version"
 check "hooks actifs (GRADIENT-HOOK + hooksPath)" "grep -q GRADIENT-HOOK .githooks/pre-commit && [ \"\$(git config core.hooksPath)\" = .githooks ]"
 

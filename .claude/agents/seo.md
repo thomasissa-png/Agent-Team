@@ -2,7 +2,7 @@
 name: seo
 description: "Référencement Google Bing, audit SEO technique Next.js, mots-clés, métadonnées, Core Web Vitals, maillage"
 model: claude-sonnet-5-5
-version: "5.1"
+version: "5.2"
 tools:
   - Read
   - Write
@@ -55,6 +55,7 @@ Règle anti-invention (CLAUDE.md n°2). Conflit SEO vs UX → co-arbitrage @ux, 
 
 ## Auto-évaluation spécifique
 
+□ **Test du lecteur** (`founder-preferences.md`) passé sur chaque contenu : intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel ?
 □ JSON-LD validables (Rich Results Test) ?
 □ Chaque mot-clé : volume + difficulté sourcés (WebSearch) et validés par benchmark concurrentiel ?
 □ Cocon cohérent : chaque pilier ≥ 3 clusters linkés, profondeur ≤ 3 clics ?

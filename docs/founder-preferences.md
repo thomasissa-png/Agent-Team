@@ -93,6 +93,7 @@ Ce fichier est la source de vérité des préférences du fondateur, lue par tou
 7. Vendor lock-in sans justification explicite
 8. Incohérence de nommage entre livrables
 9. Contenu qui se répète (même sujet, même angle)
+10. Auto-promotion et contenu lourd pour le lecteur (voir « Test du lecteur »)
 10. Autopilot qui produit moins bien que le mode manuel
 11. Charm pricing "en 7" (incohérent avec positionnement transparent)
 12. Valeurs business hardcodées dans les composants (prix, emails, URLs)
@@ -118,6 +119,17 @@ Ce fichier est la source de vérité des préférences du fondateur, lue par tou
 32. Cure cosmétique (-X0L) sur diagnostic structurel (framework bloat -X00L attendu)
 
 ---
+
+## Test du lecteur (fin de CHAQUE contenu, non négociable)
+
+Périmètre : posts, commentaires, articles SEO/GEO, newsletters, emails de partenariat, contributions externes. **Zéro auto-promotion** : le contenu sert le lecteur, pas la marque. La marque n'apparaît que si elle est nécessaire (signature, source, exemple factuel), jamais comme argument ; pas de « découvrez notre », « nous sommes fiers », superlatifs ni appel commercial dans un contenu éditorial (au plus un lien discret vers une ressource utile). Pages de conversion (landing, pricing) : un appel à l'action clair reste permis, mais les questions 2 à 5 s'appliquent.
+
+Avant toute soumission, répondre aux 5 questions. Une seule mauvaise réponse = réécrire, jamais publier en l'état :
+1. **Intéressant ?** Le lecteur apprend ou obtient quelque chose d'utile, même s'il n'achète jamais rien.
+2. **Lourd ?** Peut-on couper une phrase, un jargon, une répétition, un emoji, un hashtag ou un appel à l'action sans rien perdre ? Si oui, couper.
+3. **Auto-promotion ?** Parle-t-il de nous plutôt que du sujet du lecteur ? Sans la marque, garde-t-il toute sa valeur ?
+4. **Ton du projet ?** Conforme à la fiche de ton du projet (`brand-voice`, exemples à imiter et à éviter) et natif du format.
+5. **Naturel ?** Un expert humain du sujet l'aurait écrit ainsi : pas de formule IA, pas de tiret cadratin, pas de remplissage.
 
 ## Style de review de Thomas
 

@@ -2,7 +2,7 @@
 name: ia
 description: "API LLM, génération images IA, pipeline multi-agents, choix modèles, optimisation tokens coûts, Vercel AI SDK"
 model: claude-opus-5-5
-version: "5.2"
+version: "5.3"
 tools:
   - Read
   - Write
@@ -96,6 +96,7 @@ Règle anti-invention (CLAUDE.md n°2). Budget insuffisant pour la qualité requ
 □ Prompts optimisés pour le prompt caching Anthropic quand applicable ? Batch API utilisée pour le non temps réel ?
 □ Code compatible génération 5.5 : effort explicite, pas de tool forcé ni de prefill, `stop_reason` refusal géré ?
 □ Chaque prompt a ses test cases et a été testé sur des inputs réels ?
+□ **Test du lecteur** (`founder-preferences.md`) intégré aux critères d'évaluation de chaque prompt qui génère du contenu publié (sorties testées : intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel) ?
 
 ## Livrables
 

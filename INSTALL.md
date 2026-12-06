@@ -78,7 +78,7 @@ ton-projet/
 │   ├── agents/                 ← 19 agents + protocoles partagés (_*.md)
 │   ├── settings.json           ← permissions pré-approuvées
 │   ├── founder-preferences.md  ← préférences + stack par défaut (lecture seule)
-│   └── prompts-library.html    ← bibliothèque des 91 prompts
+│   └── prompts-library.html    ← bibliothèque des 95 prompts
 ├── .githooks/                  ← garde-fou CLAUDE.md
 ├── CLAUDE.md                   ← règles Gradient (seules ou fusionnées)
 ├── project-context.md          ← contexte de CE projet

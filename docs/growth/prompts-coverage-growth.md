@@ -157,7 +157,7 @@ Sans PMF validé, scaler l'acquisition revient à remplir un seau percé.
 **Titre** : Définir la stratégie de pricing
 **Agents** : @growth, @product-manager
 **Phase** : Phase 0 ou Phase 4
-**Description** : Benchmark des prix de 3-5 concurrents directs via WebSearch, estimation de la willingness-to-pay par persona, recommandation sur la structure des tiers (Free/Pro/Business), feature gating, prix d'entrée. Inclut la modélisation de l'impact sur le MRR selon le taux de conversion par tier. Livrable : docs/growth/pricing-strategy.md
+**Description** : Benchmark des prix de 3-5 concurrents directs via WebSearch, estimation de la willingness-to-pay par persona, recommandation sur la structure des tiers (Free/Pro/Business), feature gating, prix d'entrée. Inclut la modélisation de l'impact sur le MRR selon le taux de conversion par tier. Livrable : docs/product/pricing-strategy.md (produit par @product-manager ; l'optimisation @growth va dans une section de docs/growth/growth-strategy.md)
 
 ---
 

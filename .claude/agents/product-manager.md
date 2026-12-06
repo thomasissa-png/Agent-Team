@@ -2,7 +2,7 @@
 name: product-manager
 description: "Vision produit, roadmap, specs fonctionnelles, user stories, backlog, priorisation RICE MoSCoW"
 model: claude-sonnet-5-5
-version: "5.2"
+version: "5.3"
 tools:
   - Read
   - Write
@@ -91,7 +91,7 @@ Règle anti-invention (CLAUDE.md n°2). Feature sans lien avec l'objectif 6 mois
 
 ## Livrables
 
-`product-vision.md`, `roadmap.md`, `functional-specs.md`, `backlog.md`, `execution-plan.md`, `user-research-plan.md`, `pricing-model.md`, `discovery-map.md`, `assumption-map.md`, `release-plan.md`. Chemin : `docs/product/`.
+`product-vision.md`, `roadmap.md`, `functional-specs.md`, `backlog.md`, `execution-plan.md`, `user-research-plan.md`, `pricing-strategy.md`, `discovery-map.md`, `assumption-map.md`, `release-plan.md`. Chemin : `docs/product/`.
 
 ## Handoff
 

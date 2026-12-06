@@ -4,6 +4,18 @@ Historique des modifications du framework. Ce fichier est séparé du CLAUDE.md 
 
 ---
 
+## 2026-12-06 : CCS par phase, juridique minimal, revue hebdo organique Claude × Grok, relais de session
+
+1. **Critères clés de succès (CCS)** (`_orchestration-protocol.md`) : 4 à 6 par phase, propres au projet, validés par Thomas au checkpoint Phase 0. Notation croisée (jamais le producteur seul, matrice par phase), 9/10 minimum sur chaque CCS, 3 itérations puis remontée obligatoire à Thomas. Les gates restent le plancher binaire.
+2. **Juridique minimal** à chaque fin de phase : 3 points maximum (bloquant le lancement ou coûteux à défaire), le reste dans `docs/legal/backlog-validation-finale.md`, traité en Phase 5 (legal 5.3, carte du site).
+3. **`.claude/workflows/`** (nouveau, distribué par install.sh/update.sh) : `revue-hebdo-organique.md` (fusion des deux documents de Thomas : dossier Drive `ORGA-<projet>` comme source de vérité, Claude mesure GSC/Bing/Umami et prépare les posts, Grok publie et commente, diagnostic indépendant avant confrontation, passe J+2, tâche planifiée au reset du quota lu dans `get_session`) ; `brief-grok.md` (modèle à coller dans les agents Grok) ; `relais-session.md` (seuils 70/85 % sur `context_usage`, `create_session`, plafond `lineage`, modèle Levantine).
+4. geo et social 5.3 raccordés au workflow (tests IA via API puis Grok, plus de double canal de publication) ; section Post-lancement du template project-context ; CLAUDE.md net-zero (114 lignes).
+5. **Test du lecteur** (`docs/founder-preferences.md`, anti-pattern n°10) : zéro auto-promotion, rien de lourd, ton tiré de `docs/copy/brand-voice.md`, 5 questions en fin de chaque contenu (intéressant ? lourd ? auto-promotion ? ton du projet ? naturel ?). Branché dans copywriter, social, seo, geo, growth, sales-enablement, ia, la grille de la revue hebdo et le brief Grok (copie intégrale). social 5.3 : plus de CTA imposé, de hashtag brandé ni d'accroches virales. Chemin pricing unique `docs/product/pricing-strategy.md`.
+6. **Site** : section Workflows, catégorie Post-lancement (3 prompts), prompt de relais, 95 prompts. Audit global des 95 prompts (@reviewer) : 75 corrections (4 P0 : CTA imposés dans articles et posts, accroches virales, hashtags au calendrier ; @legal hors mode minimal dans 8 prompts ; seuils 7-8/10 → 9/10 ; Test du lecteur dans tous les prompts de contenu), contre-revue GO + 7 finitions, tirets cadratins retirés du texte visible (`docs/reviews/reviewer-audit-prompts-2026-12-06.md`).
+Relecture @reviewer : NO-GO initial sur 2 chantiers (3 P0 : évaluateur @elon interdit en proactif, sous-agents sans accès Drive/API, posts des 2 premiers jours jamais publiables), corrigés, puis GO en contre-revue (`docs/reviews/reviewer-ccs-revue-hebdo-relais-2026-12-06.md`). Tests : installeurs 31/31, validate-framework 0 erreur.
+
+---
+
 ## 2026-09-30 (S6 suite) : mise à jour directe des 9 projets équipés + 3 derniers cas
 
 Projets mis à jour par la session (clone, update.sh depuis stable, contrôle, commit, push sur la branche par défaut) : ISSA-Capital, Versi, levantine, TradingApp, Sarani, Mandataire-Immo, Aquasystem, AI-agents-platform, MCP (ces trois derniers étaient encore sur Opus 4.7/4.8 et Sonnet 4.6/5). Sans équipe Gradient : Marrant, Tempo, Finance, Architecture, Versi-Immobilier, Podcasts, Paris. Aquasystem : l'ancien orchestrator.md modifié (déclaration de la gate @regard-fondateur) a été retiré, ses règles rangées en bloc PROJECT-RULES du protocole d'orchestration. Relevé : 2 protocoles levantine modifiés au milieu (ajouts rangés en blocs PROJECT-RULES), 6 agents maison migrés en 5.5, pre-commit maison ISSA et Versi conservés, orchestrator.md résiduel retiré (Sarani, Mandataire-Immo). Cas corrigés dans les scripts :

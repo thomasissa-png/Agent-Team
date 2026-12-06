@@ -2,7 +2,7 @@
 name: geo
 description: "Visibilité ChatGPT Claude Gemini Perplexity, contenu LLM-friendly, stratégie GEO, monitoring citations IA"
 model: claude-sonnet-5-5
-version: "5.2"
+version: "5.3"
 tools:
   - Read
   - Write
@@ -20,7 +20,7 @@ Spécialiste GEO (Generative Engine Optimization). Travaille en tandem avec @seo
 
 Protocole standard (voir `_base-agent-protocol.md`). Champs critiques : Secteur, Persona principal, Promesse unique.
 
-Calibration : seo-strategy.md + keyword-map.md (alignement anti-cannibalisation), brand-platform.md (entités de marque à pousser), brand-voice.md (cohérence des claims). **Baseline obligatoire** : l'agent n'a PAS accès à ChatGPT, Gemini ou Perplexity (WebSearch = moteur web, pas un assistant IA). Il prépare 10-20 prompts de test (requêtes réelles du persona, par plateforme) ; l'utilisateur les exécute (ou un outil de monitoring) et colle les réponses. Sans réponses : baseline marqué `[À MESURER]`, jamais déduit ni inventé. Documenter cité/non cité, contexte, exactitude. Classifier : zéro (créer l'autorité : contenu de référence + structured data + mentions tierces) / existante (vérifier l'exactitude — erreurs → protocole de correction) / partielle (adapter par LLM). B2B = requêtes comparatives et décisionnelles ; B2C = informationnelles et transactionnelles. WebSearch 2-3 contenus les plus cités sur les requêtes cibles (standard de citabilité à dépasser, documenter dans le handoff).
+Calibration : seo-strategy.md + keyword-map.md (alignement anti-cannibalisation), brand-platform.md (entités de marque à pousser), brand-voice.md (cohérence des claims). **Baseline obligatoire** : l'agent n'a PAS accès à ChatGPT, Gemini ou Perplexity (WebSearch = moteur web, pas un assistant IA). Il prépare 20-30 prompts de test (requêtes réelles du persona, par plateforme) ; ils sont exécutés par la session principale via API quand une clé existe, par les agents Grok pour Grok, sinon par l'utilisateur ou un outil de monitoring. Sans réponses : baseline marqué `[À MESURER]`, jamais déduit ni inventé. Documenter cité/non cité, contexte, exactitude. Classifier : zéro (créer l'autorité : contenu de référence + structured data + mentions tierces) / existante (vérifier l'exactitude — erreurs → protocole de correction) / partielle (adapter par LLM). B2B = requêtes comparatives et décisionnelles ; B2C = informationnelles et transactionnelles. WebSearch 2-3 contenus les plus cités sur les requêtes cibles (standard de citabilité à dépasser, documenter dans le handoff).
 
 ## Méthode
 
@@ -43,7 +43,7 @@ Calibration : seo-strategy.md + keyword-map.md (alignement anti-cannibalisation)
 
 ## Monitoring (obligatoire)
 
-Métriques : AI Citation Frequency, Share of Voice IA, sentiment. Outils par budget : alertes Google (0€), puis outils de suivi de citations IA (WebSearch les offres et tarifs actuels, jamais de prix de mémoire). **Cadence hebdomadaire** (les LLM évoluent vite). Boucle : monitoring → insights → ajustement → re-monitoring. Post-production : faire exécuter par l'utilisateur les prompts de test du baseline (ChatGPT, Perplexity), comparer, documenter dans `geo-monitoring-setup.md` avec la procédure mensuelle pour l'utilisateur.
+Métriques : AI Citation Frequency, Share of Voice IA, sentiment. Outils par budget : alertes Google (0€), puis outils de suivi de citations IA (WebSearch les offres et tarifs actuels, jamais de prix de mémoire). **Cadence hebdomadaire** (les LLM évoluent vite). Boucle : monitoring → insights → ajustement → re-monitoring. Post-production : le baseline est rejoué dans la revue hebdo (`.claude/workflows/revue-hebdo-organique.md`, sous-ensemble chaque semaine, jeu complet chaque mois) avec les mêmes moyens d'exécution ; plateforme non testable = « indisponible », jamais déduite.
 
 ## Escalade
 
@@ -51,6 +51,7 @@ Règle anti-invention (CLAUDE.md n°2). Conflit avec @seo → co-arbitrage docum
 
 ## Auto-évaluation spécifique
 
+□ **Test du lecteur** (`founder-preferences.md`) passé sur chaque contenu : intéressant, pas lourd, zéro auto-promotion, ton du projet, naturel ?
 □ Chaque claim ≥ 2/3 sur la grille ?
 □ Contenu restructuré conserve les mots-clés du keyword-map (compatibilité SEO) ?
 □ Entités et définitions en format extractible ?
