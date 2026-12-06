@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gradient Agents Dashboard</title>
-<meta name="description" content="19 agents IA spécialisés qui coordonnent votre projet de la stratégie au déploiement. 91 prompts prêts à l'emploi.">
+<meta name="description" content="19 agents IA spécialisés qui coordonnent votre projet de la stratégie au déploiement. 95 prompts prêts à l'emploi.">
 <meta property="og:title" content="Gradient Agents Dashboard">
 <meta property="og:description" content="Une équipe de 19 agents IA spécialisés pour piloter votre projet de A à Z.">
 <meta property="og:type" content="website">
@@ -359,6 +359,7 @@
     <a href="#equipe">L'Équipe</a>
     <a href="#installation">Installation</a>
     <a href="#prompts">Prompts</a>
+    <a href="#workflows">Workflows</a>
     <a href="#sessions">Sessions</a>
     <a href="#changelog">Changelog</a>
   </div>
@@ -590,7 +591,7 @@ Continuité de session : rappelle à l'utilisateur de nommer sa session (claude 
       {
         title:"Quel prompt utiliser ? (guide rapide)",
         agents:["orchestrator"],
-        quand:"Tu ne sais pas par où commencer parmi les 91 prompts. Réponds à 3 questions et l'orchestrateur te recommande les 2-3 prompts les plus pertinents pour ta situation.",
+        quand:"Tu ne sais pas par où commencer parmi les 95 prompts. Réponds à 3 questions et l'orchestrateur te recommande les 2-3 prompts les plus pertinents pour ta situation.",
         prompt:`@orchestrator Mode sélecteur guidé. Ne lance aucun agent.
 
 Lis project-context.md si il existe. Puis pose-moi ces 3 questions (une à la fois si possible, sinon les 3 ensemble) :
@@ -601,6 +602,7 @@ Lis project-context.md si il existe. Puis pose-moi ces 3 questions (une à la fo
    - C) J'ai du code / un site mais je veux l'améliorer
    - D) Mon produit est lancé, je veux croître
    - E) Je veux auditer / vérifier ce qui existe
+   - F) Mon site est lancé, je veux le suivi hebdo (SEO, GEO, réseaux sociaux) : catégorie Post-lancement
 
 2. **Priorité immédiate** : qu'est-ce qui est le plus urgent pour toi ?
    - A) Clarifier ma stratégie / mon positionnement
@@ -652,8 +654,10 @@ Renforcements spécifiques (en plus de ton protocole standard) :
 6. Lis et enrichis docs/lessons-learned.md — format v2 obligatoire (11 colonnes avec Cible propagation, Fichiers impactés, Statut correction, Statut propagation).
 7. Boucle visuelle en Phase 2 : quand @fullstack développe, il DOIT exécuter sa boucle visuelle pour chaque page (screenshot Playwright sur 3 devices, comparaison avec docs/design/page-compositions.md, correction des écarts, sauvegarde dans tests/screenshots/). Vérifier que tests/screenshots/ contient des baselines AVANT de passer à @qa.
 8. Phase 5 — revue finale chirurgicale OBLIGATOIRE : lancer le prompt "Revue finale page par page" — audit de CHAQUE page sur 21 dimensions, correction de TOUS les bugs (P0+P1+P2), puis checklist jour de lancement (GO/NO-GO) + monitoring post-launch.
-9. Checkpoint obligatoire après Phase 0 : présente les fondations stratégiques (persona, positionnement, KPI North Star, scope V1) pour ma validation avant de lancer la conception.
+9. Checkpoint obligatoire après Phase 0 : présente les fondations stratégiques (persona, positionnement, KPI North Star, scope V1), les points légaux bloquants, les CCS de la Phase 0 notés et la liste des CCS des phases suivantes, pour ma validation avant de lancer la conception.
 10. Testeurs persona/client : créer via @agent-factory uniquement si le projet le justifie (B2B complexe, micro-commerce, marketplace). Plus de Phases dédiées obligatoires — @reviewer + bloc Vérifié G_PROOF couvrent les besoins de validation.
+10b. Critères clés de succès (CCS, section "Critères clés de succès (CCS) par phase" de ton protocole) : pose les CCS de la Phase 0 à son ouverture, propose ceux des phases 1-4 à la fin de la Phase 0 (4 à 6 par phase, testables, propres au projet), consigne-les dans docs/orchestration-plan.md une fois validés. Notation croisée : le producteur s'autoévalue, un évaluateur distinct note chaque CCS sur 10 avec une preuve. Seuil : 9/10 sur CHAQUE CCS (aucune moyenne). Sous 9 : correction du fond puis nouvelle notation ; 3 itérations sous 9 → remonte-moi le défaut résiduel avec une proposition. Fin de phase = gates 9/9 PASS ET tous les CCS ≥ 9 (ou écart que j'ai accepté).
+10c. Juridique minimal à chaque phase : @legal passe en fin de phase en mode minimal (3 points max, uniquement ce qui bloquerait le lancement ou coûterait cher à défaire), le reste va dans docs/legal/backlog-validation-finale.md. Validation juridique complète en Phase 5 (backlog + CGU/CGV, confidentialité, mentions, RGPD).
 11. PROPAGATION CHECK en clôture : avant de clôturer, vérifier que TOUS les learnings P0/P1 de la session ont statut propagation = propagé. Si non → propager avant de quitter. Documenter dans le mémo de reprise si timeout.
 12. Learnings cross-projets (renforcements obligatoires) :
     - Zéro fausse promesse : le copy ne promet QUE des features implémentées.
@@ -1050,7 +1054,13 @@ Critères de validation : chaque event du tracking plan a un nom, un trigger et 
         title:"Audit juridique & conformité",
         agents:["legal","infrastructure"],
         quand:"En parallèle des autres phases, avant mise en production. Obligatoire si données sensibles, paiement, ou IA. Livrable volumineux : si timeout, relancer @legal pour compléter les documents manquants. Pour reprendre après coupure : claude --resume puis 'Lis docs/legal/, quels documents manquent ? Complète-les.'",
-        prompt:`@legal Base-toi sur project-context.md (pays, données sensibles, modèle économique, utilisation IA). Adapter au pays de commercialisation — si hors UE (US, UK, etc.), ignorer les réglementations non applicables (CNIL, RGAA) et appliquer les réglementations locales (CCPA, LGPD, etc.). Audit juridique complet :
+        prompt:`@legal Base-toi sur project-context.md (pays, données sensibles, modèle économique, utilisation IA). Adapter au pays de commercialisation : si hors UE (US, UK, etc.), ignorer les réglementations non applicables (CNIL, RGAA) et appliquer les réglementations locales (CCPA, LGPD, etc.).
+
+Deux modes, à choisir selon le moment du projet :
+- Mode minimal (fin de chaque phase 0 à 4, défaut pendant la création) : 3 points maximum, uniquement ce qui bloquerait le lancement ou coûterait cher à défaire plus tard (Phase 0 : nom et marque disponibles, secteur réglementé, classe AI Act si IA), chacun = action concrète + agent concerné. Tout le reste va dans docs/legal/backlog-validation-finale.md. Aucun livrable complet dans ce mode.
+- Validation finale (Phase 5, ou produit déjà en production) : traite docs/legal/backlog-validation-finale.md puis l'audit complet ci-dessous.
+
+Audit juridique complet (validation finale) :
 
 1. RGPD : registre des traitements (finalité, base légale, durée de conservation par traitement), DPA avec les sous-traitants (Stripe, analytics, hébergeur, fournisseurs IA), droits des utilisateurs (accès, rectification, suppression, portabilité), mécanismes de consentement.
 2. CGU/CGV adaptées au modèle économique : conditions d'abonnement, politique de remboursement, clauses de responsabilité, propriété intellectuelle du contenu généré.
@@ -2139,7 +2149,7 @@ Définis la stratégie de contenu complète :
 
 Rédige les 3 premiers articles piliers (structure détaillée : titre, H2/H3, points clés par section, CTA, meta description, claims GEO, élément first-hand propre au projet). Écriture sans signature IA (« Écriture client-facing », _base-agent-protocol.md).
 
-7. Automatisation : pipeline de génération IA des articles (prompts de génération calibrés sur les mots-clés, workflow de relecture, publication automatisée via API ou CMS). Un fondateur solo ne produit pas manuellement 2 contenus/semaine : l'IA le fait, avec un élément first-hand par article et une validation fondateur sur un échantillon des premiers articles (garde-fou « scaled content abuse »).
+7. Automatisation : pipeline de génération IA des articles (prompts de génération calibrés sur les mots-clés, workflow de relecture, publication automatisée via API ou CMS). Un fondateur solo ne produit pas manuellement 2 contenus/semaine : l'IA le fait, avec un élément first-hand par article et une validation fondateur sur un échantillon des premiers articles (garde-fou « scaled content abuse »). Si le projet utilise les agents Grok en post-lancement (revue hebdo organique) : les articles du site passent par la chaîne de déploiement, mais leur diffusion sur les réseaux est publiée par Grok (jamais deux canaux de publication pour un même compte).
 
 Livrable : docs/copy/content-strategy.md.
 
@@ -2217,6 +2227,8 @@ Puis @copywriter : produis les templates dans docs/copy/ :
 
 Puis @seo : vérifie que les communiqués intègrent les mots-clés cibles et que Organization.logo est dans le JSON-LD.
 
+Envoi : Claude ne produit que des brouillons d'emails. Si le projet utilise les agents Grok en post-lancement (revue hebdo organique), les emails de partenariat validés sont envoyés par Grok, qui suit les réponses ; toute réponse qui engage argent, contrat, exclusivité ou presse remonte au fondateur.
+
 Critères de validation : au moins 3 pipelines activés avec budget et fréquence, templates prêts à l'envoi, monitoring configuré, ROI marqué [HYPOTHÈSE].`
       },
       {
@@ -2236,7 +2248,7 @@ Stratégie social media complète :
 7. Formats natifs : carrousels, threads, vidéos courtes, polls, stories, adaptés aux algorithmes actuels (vérifiés par WebSearch).
 8. Rythme de publication : fréquence réaliste (3 posts/semaine > 7 bâclés).
 9. KPIs par plateforme : reach, engagement rate, clicks, conversions. Benchmarks sectoriels.
-10. Automatisation : workflow de génération et scheduling des posts via IA, repurposing automatique. Un fondateur solo ne crée pas 15 posts/semaine manuellement.
+10. Automatisation : workflow de génération et scheduling des posts via IA, repurposing automatique. Un fondateur solo ne crée pas 15 posts/semaine manuellement. Si le projet utilise les agents Grok en post-lancement (.claude/workflows/revue-hebdo-organique.md) : Claude prépare les posts (textes et visuels finaux), Grok les publie et gère les commentaires, pas de scheduler en parallèle (jamais deux canaux de publication pour un même compte).
 
 Livrable : docs/social/social-strategy.md.
 
@@ -2503,7 +2515,9 @@ Livrable : docs/reviews/cross-review-report.md.
 
 Puis @legal : lis docs/reviews/cross-review-report.md et vérifie que tous les points de conformité sont couverts. Ajoute les blockers légaux manquants si nécessaire. Mets à jour docs/legal/legal-audit.md.
 
-Critères de validation : chaque livrable a ses gates évaluées (PASS/FAIL), 9/9 gates PASS pour un GO, zéro problème P0 non résolu.`
+CCS (si docs/orchestration-plan.md contient une section CCS) : vérifie que chaque critère clé de succès de chaque phase a une note ≥ 9/10 donnée par un évaluateur distinct du producteur, avec sa preuve, ou un écart explicitement accepté par le fondateur. Un CCS sous 9 sans écart accepté = NO-GO.
+
+Critères de validation : chaque livrable a ses gates évaluées (PASS/FAIL), 9/9 gates PASS et tous les CCS ≥ 9/10 (ou écart accepté) pour un GO, zéro problème P0 non résolu.`
       },
       {
         title:"Revue intermédiaire (mid-projet)",
@@ -3028,6 +3042,8 @@ Puis @data-analyst : lis docs/infra/infrastructure.md et ajoute les métriques b
 
 Puis @copywriter : rédige le template de communication incident (status page update, email aux utilisateurs, post social). Ton : transparent, rassurant, factuel. Livrable : ajout dans docs/copy/ux-writing-guide.md section "Communication incident".
 
+Suivi organique (SEO, GEO, réseaux sociaux, autorité) : hors périmètre de ce prompt, il relève de la revue hebdo organique (.claude/workflows/revue-hebdo-organique.md, catégorie Post-lancement de la bibliothèque).
+
 Critères de validation : chaque type de monitoring est configuré avec des seuils d'alerte, le protocole d'escalade est défini, la status page existe.`
       },
       {
@@ -3130,6 +3146,54 @@ Livrable : docs/qa/qa-strategy.md section "LLM evals".
 Puis @data-analyst : lis docs/ia/eval-framework.md. Configure le tracking des scores en production : log chaque évaluation avec timestamp, use case, modèle, prompt version, scores par dimension. Dashboard avec filtres (période, use case, modèle). Cohorte analysis : la qualité varie-t-elle selon le type d'utilisateur ? Alerte si volume d'évaluations < seuil (le pipeline est peut-être cassé). Livrable : docs/analytics/tracking-plan.md section "LLM quality metrics".
 
 Critères de validation : chaque use case LLM a un golden dataset de ≥ 50 cas, le LLM-as-judge est calibré (corrélation > 0.8 avec évaluation humaine), le pipeline d'évaluation s'exécute en CI, les alertes de dégradation sont configurées, le dashboard est opérationnel.`
+      }
+    ]
+  },
+  {
+    category:"Post-lancement",
+    icon:"📊",
+    items:[
+      {
+        title:"Mettre en place la revue hebdo organique (Claude × Grok)",
+        agents:["orchestrator","data-analyst","seo","geo","social","copywriter","design"],
+        quand:"Site lancé, une fois par projet. Installe le suivi hebdomadaire SEO, GEO, réseaux sociaux et autorité : Claude mesure et prépare, les agents Grok publient. Session cloud recommandée (connecteur Google Drive, tâches planifiées). Si coupure : 'Lis project-context.md § Post-lancement et 00-LISEZMOI.md du dossier ORGA, quelle étape de la mise en place reste ?'",
+        prompt:`Applique .claude/workflows/revue-hebdo-organique.md § 7 (mise en place) pour ce projet, en chef de projet (session principale : appels API et échanges Drive faits par toi, les agents travaillent sur des chemins locaux du scratchpad).
+
+1. Dossier Drive : crée ORGA-<projet> via le connecteur Google Drive (structure du § 1 : 00-LISEZMOI.md, 01-Referentiel, 02-Pilotage, 03-Production, 04-Relais, 05-Journal). Tu crées toi-même chaque dossier et document : le connecteur ne modifie que ce qu'il a créé. Consolides-y la stratégie issue de docs/seo, docs/geo et docs/social, et ajoute dans chaque doc repo concerné une ligne qui pointe vers le Drive.
+2. Accès et référence : inventaire des accès réels (§ 2 : Search Console via le compte de service rangé à côté de _Cles-API.md, Bing, Umami, clés des API IA), référence initiale datée, jeu de 20-30 requêtes IA, registre robots/IA. Un accès manquant = « indisponible » ou demande à Grok, jamais une estimation. Aucune valeur de secret recopiée nulle part.
+3. Tâches planifiées : lis rate_limit_info dans get_session (seven_day, resetsAt) et crée avec create_trigger la revue complète à resetsAt + 30 min et la passe J+2 (nouvelle session à chaque déclenchement, connecteur Google Drive, notification push), avec le prompt du § 7. Inscris la « Prochaine revue » (date, heure UTC, AAAA-Wss) dans 00-LISEZMOI.md.
+4. Brief Grok : remplis .claude/workflows/brief-grok.md pour ce projet (aucun champ <...> vide), dépose-le dans 00-LISEZMOI.md et donne-moi le texte final à coller dans les instructions des agents Grok (tu ne configures pas Grok toi-même).
+5. project-context.md § Post-lancement : URL du dossier Drive, jour et heure de revue, identifiants des tâches planifiées, autorisations.
+
+Puis lance une première revue complète (§ 4, étapes 1 à 7), avec le statut réel (clôturée / partielle / bloquée).
+
+Critères de validation : dossier ORGA créé par le connecteur avec la structure du § 1, référence initiale datée avec sources, 2 tâches planifiées actives (identifiants notés), brief Grok sans champ vide remis, project-context § Post-lancement renseigné, première entrée dans 05-Journal.`
+      },
+      {
+        title:"Lancer la revue hebdo maintenant",
+        agents:["orchestrator","data-analyst","seo","geo","social","copywriter","design"],
+        quand:"Revue organique à exécuter à la main : rattrapage, tâche planifiée qui n'a pas tourné, ou passe J+2 à forcer. Suppose la mise en place faite (dossier ORGA et project-context § Post-lancement renseignés).",
+        prompt:`Applique .claude/workflows/revue-hebdo-organique.md pour ce projet (dossier Drive : URL dans project-context.md § Post-lancement). Mode : [revue complète | passe J+2].
+
+- Revue complète : les 7 étapes du § 4 dans l'ordre (reprendre, mesurer, diagnostiquer avant d'ouvrir le diagnostic de Grok, décider, appliquer et produire, contrôler avec la grille du § 5, capitaliser et transmettre). Chaque étape a son résultat vérifiable avant la suivante.
+- Passe J+2 : traite § Critiques des posts soumis dans le relais de Grok (posts refusés → corrections → nouvelle soumission, accords reportés en « validé » dans 03-Production) et ses demandes. Rien à traiter → fin en une ligne.
+
+Rappels : ne jamais simuler Grok (pas de relais reçu = « en attente Grok »), zéro donnée inventée, une action proposée n'est pas une action réalisée. Recontrôle resetsAt dans get_session : dérive de plus d'1 h → update_trigger et mise à jour de « Prochaine revue ».
+
+Critères de validation : statut de la revue écrit (clôturée / partielle / bloquée, avec cause et responsable si non clôturée), entrée 05-Journal au format du § 6, relais claude-vers-grok complété, synthèse courte en message final (Résultats, Réalisé, Arbitrages).`
+      },
+      {
+        title:"Générer ou mettre à jour le brief Grok",
+        agents:["orchestrator"],
+        quand:"À la mise en place de la revue hebdo, ou quand le projet change (réseaux, comptes, audience, règles, autorisations) : régénère le brief à coller dans les instructions des agents Grok.",
+        prompt:`Remplis .claude/workflows/brief-grok.md pour ce projet, à partir de project-context.md (positionnement, persona, § Post-lancement), des livrables docs/social et docs/seo, et du dossier Drive ORGA-<projet>.
+
+1. Remplace chaque champ <...> (projet, positionnement, audience, réseaux et comptes, langues, URL du dossier Drive). Aucun champ ne reste vide : une information manquante = question posée, jamais inventée.
+2. Garde intacts le rythme, le format des fichiers hebdo et les règles non négociables du modèle.
+3. Dépose la version remplie dans 00-LISEZMOI.md du dossier Drive (via le connecteur) en remplacement de l'ancienne.
+4. Donne-moi le texte final complet, prêt à coller dans les instructions des agents Grok, et la liste de ce qui a changé par rapport à la version précédente.
+
+Critères de validation : zéro champ <...> restant (Grep), brief présent dans 00-LISEZMOI.md, texte final fourni.`
       }
     ]
   },
@@ -3467,6 +3531,8 @@ Critères de validation : project-context.md <= 250 lignes hors mémo+historique
         quand:"À utiliser AVANT de fermer Claude Code ou de changer de session. Sauvegarde l'état complet du projet pour que la prochaine session reprenne instantanément. Prend 1-2 minutes — évite 10 minutes de remise en contexte au retour.",
         prompt:`@orchestrator Mode clôture de session. Ne lance aucun agent. Exécute ce protocole de sauvegarde (12 étapes : 1, 2, 3, 4, 5, 5b, 5c, 5d, 5e, 5f, 5g, 6) :
 
+Note : en session cloud, le relais est automatique à 70 % de la fenêtre réelle du modèle, toujours avant le résumé automatique (.claude/workflows/relais-session.md) ; ce prompt reste la clôture volontaire avant de quitter.
+
 Étape 1 — Snapshot de l'état du projet :
 Lis project-context.md à la racine. Vérifie que le tableau "Historique des interventions agents" est à jour. S'il manque des interventions réalisées pendant cette session (agents invoqués, livrables produits, décisions prises), ajoute-les maintenant via Edit. Pour chaque entrée ajoutée, remplis TOUTES les colonnes, notamment "Pourquoi / Alternatives écartées".
 
@@ -3605,6 +3671,8 @@ Critères de validation : project-context.md est à jour (historique + mémo de 
         quand:"Première action en ouvrant une nouvelle session Claude Code pour continuer un projet existant. Tip : lancez d'abord claude --resume 'nom' ou claude --continue pour récupérer le contexte conversationnel, puis collez ce prompt. Fonctionne que la session précédente ait été clôturée proprement ou non.",
         prompt:`@orchestrator Mode reprise de session. Ne lance aucun agent avant mon feu vert.
 
+Note : en session cloud, le relais est automatique à 70 % de la fenêtre réelle du modèle (toujours avant le résumé automatique) ; une session de relève lit d'abord docs/relais/<dernier fichier> et applique .claude/workflows/relais-session.md § 4.
+
 Étape 0 — Pré-check sanity anti-dérive (BLOQUANT) :
 Systématique à chaque ouverture de session. Mesurer via wc -l (fallback : Read + count lignes si Bash indisponible) :
 - CLAUDE.md (cap 125, règle n°7) — viol = blocage jusqu à réduction
@@ -3683,12 +3751,31 @@ Attends ma confirmation avant de lancer quoi que ce soit. Réponses possibles :
 - "Montre-moi [livrable]" → affiche le contenu d'un livrable spécifique avant de décider
 
 Critères de validation : le diagnostic couvre 100% des livrables existants, aucune phase n'est oubliée, les recommandations sont justifiées par le contexte du projet (pas génériques), les travaux en cours de la session précédente sont identifiés.`
+      },
+      {
+        title:"Passer le relais à une nouvelle session (cloud)",
+        agents:["orchestrator"],
+        quand:"Session cloud (claude.ai/code) longue : le relais se déclenche seul à 70 % de la fenêtre réelle du modèle (toujours avant le résumé automatique), ce prompt le force tout de suite (contexte chargé, changement de sujet, résumé automatique déjà survenu). Sans objet en session locale (CLI).",
+        prompt:`Applique maintenant .claude/workflows/relais-session.md, sans attendre le seuil de 70 % (réservé à la session principale, jamais à un sous-agent).
+
+1. Mesurer : get_session. Le taux se calcule sur la fenêtre réelle du modèle (autocompact_state.effective_window), pas sur context_usage.max_tokens (simple plafond d'affichage) ; note aussi lineage. Termine l'unité de travail en cours si elle est presque finie, sinon note son état exact.
+2. Préparer : tout committer et pousser sur la branche de travail (unpushed_work: false), puis écrire docs/relais/AAAA-MM-JJ-HHMM-<sujet>.md au format du § 2 (objectif, fait avec preuves, en cours, prochaines étapes, décisions, pièges, tâches planifiées, questions ouvertes), lisible par quelqu'un qui ne sait rien de cette session, sans aucune valeur de secret. Committer et pousser.
+3. Lancer la relève : si lineage.depth + 1 dépasse lineage.limit, donne-moi en une ligne le message d'ouverture à coller dans une nouvelle session. Sinon create_session sur la même branche (titre <PROJET> · relève <n> (<sujet>), modèle et permissions hérités, prompt de relève du § 3), vérifie qu'elle a démarré, recrée vers elle les tâches planifiées rattachées à cette session puis supprime les anciennes.
+4. Message final en deux lignes : lien de la relève, où en est le travail. Ensuite, plus aucune action.
+
+Critères de validation : rien de non poussé, fichier de relais présent sur la branche, relève active (ou message d'ouverture fourni si plafond atteint), tâches planifiées rattachées migrées.`
       }
     ]
   }
 ];
 
 const CHANGELOG = [
+  {
+    date:"2026-12-06",
+    agent:"tous",
+    type:"nouveau",
+    description:"Chaque phase a désormais ses critères clés de succès, propres au projet et validés par Thomas au checkpoint de la Phase 0 : un agent distinct du producteur note chacun sur 10 avec une preuve, 9/10 minimum sur chaque critère, et après 3 essais sous la barre le point remonte à Thomas. Le juridique passe à chaque phase en version courte (3 points maximum, seulement ce qui bloquerait le lancement ou coûterait cher à défaire), la validation complète reste en Phase 5. Après le lancement, une revue hebdo organique fait travailler Claude et les agents Grok sur un dossier Drive partagé : Claude mesure (Search Console, Bing, Umami, tests IA) et prépare les posts et le SEO, Grok publie, commente, envoie les emails de partenariat validés et demande l'indexation des pages. En session cloud, une session proche de sa limite passe seule le relais à une session neuve. Nouvelle section Workflows sur le site, 4 nouveaux prompts (catégorie Post-lancement et relais de session)."
+  },
   {
     date:"2026-09-30",
     agent:"infrastructure",
@@ -3887,7 +3974,7 @@ const CHANGELOG = [
   <p class="hero-sub">Une équipe de 19 agents IA spécialisés qui coordonnent votre projet de la stratégie au déploiement.</p>
   <div class="hero-stats">
     <div class="hero-stat"><span class="stat-num">21</span><span class="stat-label">Agents</span></div>
-    <div class="hero-stat"><span class="stat-num">91</span><span class="stat-label">Prompts</span></div>
+    <div class="hero-stat"><span class="stat-num">95</span><span class="stat-label">Prompts</span></div>
     <div class="hero-stat"><span class="stat-num">6</span><span class="stat-label">Phases</span></div>
   </div>
 </div>
@@ -3956,7 +4043,7 @@ const CHANGELOG = [
         <div class="install-step"><span class="step-num">1</span><span>Ouvrez Claude Code <strong>sur votre projet existant</strong></span></div>
         <div class="install-step"><span class="step-num">2</span><span>Copiez ce prompt :
           <div class="install-prompt">
-            <button class="install-btn-copy" data-text="Mets à jour l'équipe Gradient Agents dans ce projet, depuis la racine du repo git. Télécharge toujours le dernier script avant de le lancer (un ancien update.sh local ne sait pas se mettre à jour seul) : curl -fsSL https://raw.githubusercontent.com/thomasissa-png/Agent-Team/main/update.sh -o update.sh && chmod +x update.sh && bash update.sh --all. Le script sauvegarde agents et settings (.claude/gradient-backup/, retour arrière : bash update.sh --rollback), remplace les 19 agents et leurs protocoles en recollant le bloc PROJECT-RULES de chacun, la section Gradient de CLAUDE.md (le contenu hors des marqueurs GRADIENT-AGENTS-START/END est préservé), les préférences globales (.claude/founder-preferences.md), la bibliothèque de prompts (.claude/prompts-library.html) et update.sh lui-même, et retire les fichiers obsolètes. Il FUSIONNE settings.json (réglages du projet conservés, permissions Gradient ajoutées) et ne remplace jamais un hook pre-commit propre au projet ni Husky. Il ne touche jamais aux agents maison, à project-context.md, docs/ (dont les préférences propres au projet), src/ ni package.json. Ensuite, vérifie et donne-moi le résultat en 6 lignes : (1) 19 agents dans .claude/agents/ (hors fichiers _*.md) ; (2) les lignes model: des agents Gradient ne citent que claude-opus-5-5 et claude-sonnet-5-5, et chaque agent maison signalé obsolète par le script est passé sur l'un de ces modèles ; (3) .claude/founder-preferences.md et .claude/prompts-library.html sont présents ; (4) les hooks sont actifs (core.hooksPath = .githooks, ou Husky conservé) et un pre-commit propre au projet est intact ; (4b) aucun agent en attente dans .claude/gradient-backup/pending/ : sinon, déplace la règle locale de cet agent dans un bloc PROJECT-RULES en fin de fichier et relance update.sh ; (5) .claude/gradient-version indique la version installée (branche et commit) ; (6) si docs/lessons-learned.md dépasse 80 lignes, CLAUDE.md 125 lignes ou project-context.md 250 lignes hors mémo et historique, propose l'audit TTL (prompt « Auditer project-context.md volumineux »). Nouveautés de cette version : agents sur Opus 5.5 et Sonnet 5.5, stack par défaut (Cloudflare, Umami, VPS en renfort), préférences et bibliothèque désormais installées dans le projet, 91 prompts revus.">Copier</button>
+            <button class="install-btn-copy" data-text="Mets à jour l'équipe Gradient Agents dans ce projet, depuis la racine du repo git. Télécharge toujours le dernier script avant de le lancer (un ancien update.sh local ne sait pas se mettre à jour seul) : curl -fsSL https://raw.githubusercontent.com/thomasissa-png/Agent-Team/main/update.sh -o update.sh && chmod +x update.sh && bash update.sh --all. Le script sauvegarde agents et settings (.claude/gradient-backup/, retour arrière : bash update.sh --rollback), remplace les 19 agents et leurs protocoles en recollant le bloc PROJECT-RULES de chacun, la section Gradient de CLAUDE.md (le contenu hors des marqueurs GRADIENT-AGENTS-START/END est préservé), les préférences globales (.claude/founder-preferences.md), la bibliothèque de prompts (.claude/prompts-library.html) et update.sh lui-même, et retire les fichiers obsolètes. Il FUSIONNE settings.json (réglages du projet conservés, permissions Gradient ajoutées) et ne remplace jamais un hook pre-commit propre au projet ni Husky. Il ne touche jamais aux agents maison, à project-context.md, docs/ (dont les préférences propres au projet), src/ ni package.json. Ensuite, vérifie et donne-moi le résultat en 6 lignes : (1) 19 agents dans .claude/agents/ (hors fichiers _*.md) ; (2) les lignes model: des agents Gradient ne citent que claude-opus-5-5 et claude-sonnet-5-5, et chaque agent maison signalé obsolète par le script est passé sur l'un de ces modèles ; (3) .claude/founder-preferences.md et .claude/prompts-library.html sont présents ; (4) les hooks sont actifs (core.hooksPath = .githooks, ou Husky conservé) et un pre-commit propre au projet est intact ; (4b) aucun agent en attente dans .claude/gradient-backup/pending/ : sinon, déplace la règle locale de cet agent dans un bloc PROJECT-RULES en fin de fichier et relance update.sh ; (5) .claude/gradient-version indique la version installée (branche et commit) ; (6) si docs/lessons-learned.md dépasse 80 lignes, CLAUDE.md 125 lignes ou project-context.md 250 lignes hors mémo et historique, propose l'audit TTL (prompt « Auditer project-context.md volumineux »). Nouveautés de cette version : agents sur Opus 5.5 et Sonnet 5.5, stack par défaut (Cloudflare, Umami, VPS en renfort), préférences et bibliothèque désormais installées dans le projet, 95 prompts (revue hebdo post-lancement Claude × Grok, relais automatique de session).">Copier</button>
             <em>"Mets à jour Gradient Agents : télécharge le dernier <code>update.sh</code>, lance <code>bash update.sh --all</code>, puis vérifie le résultat en 5 points. Agents sur Opus 5.5 et Sonnet 5.5, préférences et bibliothèque de prompts installées dans le projet."</em>
           </div></span>
         </div>
@@ -4013,7 +4100,7 @@ const CHANGELOG = [
 <!-- ════ SECTION PROMPTS ════ -->
 <section id="prompts" aria-labelledby="titre-prompts">
   <h2 id="titre-prompts">Bibliothèque de Prompts</h2>
-  <p class="section-sub">91 prompts organisés par phase. Copie, colle, c'est parti</p>
+  <p class="section-sub">95 prompts organisés par phase. Copie, colle, c'est parti</p>
 
   <!-- Guide rapide : je veux... -->
   <div class="quick-guide">
@@ -4053,6 +4140,56 @@ const CHANGELOG = [
   </div>
   <div id="no-results" class="no-results">Aucun prompt trouvé pour cette recherche</div>
   <div id="prompts-container"></div>
+</section>
+
+<!-- ════ SECTION WORKFLOWS ════ -->
+<section id="workflows" aria-labelledby="titre-workflows">
+  <h2 id="titre-workflows">Workflows</h2>
+  <p class="section-sub">Des fiches que la session principale déroule en chef de projet ; les agents interviennent dessus</p>
+
+  <div class="session-grid">
+
+    <div class="session-card">
+      <h3><span class="session-icon">&#128200;</span> Revue hebdo organique (Claude × Grok)</h3>
+      <p><strong>À quoi ça sert :</strong> faire progresser chaque semaine l'audience organique (SEO, GEO, réseaux sociaux, autorité). Un cycle de décision et d'exécution, pas un rapport.</p>
+      <p><strong>Déclencheur :</strong> tâche planifiée 30 min après le reset du quota hebdomadaire, plus une passe courte à J+2.</p>
+      <table class="session-table">
+        <tr><th>Qui</th><th>Fait quoi</th></tr>
+        <tr><td>Claude</td><td>Mesure (Search Console, Bing, Umami, tests IA), décide, prépare posts et visuels finaux, applique le SEO/GEO du site, rédige les emails de partenariat</td></tr>
+        <tr><td>Grok</td><td>Publie les posts validés, gère les commentaires, envoie les emails de partenariat validés, demande l'indexation, critique et challenge</td></tr>
+        <tr><td>Thomas</td><td>Exigences, interdits, autorisations, arbitrages ; reçoit une synthèse courte</td></tr>
+      </table>
+      <p>Source de vérité : le dossier Drive <code>ORGA-&lt;projet&gt;</code>, une zone d'écriture par acteur.</p>
+      <div class="session-cmd">.claude/workflows/revue-hebdo-organique.md · prompts « Mettre en place la revue hebdo organique » et « Lancer la revue hebdo maintenant »</div>
+    </div>
+
+    <div class="session-card">
+      <h3><span class="session-icon">&#128221;</span> Brief Grok</h3>
+      <p><strong>À quoi ça sert :</strong> donner aux agents Grok leur mission, leur rythme, le format de leurs fichiers hebdo et leurs règles non négociables.</p>
+      <p><strong>Déclencheur :</strong> mise en place de la revue hebdo, puis à chaque changement du projet (réseaux, comptes, audience, autorisations).</p>
+      <table class="session-table">
+        <tr><th>Qui</th><th>Fait quoi</th></tr>
+        <tr><td>Claude</td><td>Remplit le modèle (aucun champ vide) et le dépose dans <code>00-LISEZMOI.md</code> du Drive</td></tr>
+        <tr><td>Thomas</td><td>Colle le texte dans les instructions des agents Grok</td></tr>
+        <tr><td>Grok</td><td>Applique le brief, écrit uniquement dans sa zone de relais</td></tr>
+      </table>
+      <div class="session-cmd">.claude/workflows/brief-grok.md · prompt « Générer ou mettre à jour le brief Grok »</div>
+    </div>
+
+    <div class="session-card">
+      <h3><span class="session-icon">&#128257;</span> Relais de session (cloud)</h3>
+      <p><strong>À quoi ça sert :</strong> passer proprement la main à une session neuve avant que la qualité ne baisse en fin de contexte.</p>
+      <p><strong>Déclencheur :</strong> 70 % de la fenêtre réelle du modèle, et toujours avant le résumé automatique (relais immédiat au-delà de 85 %).</p>
+      <table class="session-table">
+        <tr><th>Qui</th><th>Fait quoi</th></tr>
+        <tr><td>Session émettrice</td><td>Commit et push, écrit le fichier de relais dans <code>docs/relais/</code>, crée la relève, migre les tâches planifiées</td></tr>
+        <tr><td>Session de relève</td><td>Lit le relais, vérifie l'état réel, accuse réception, reprend</td></tr>
+        <tr><td>Thomas</td><td>Rien à faire (archive les anciennes sessions quand il veut)</td></tr>
+      </table>
+      <div class="session-cmd">.claude/workflows/relais-session.md · prompt « Passer le relais à une nouvelle session (cloud) »</div>
+    </div>
+
+  </div>
 </section>
 
 <!-- ════ SECTION SESSIONS ════ -->
@@ -4108,15 +4245,29 @@ const CHANGELOG = [
       </ul>
     </div>
 
+    <div class="session-card">
+      <h3><span class="session-icon">&#128257;</span> Relais automatique (sessions cloud)</h3>
+      <p>Sur claude.ai/code, une session longue passe la main à une session neuve <strong>sans intervention</strong>, avant que la qualité ne baisse avec les résumés automatiques.</p>
+      <ul>
+        <li>Mesure du contexte à chaque point d'arrêt naturel (fin de livrable, de phase, de commit)</li>
+        <li>Seuil : 70 % de la fenêtre réelle du modèle, et toujours avant le résumé automatique (au-delà de 85 % : relais immédiat)</li>
+        <li>État complet écrit dans <code>docs/relais/</code>, commité et poussé</li>
+        <li>La relève est créée sur la même branche, vérifie l'état réel et reprend aux prochaines étapes</li>
+        <li>Plafond de la chaîne : 8 générations, au-delà un message d'ouverture à coller vous est fourni</li>
+      </ul>
+      <div class="session-cmd">.claude/workflows/relais-session.md</div>
+    </div>
+
     <div class="session-card" style="grid-column:1/-1;background:linear-gradient(135deg,rgba(232,255,0,0.05),rgba(232,255,0,0.02));border-color:rgba(232,255,0,0.2)">
       <h3><span class="session-icon">&#128203;</span> Prompts de gestion de session</h3>
-      <p>Deux prompts dédiés sont disponibles dans la <a href="#prompts" style="color:var(--accent)">Bibliothèque de Prompts</a> (catégorie <strong>Sessions</strong>) :</p>
+      <p>Trois prompts dédiés sont disponibles dans la <a href="#prompts" style="color:var(--accent)">Bibliothèque de Prompts</a> (catégorie <strong>Sessions</strong>) :</p>
       <table class="session-table">
         <tr><th>Prompt</th><th>Quand l'utiliser</th></tr>
         <tr><td><strong>Clôturer ma session</strong></td><td>Avant de quitter : sauvegarde l'état complet, crée un mémo de reprise</td></tr>
         <tr><td><strong>Démarrer une nouvelle session</strong></td><td>En ouvrant Claude Code : diagnostic complet et plan d'action</td></tr>
+        <tr><td><strong>Passer le relais à une nouvelle session (cloud)</strong></td><td>Forcer tout de suite le relais automatique, sans attendre le seuil</td></tr>
       </table>
-      <p style="margin-top:12px;color:var(--text-muted);font-size:13px"><strong>Workflow recommandé :</strong> clôturez avec le premier prompt → fermez Claude → rouvrez avec <code>claude --resume</code> → collez le second prompt.</p>
+      <p style="margin-top:12px;color:var(--text-muted);font-size:13px"><strong>Workflow recommandé :</strong> clôturez avec le premier prompt → fermez Claude → rouvrez avec <code>claude --resume</code> → collez le second prompt. En session cloud, le relais automatique s'en charge pour vous.</p>
     </div>
 
   </div>

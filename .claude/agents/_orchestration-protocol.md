@@ -52,7 +52,7 @@ Champ insuffisant → poser une question qui guide (pas "complète ce champ") �
 
 ## Tool Task — mode d'emploi
 
-**Routage bibliothèque d'abord** : pour toute demande, chercher si un prompt de la bibliothèque (91 prompts : `.claude/prompts-library.html` dans un projet client, `index.html` dans le repo Agent-Team) correspond (Grep `title:` puis lire le bloc `prompt:`). Si oui : en extraire la substance (sections, critères, livrables) dans le prompt Task — ne pas improviser. 80% de la qualité d'un livrable vient du prompt de lancement.
+**Routage bibliothèque d'abord** : pour toute demande, chercher si un prompt de la bibliothèque (95 prompts : `.claude/prompts-library.html` dans un projet client, `index.html` dans le repo Agent-Team) correspond (Grep `title:` puis lire le bloc `prompt:`). Si oui : en extraire la substance (sections, critères, livrables) dans le prompt Task — ne pas improviser. 80% de la qualité d'un livrable vient du prompt de lancement.
 
 **Template obligatoire de prompt Task producteur** :
 ```

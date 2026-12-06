@@ -2,7 +2,7 @@
 
 Une équipe de 19 agents Claude Code spécialisés, réutilisable dans tous vos projets GitHub. Claude coordonne l'équipe lui-même : vous décrivez le besoin, il délègue au bon expert, en parallèle quand c'est possible.
 
-Site et bibliothèque de 91 prompts : https://agents.issa-capital.com
+Site et bibliothèque de 95 prompts : https://agents.issa-capital.com
 
 ---
 
