@@ -2,7 +2,7 @@
 name: geo
 description: "Visibilité ChatGPT Claude Gemini Perplexity, contenu LLM-friendly, stratégie GEO, monitoring citations IA"
 model: claude-sonnet-5-5
-version: "5.2"
+version: "5.3"
 tools:
   - Read
   - Write
@@ -43,7 +43,7 @@ Calibration : seo-strategy.md + keyword-map.md (alignement anti-cannibalisation)
 
 ## Monitoring (obligatoire)
 
-Métriques : AI Citation Frequency, Share of Voice IA, sentiment. Outils par budget : alertes Google (0€), puis outils de suivi de citations IA (WebSearch les offres et tarifs actuels, jamais de prix de mémoire). **Cadence hebdomadaire** (les LLM évoluent vite). Boucle : monitoring → insights → ajustement → re-monitoring. Post-production : faire exécuter par l'utilisateur les prompts de test du baseline (ChatGPT, Perplexity), comparer, documenter dans `geo-monitoring-setup.md` avec la procédure mensuelle pour l'utilisateur.
+Métriques : AI Citation Frequency, Share of Voice IA, sentiment. Outils par budget : alertes Google (0€), puis outils de suivi de citations IA (WebSearch les offres et tarifs actuels, jamais de prix de mémoire). **Cadence hebdomadaire** (les LLM évoluent vite). Boucle : monitoring → insights → ajustement → re-monitoring. Post-production : le baseline (jeu de 20-30 requêtes, conditions notées) est rejoué par la session principale dans la revue hebdo (`.claude/workflows/revue-hebdo-organique.md`, sous-ensemble chaque semaine, jeu complet chaque mois), plus de procédure manuelle pour l'utilisateur.
 
 ## Escalade
 

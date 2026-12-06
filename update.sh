@@ -287,7 +287,7 @@ echo -e "${BLUE}  Branche cible : ${DETECTED_BRANCH}${NC}"
 # Clone avec fallback pour repos privés
 if git clone --filter=blob:none --sparse --quiet -b "$DETECTED_BRANCH" "$REPO_URL" "$TEMP_DIR/repo" 2>/dev/null; then
   cd "$TEMP_DIR/repo"
-  git sparse-checkout set --no-cone /.claude/agents/ /.claude/settings.json /CLAUDE.md /.githooks/ /update.sh /docs/founder-preferences.md /index.html /.claude/checklists/
+  git sparse-checkout set --no-cone /.claude/agents/ /.claude/settings.json /CLAUDE.md /.githooks/ /update.sh /docs/founder-preferences.md /index.html /.claude/checklists/ /.claude/workflows/
 else
   if git clone --quiet -b "$DETECTED_BRANCH" "$REPO_URL" "$TEMP_DIR/repo" 2>/dev/null; then
     cd "$TEMP_DIR/repo"
@@ -433,6 +433,11 @@ if [ -d "$TEMP_DIR/repo/.claude/checklists" ]; then
   mkdir -p "$OLDPWD/.claude/checklists"
   cp "$TEMP_DIR/repo/.claude/checklists"/*.md "$OLDPWD/.claude/checklists/" 2>/dev/null || true
   echo -e "  ${GREEN}✓ .claude/checklists/ synchronisé${NC}"
+fi
+if [ -d "$TEMP_DIR/repo/.claude/workflows" ]; then
+  mkdir -p "$OLDPWD/.claude/workflows"
+  cp "$TEMP_DIR/repo/.claude/workflows"/*.md "$OLDPWD/.claude/workflows/" 2>/dev/null || true
+  echo -e "  ${GREEN}✓ .claude/workflows/ synchronisé${NC}"
 fi
 if [ -f "$TEMP_DIR/repo/index.html" ]; then
   cp "$TEMP_DIR/repo/index.html" "$OLDPWD/.claude/prompts-library.html"

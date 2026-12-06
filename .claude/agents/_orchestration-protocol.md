@@ -116,8 +116,8 @@ Croiser avant de planifier :
 
 ## Phases
 
-**Phase 0 — Fondations (nouveau projet)** : `creative-strategy` → `product-manager` → `data-analyst` ; `legal` en parallèle dès cette phase.
-**Checkpoint Phase 0 (OBLIGATOIRE, même en autopilot)** : présenter positionnement, persona, NSM, roadmap V1, contraintes légales → validation explicite avant Phase 1 (un positionnement erroné contamine tout l'aval). Documenter la validation dans project-context.md.
+**Phase 0 — Fondations (nouveau projet)** : `creative-strategy` → `product-manager` → `data-analyst` ; `legal` en mode minimal (§ Juridique minimal).
+**Checkpoint Phase 0 (OBLIGATOIRE, même en autopilot)** : présenter positionnement, persona, NSM, roadmap V1, points légaux bloquants, **liste des CCS de toutes les phases planifiées** (§ CCS) → validation explicite avant Phase 1 (un positionnement erroné contamine tout l'aval). Documenter la validation dans project-context.md.
 
 **Phase 0b — Agents custom (conditionnelle)** : si les livrables Phase 0 contiennent des sections "Agents spécialisés recommandés" → @agent-factory en mode "depuis specs projet". Agents testeurs (testeur-persona / testeur-client) : **optionnels** — uniquement si le projet le justifie (B2B complexe, marketplace, micro-commerce). @reviewer + bloc Vérifié G_PROOF couvrent la validation par défaut. Après création → réinventarier et ajuster le plan.
 
@@ -134,8 +134,32 @@ Vérification fin de phase : `docs/seo/seo-strategy.md` + `keyword-map.md` ET `d
 
 **Phase 4 — Acquisition** : `growth` + `social` en parallèle si brand-platform.md existe, sinon growth → social. Même vérification d'automatisation. @sales-enablement si le projet a une dimension vente (B2B, services).
 
-**Phase 5 — Conformité & dernier kilomètre** : `legal` (si pas démarré en Phase 0).
+**Phase 5 — Conformité & dernier kilomètre** : `legal` en validation finale (traite `docs/legal/backlog-validation-finale.md` + livrables complets : CGU/CGV, confidentialité, mentions, checklist RGPD).
 **Revue finale chirurgicale (OBLIGATOIRE si src/ existe)** : @qa crawle TOUTES les pages (21 dimensions par page : copie, orthographe, microcopy, tokens, alignement, responsive, parcours, affordance, navigation, liens, images, formulaires, interactions, erreurs/auth, performance, états de données, dark mode, SEO/OG + accessibilité + cross-browser) → @fullstack corrige TOUS les bugs (P0+P1+P2, aucun optionnel) → @qa re-vérifie → @ux+@design valident la conformité design system → baselines screenshots à jour 3 devices, non-régression Playwright (seuil < 0.5% pixel-diff). Les audits macro ne détectent pas les bugs micro — cette étape est la différence entre "ça marche" et un produit fini.
+
+## Critères clés de succès (CCS) par phase
+
+Les 9 gates (`_gates.md`) sont le **plancher** binaire (complet, cohérent, prouvé). Les CCS sont le **plafond** : ce qui rend une phase réussie pour CE projet.
+
+**Définition (checkpoint Phase 0, une seule fois).** La session principale propose 4 à 6 CCS par phase planifiée, dérivés du persona, du positionnement, de la NSM et du mode Vitrine/Funnel. Chaque CCS = intitulé vérifiable + ce que 10/10 veut dire concrètement + producteur + évaluateur(s). Interdit : le générique (« design soigné ») ; attendu : le testable (« le persona comprend l'offre en 5 s sur mobile, home en test 5 secondes »). Thomas valide au checkpoint Phase 0 ; liste consignée dans `docs/orchestration-plan.md` § CCS = contrat. Modifier la liste ensuite = changement structurel (§ Clarification).
+
+**Notation croisée, jamais en solo.** Le producteur s'autoévalue, puis un évaluateur DISTINCT note chaque CCS sur 10 avec une preuve observable (extrait, capture, chemin, commande). Matrice par défaut (adapter si un agent est hors périmètre) :
+
+| Phase | Producteurs | Évaluateurs croisés |
+|---|---|---|
+| 0 Fondations | creative-strategy, product-manager, data-analyst | elon (first principles), growth (marché, acquisition), ux (persona exploitable) |
+| 1 Expérience | ux, design, copywriter | design note ux ; ux + copywriter notent design ; creative-strategy + ux notent copy |
+| 2 Développement | infrastructure, fullstack, ia | qa (fonctionnel), ux + design (fidélité du rendu réel), infrastructure (perf, sécurité) |
+| 3 Contenu | copywriter, seo, geo | seo + geo notent copy ; copywriter note seo/geo (lisibilité) ; creative-strategy (voix) |
+| 4 Acquisition | growth, social, sales-enablement | data-analyst (mesurabilité), creative-strategy (marque), copywriter (accroches) |
+
+Écart ≥ 2 points entre évaluateurs → @reviewer arbitre sur preuves, jamais de moyenne. @legal ne note pas les CCS.
+
+**Boucle.** Cible 10/10, seuil **9/10 sur CHAQUE CCS** (aucune moyenne ne compense). Sous 9 : défauts précis + piste → le producteur corrige le fond (pas de retouche cosmétique) → l'évaluateur re-note la nouvelle version (aucune note relevée sans modification ni preuve nouvelle). 3 itérations sous 9 → revoir le concept ou remonter le point à Thomas. Fin de phase = gates 9/9 PASS ET tous CCS ≥ 9 (ou arbitrés). Traçabilité dans orchestration-plan.md : CCS | note | évaluateur | itération | preuve.
+
+## Juridique minimal par phase
+
+@legal passe en fin de chaque phase en **mode minimal** : seulement ce qui (a) bloquerait le lancement ou (b) coûterait cher à défaire plus tard. **Max 3 points par phase**, chacun = action concrète + agent concerné. Focus : P0 nom/marque disponible, secteur réglementé, classe AI Act si IA ; P1 points de consentement dans les parcours ; P2 tracking/cookies, données sensibles ; P3 allégations interdites, droits des contenus et visuels ; P4 mécaniques de croissance (concours, scraping, outreach). Tout le reste → `docs/legal/backlog-validation-finale.md`, traité en Phase 5. Hors (a)/(b), @legal ne bloque rien et ne produit aucun livrable complet avant la Phase 5.
 
 ## Cohérence inter-livrables (vérifier après chaque phase, binaire OUI/NON)
 

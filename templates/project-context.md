@@ -84,6 +84,14 @@
 
 ---
 
+## Post-lancement (rempli à la 1re revue hebdo, voir `.claude/workflows/revue-hebdo-organique.md` § 7)
+- **Dossier Drive organique** : [URL de ORGA-<projet>]
+- **Revue hebdo** : [jour et heure UTC = reset quota + 30 min] | passe J+2 : [jour heure] | tâches planifiées : [identifiants]
+- **Grok** : [agents actifs, réseaux opérés]
+- **Autorisations** : [défaut du workflow § 7, ou écarts décidés par Thomas]
+
+---
+
 ## Historique des interventions agents
 
 > Ce tableau est le journal de bord du projet. Chaque agent DOIT le compléter après chaque livrable.

@@ -218,7 +218,7 @@ clone_repo() {
   # Tentative avec sparse checkout (repos publics et privés avec auth)
   if git clone --filter=blob:none --sparse --quiet -b "$DETECTED_BRANCH" "$REPO_URL" "$TEMP_DIR/repo" 2>/dev/null; then
     cd "$TEMP_DIR/repo"
-    git sparse-checkout set --no-cone /.claude/agents/ /.claude/settings.json /templates/ /CLAUDE.md /update.sh /.githooks/ /docs/founder-preferences.md /index.html /.claude/checklists/
+    git sparse-checkout set --no-cone /.claude/agents/ /.claude/settings.json /templates/ /CLAUDE.md /update.sh /.githooks/ /docs/founder-preferences.md /index.html /.claude/checklists/ /.claude/workflows/
     echo -e "${GREEN}✓ Agents téléchargés (sparse checkout)${NC}"
   else
     # Fallback : clone complet si sparse échoue (certaines configs git anciennes)
@@ -348,6 +348,11 @@ install_shared_refs() {
     mkdir -p "$target_dir/.claude/checklists"
     cp "$TEMP_DIR/repo/.claude/checklists"/*.md "$target_dir/.claude/checklists/" 2>/dev/null || true
     echo -e "${GREEN}✓ .claude/checklists/ installé (checklists citées par les agents)${NC}"
+  fi
+  if [ -d "$TEMP_DIR/repo/.claude/workflows" ]; then
+    mkdir -p "$target_dir/.claude/workflows"
+    cp "$TEMP_DIR/repo/.claude/workflows"/*.md "$target_dir/.claude/workflows/" 2>/dev/null || true
+    echo -e "${GREEN}✓ .claude/workflows/ installé (revue hebdo organique, brief Grok, relais de session)${NC}"
   fi
   if [ -f "$TEMP_DIR/repo/index.html" ]; then
     cp "$TEMP_DIR/repo/index.html" "$target_dir/.claude/prompts-library.html"
