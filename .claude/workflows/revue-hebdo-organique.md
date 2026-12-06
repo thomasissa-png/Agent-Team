@@ -9,7 +9,7 @@
 | Acteur | Rôle |
 |---|---|
 | Claude (session principale + agents) | Pilote la revue et la stratégie. SEO/GEO de bout en bout. **Prépare les posts** (textes + visuels finaux). Mesure, décide, contrôle la qualité, consolide. |
-| Grok (agents Grok) | Opérationnel social : **publie** les posts validés selon les autorisations, **gère les commentaires et interactions**, collecte les stats sociales et les retours terrain, challenge la stratégie et critique les posts de Claude. |
+| Grok (agents Grok) | Opérationnel : **publie** les posts validés, **gère commentaires et interactions**, **envoie les emails de partenariat** validés (stratégie SEO/autorité) et suit les réponses, **demande l'indexation** des pages dans Google Search Console (et Bing si utile), **exécute ce que les robots de Claude ne peuvent pas** (sites, plateformes ou interfaces qui bloquent Claude). Collecte stats sociales et retours terrain, challenge la stratégie, critique posts et emails de Claude. |
 | Thomas | Exigences, interdits, autorisations, arbitrages hors délégation. Reçoit une synthèse courte. |
 
 Agents mobilisés par la session principale : @data-analyst (mesures), @seo, @geo, @social (stratégie et posts), @copywriter (textes), @design (visuels), @reviewer (arbitrage de désaccords). Jamais @legal en routine : seulement si un contenu soulève un risque précis.
@@ -54,7 +54,7 @@ ORGA-<projet>/
 | Stats sociales, commentaires, retours terrain | Export de Grok dans `04-Relais/grok-vers-claude/` |
 | Tests IA | Jeu de requêtes de `01-Referentiel/` : API avec recherche web quand une clé existe (OpenAI, Anthropic, Gemini, Perplexity) ; tests Grok exécutés par Grok ; plateforme sans accès = « indisponible » |
 
-Lire un secret au moment de l'appel, **ne jamais recopier une valeur** dans le repo, le Drive, un relais, le chat ou un log. Le `.json` Search Console est téléchargé dans le scratchpad de la session (hors repo) et supprimé en fin de session. Accès manquant : demander l'export à Grok via le relais, donnée « indisponible » en attendant, jamais estimée.
+Lire un secret au moment de l'appel, **ne jamais recopier une valeur** dans le repo, le Drive, un relais, le chat ou un log. Le `.json` Search Console est téléchargé dans le scratchpad de la session (hors repo) et supprimé en fin de session. Accès manquant ou Claude bloqué (robots, pare-feu, connexion, interface sans API) : l'ajouter à § Demandes à Grok du relais Claude (action précise, URL, preuve attendue), donnée « indisponible » ou action « en attente Grok » d'ici là, jamais estimée ni déclarée faite.
 
 **Flux de données (les sous-agents n'ont ni Bash ni Drive).** La session principale fait seule les appels API et les échanges Drive : elle dépose extraits et documents utiles dans `<scratchpad>/orga/AAAA-Wss/` (hors repo), puis passe des chemins locaux aux agents, qui écrivent leurs livrables au même endroit. Elle les relit, puis les publie dans le Drive. Visuels : @design produit en SVG/HTML, la session principale rend le PNG à la taille finale (Playwright), contrôle le rendu mobile, puis le dépose dans `03-Production/`.
 
@@ -65,7 +65,7 @@ Lire un secret au moment de l'appel, **ne jamais recopier une valeur** dans le r
 | Au plus tard 12 h avant la revue | Grok | Dépose `AAAA-Wss-donnees.md` (stats sociales 7 j et 28 j, posts publiés avec liens, commentaires notables, incidents, opportunités) et, à part, `AAAA-Wss-diagnostic.md` |
 | J (heure de reset du quota hebdo + 30 min) | Claude | Revue complète (§ 4), tâche planifiée créée à la mise en place |
 | J+2 | Claude | Passe courte, lit le § Critiques du `-donnees.md` de la semaine courante (celle de la prochaine revue) : posts refusés par Grok → corrections → nouvelle soumission ; accords de Grok reportés en « validé » dans `03-Production`. Rien à traiter → fin en une ligne |
-| Continu | Grok | Publie aux dates prévues les posts qu'il a acceptés (son accord écrit dans son relais vaut validation), gère commentaires et interactions selon la méthode active |
+| Continu | Grok | Publie aux dates prévues les posts qu'il a acceptés (son accord écrit dans son relais vaut validation), gère commentaires et interactions selon la méthode active, envoie les emails de partenariat validés et leurs relances, traite § À indexer et § Demandes à Grok sous 48 h |
 
 ## 4. La revue en 7 étapes
 
@@ -81,12 +81,13 @@ Chaque étape a un résultat vérifiable avant de passer à la suivante. Un bloc
 
 **5. Appliquer et produire.** Répercuter les décisions dans ce qui sert réellement à produire (stratégie, cartographie, calendrier, briefs, prompts, templates visuels, méthode de commentaires) AVANT de créer. Puis :
 - Calendrier prolongé à 4 semaines glissantes ; **7 prochains jours produits** : @social + @copywriter pour les textes finaux, @design pour les visuels réellement réalisés (une description de visuel n'est pas un visuel), déposés dans `03-Production/AAAA-Wss/`.
-- SEO/GEO : corrections et contenus du site autorisés appliqués (commit + déploiement par la chaîne existante), maillage dans les deux sens, IndexNow si configuré, puis vérification du rendu réel en ligne.
+- SEO/GEO : corrections et contenus du site autorisés appliqués (commit + déploiement par la chaîne existante), maillage dans les deux sens, IndexNow et sitemap si configurés, vérification du rendu réel en ligne. URL nouvelles ou modifiées listées dans § À indexer du relais (Grok demande l'indexation dans Search Console) ; la revue suivante contrôle leur état via l'API d'inspection d'URL.
+- Partenariats et autorité : @seo (+ @growth si utile) choisit les cibles et le motif de pertinence dans `02-Pilotage/` (collaborations) ; @copywriter rédige un email personnalisé par cible dans `03-Production/AAAA-Wss/partenariats/`, soumis à la même grille et à la critique de Grok, puis envoyé par Grok.
 - Consignes de commentaires mises à jour pour Grok (cibles, ton, exemples à reproduire ou à éviter).
 
 **6. Contrôler.** Chaque post et contenu suit la grille (§ 5) avec notation croisée entre agents Claude (le producteur ne se note jamais seul). Puis statut « à valider Grok » : Grok fait sa critique terrain sous 24 h. Son accord écrit vaut validation et il peut publier ; un refus motivé bloque le post jusqu'à la passe J+2. Les posts des 2 premiers jours sont donc soumis en priorité.
 
-**7. Capitaliser, transmettre, clôturer.** Entrée unique dans `05-Journal` (format § 6). Changements de méthode arrivés à échéance évalués sur preuves (conserver / ajuster / retirer / prolonger). Relais `claude-vers-grok/AAAA-Wss.md` complété : décisions, posts validés + dates, consignes de commentaires, données attendues, version des documents. « Prochaine revue » de `00-LISEZMOI.md` avancée à la semaine suivante (date, heure UTC, `AAAA-Wss`). Synthèse courte en message final de la session (notification à Thomas).
+**7. Capitaliser, transmettre, clôturer.** Entrée unique dans `05-Journal` (format § 6). Changements de méthode arrivés à échéance évalués sur preuves (conserver / ajuster / retirer / prolonger). Relais `claude-vers-grok/AAAA-Wss.md` complété : décisions, posts validés + dates, § Partenariats (emails à envoyer), § À indexer (URL), § Demandes à Grok (actions où Claude est bloqué), consignes de commentaires, données attendues, version des documents. « Prochaine revue » de `00-LISEZMOI.md` avancée à la semaine suivante (date, heure UTC, `AAAA-Wss`). Synthèse courte en message final de la session (notification à Thomas).
 
 ## 5. Grille qualité commune (création et post-lancement)
 
@@ -132,7 +133,7 @@ La synthèse envoyée à Thomas reprend uniquement Résultats (3 lignes), Réali
 4. Générer le brief Grok rempli (`.claude/workflows/brief-grok.md`) dans `00-LISEZMOI.md` et le donner à Thomas, à coller dans les instructions des agents Grok (Claude ne configure pas Grok).
 5. Renseigner `project-context.md` § Post-lancement : URL du dossier Drive, jour et heure de revue, identifiants des tâches planifiées, autorisations.
 
-**Autorisations par défaut** (révisables par Thomas) : Claude corrige et déploie le contenu et le SEO du site ; suppressions, redirections d'URL stratégiques, politique des robots d'entraînement, dépenses et emails (toujours en brouillon) restent soumis à Thomas. Grok publie uniquement les posts validés ou acceptés par écrit dans son relais, et commente selon la méthode active.
+**Autorisations** (confirmées par Thomas le 2026-12-06, révisables) : Claude corrige et déploie le contenu et le SEO du site ; suppressions, redirections d'URL stratégiques, politique des robots d'entraînement et dépenses restent soumis à Thomas. Claude n'envoie aucun email (brouillons uniquement). Grok publie les posts validés ou acceptés par écrit, commente selon la méthode active, **envoie les emails de partenariat validés** (exception explicite de Thomas à la règle des brouillons) et demande l'indexation des pages. Toute réponse qui engage de l'argent, un contrat, une exclusivité, un échange ou un achat de liens, la presse ou un sujet juridique est remontée à Thomas avant suite.
 
 ## 8. Fréquences
 
